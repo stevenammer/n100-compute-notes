@@ -9,9 +9,10 @@ Small, honest experiments on a 4-core, 16 GB laptop. CPU only. Negative results 
 | 4-bit KV cache? (same folder) | Not faster. At 2048 tokens deep, f16 read the prompt fastest; q8_0 wrote about 11% faster than f16 | Speed only, answer quality not scored |
 | N-gram speculative drafting? (`ngram-drafting/`) | Slower on copy-heavy jobs: about 393 s against 228 s for four jobs | One order only. The reversed round never finished |
 | Cache validation results by content hash? (`validation-cache/`) | Saved about 34% at 40 repeats in 132, nothing at zero repeats, no wrong answers. Keying by filename gave 12 wrong answers | Made-up workload. The real repeat rate is unmeasured |
+| Which local model for which chore? (`local-model-chores/`) | Granite 4.1 3B passed 38 of 40, more than any other. Drafting models made LFM3 slower | 8 tasks per chore, one run each |
 
 `q4-dot-kernel/DOTS_...CHECKPOINT_01.md` is the earlier cloud-agent write-up this work re-tested.
 
-Scripts expect llama.cpp and a GGUF model. Edit the paths at the top.
+Scripts expect llama.cpp and GGUF models. Edit the paths at the top.
 
 Code: MIT. Written with AI agents (Claude, and ChatGPT for the first kernel checkpoint).
