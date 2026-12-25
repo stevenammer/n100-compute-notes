@@ -1,0 +1,21 @@
+id	type_date	url	scope
+AB-S01	primary_spec	https://www.intel.com/content/www/us/en/products/sku/231803/intel-processor-n100-6m-cache-up-to-3-40-ghz/specifications.htm	N100 official features; reported current machine unverified
+AB-S02	primary_manual	https://cdrdv2-public.intel.com/671488/248966-Software-Optimization-Manual-V1-048.pdf	Atom instruction architecture
+AB-S03	primary_submission_2026-12-23	https://gcc.gnu.org/pipermail/gcc-patches/2026-December/746177.html	GCC v4 pending cover, base commit
+AB-S04	primary_submission_2026-12-23	https://gcc.gnu.org/pipermail/gcc-patches/2026-December/746175.html	Gather
+AB-S05	primary_submission_2026-12-23	https://gcc.gnu.org/pipermail/gcc-patches/2026-December/746174.html	FP reassoc
+AB-S06	primary_submission_2026-12-23	https://gcc.gnu.org/pipermail/gcc-patches/2026-December/746176.html	Stores
+AB-S07	primary_submission_2026-12-23	https://gcc.gnu.org/pipermail/gcc-patches/2026-December/746178.html	Masked stores
+AB-S08	primary_paper	https://arxiv.org/abs/2504.19874	TurboQuant
+AB-S09	primary_critique	https://arxiv.org/abs/2604.18555	EDEN comparison
+AB-S10	primary_paper	https://arxiv.org/abs/2606.21448	Fast-TurboQuant
+AB-S11	primary_merged_PR_2026-04-01	https://github.com/ggml-org/llama.cpp/pull/21038	Hadamard rotation with existing formats
+AB-S12	primary_merged_PR_2026-05-05	https://github.com/ggml-org/llama.cpp/pull/22631	FWHT CPU
+AB-S13	primary_vendor_report_2026-06-11	https://rocm.blogs.amd.com/artificial-intelligence/turboquant-vllm-agentic/README.html	AMD MI355X workload, not N100
+AB-S14	official_repo_docs	https://github.com/ggml-org/llama.cpp/blob/master/tools/llama-bench/README.md	Current mainline benchmark options
+AB-S15	official_model_card	https://huggingface.co/Qwen/Qwen3-4B-GGUF	Apache-2 model asset example, not local provenance
+AB-S16	official_model_config	https://huggingface.co/Qwen/Qwen3-4B/blob/main/config.json	Illustrative 36 layer/8 KV heads/128 head dim
+AB-S17	official_license	https://github.com/ggml-org/llama.cpp/blob/master/LICENSE	MIT llama.cpp
+AB-S18	author_repo	https://github.com/TheTom/turboquant_plus	Separate candidate; not locally verified
+AB-S19	upstream_discussion	https://github.com/ggml-org/llama.cpp/discussions/20969	CPU TQ branch candidate, not production approval
+AB-S20	private_historical_log_2026-11-29	https://drive.google.com/file/d/1wNxLM1MFc7Yasonix7BWe9d9HHPe1xFE/view	Nimo laptop, previous baseline not current device

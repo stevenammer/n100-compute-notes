@@ -1,0 +1,2 @@
+8334b850b7bd46238c16b0c550df2138f0889bf433809008cc17a8b05761863e  ~/models/SmolLM3-3B-Q4_K_M.gguf
+88df0ab6afbd5deb8ba2ae54eb5d37d40943ac599c04c82700e890c8a8f5d13b  ~/.cache/local-voice-study-20261205/llama-b13006/llama-bench

@@ -1,0 +1,7 @@
+01:37:02 start load=1.39 avail=11828196 swapfree=2097148 bat=17 temp=68000
+02:03:37 threads load=4.71 avail=11813436 swapfree=2097148 bat=28 temp=86000
+02:11:36 kv_f16_f16 load=4.65 avail=11833272 swapfree=2097148 bat=32 temp=92000
+02:20:50 kv_q8_0_q8_0 load=4.40 avail=11812604 swapfree=2097148 bat=36 temp=92000
+02:32:13 kv_q8_0_q4_0 load=6.64 avail=11764288 swapfree=2097148 bat=41 temp=91000
+02:42:37 kv_q4_0_q4_0 load=4.24 avail=11785580 swapfree=2097148 bat=46 temp=90000
+DONE

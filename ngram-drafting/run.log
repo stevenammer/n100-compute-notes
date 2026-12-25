@@ -1,0 +1,27 @@
+none 0 0 repetitive 51.7 285 None None
+none 0 1 repetitive 52.8 285 None None
+none 0 2 repetitive 67.6 287 None None
+none 0 3 repetitive 56.4 284 None None
+none 0 4 novel 22.8 150 None None
+none 0 5 novel 22.8 150 None None
+none 0 6 novel 22.9 150 None None
+none 0 7 novel 23.1 150 None None
+PEAK none 0 3851408
+ngram-simple 0 0 repetitive 91.7 285 737 159
+ngram-simple 0 1 repetitive 97.1 285 763 165
+ngram-simple 0 2 repetitive 103.2 287 828 161
+ngram-simple 0 3 repetitive 102.3 284 806 158
+ngram-simple 0 4 novel 25.3 150 None None
+ngram-simple 0 5 novel 26.0 150 None None
+ngram-simple 0 6 novel 25.4 150 None None
+ngram-simple 0 7 novel 25.4 150 None None
+PEAK ngram-simple 0 3883936
+ngram-mod 0 0 repetitive 93.8 285 704 155
+ngram-mod 0 1 repetitive 103.0 285 775 225
+ngram-mod 0 2 repetitive 95.0 287 708 194
+ngram-mod 0 3 repetitive 101.3 284 790 188
+ngram-mod 0 4 novel 25.0 150 None None
+ngram-mod 0 5 novel 25.8 150 None None
+ngram-mod 0 6 novel 25.5 150 None None
+ngram-mod 0 7 novel 25.6 150 None None
+PEAK ngram-mod 0 3886124

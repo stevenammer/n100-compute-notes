@@ -1,0 +1,14 @@
+small
+vnni_precomputed median_ms 1.057 min 0.489 max 1.8
+explicit_avx2 median_ms 0.701 min 0.619 max 1.884
+avx_vnni median_ms 0.53 min 0.509 max 2.591
+avx2_precomputed median_ms 0.558 min 0.523 max 2.338
+scalar median_ms 9.036 min 8.521 max 14.516
+autovec_avx2 median_ms 5.073 min 3.322 max 6.314
+large
+explicit_avx2 median_ms 26.118 min 22.555 max 38.618
+scalar median_ms 242.737 min 236.172 max 288.692
+avx_vnni median_ms 22.212 min 21.476 max 28.799
+autovec_avx2 median_ms 139.469 min 131.753 max 148.302
+avx2_precomputed median_ms 24.319 min 19.568 max 25.545
+vnni_precomputed median_ms 22.46 min 20.381 max 25.879

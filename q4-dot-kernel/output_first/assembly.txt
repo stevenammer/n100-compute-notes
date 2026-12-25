@@ -1,0 +1,2171 @@
+
+output/q4dot:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+0000000000001000 <_init>:
+    1000:	48 83 ec 08          	sub    $0x8,%rsp
+    1004:	48 8b 05 c5 4f 00 00 	mov    0x4fc5(%rip),%rax        # 5fd0 <__gmon_start__@Base>
+    100b:	48 85 c0             	test   %rax,%rax
+    100e:	74 02                	je     1012 <_init+0x12>
+    1010:	ff d0                	call   *%rax
+    1012:	48 83 c4 08          	add    $0x8,%rsp
+    1016:	c3                   	ret
+
+Disassembly of section .plt:
+
+0000000000001020 <free@plt-0x10>:
+    1020:	ff 35 ca 4f 00 00    	push   0x4fca(%rip)        # 5ff0 <_GLOBAL_OFFSET_TABLE_+0x8>
+    1026:	ff 25 cc 4f 00 00    	jmp    *0x4fcc(%rip)        # 5ff8 <_GLOBAL_OFFSET_TABLE_+0x10>
+    102c:	0f 1f 40 00          	nopl   0x0(%rax)
+
+0000000000001030 <free@plt>:
+    1030:	ff 25 ca 4f 00 00    	jmp    *0x4fca(%rip)        # 6000 <free@GLIBC_2.2.5>
+    1036:	68 00 00 00 00       	push   $0x0
+    103b:	e9 e0 ff ff ff       	jmp    1020 <_init+0x20>
+
+0000000000001040 <puts@plt>:
+    1040:	ff 25 c2 4f 00 00    	jmp    *0x4fc2(%rip)        # 6008 <puts@GLIBC_2.2.5>
+    1046:	68 01 00 00 00       	push   $0x1
+    104b:	e9 d0 ff ff ff       	jmp    1020 <_init+0x20>
+
+0000000000001050 <clock_gettime@plt>:
+    1050:	ff 25 ba 4f 00 00    	jmp    *0x4fba(%rip)        # 6010 <clock_gettime@GLIBC_2.17>
+    1056:	68 02 00 00 00       	push   $0x2
+    105b:	e9 c0 ff ff ff       	jmp    1020 <_init+0x20>
+
+0000000000001060 <clock@plt>:
+    1060:	ff 25 b2 4f 00 00    	jmp    *0x4fb2(%rip)        # 6018 <clock@GLIBC_2.2.5>
+    1066:	68 03 00 00 00       	push   $0x3
+    106b:	e9 b0 ff ff ff       	jmp    1020 <_init+0x20>
+
+0000000000001070 <printf@plt>:
+    1070:	ff 25 aa 4f 00 00    	jmp    *0x4faa(%rip)        # 6020 <printf@GLIBC_2.2.5>
+    1076:	68 04 00 00 00       	push   $0x4
+    107b:	e9 a0 ff ff ff       	jmp    1020 <_init+0x20>
+
+0000000000001080 <memcmp@plt>:
+    1080:	ff 25 a2 4f 00 00    	jmp    *0x4fa2(%rip)        # 6028 <memcmp@GLIBC_2.2.5>
+    1086:	68 05 00 00 00       	push   $0x5
+    108b:	e9 90 ff ff ff       	jmp    1020 <_init+0x20>
+
+0000000000001090 <strcmp@plt>:
+    1090:	ff 25 9a 4f 00 00    	jmp    *0x4f9a(%rip)        # 6030 <strcmp@GLIBC_2.2.5>
+    1096:	68 06 00 00 00       	push   $0x6
+    109b:	e9 80 ff ff ff       	jmp    1020 <_init+0x20>
+
+00000000000010a0 <strtol@plt>:
+    10a0:	ff 25 92 4f 00 00    	jmp    *0x4f92(%rip)        # 6038 <strtol@GLIBC_2.2.5>
+    10a6:	68 07 00 00 00       	push   $0x7
+    10ab:	e9 70 ff ff ff       	jmp    1020 <_init+0x20>
+
+00000000000010b0 <malloc@plt>:
+    10b0:	ff 25 8a 4f 00 00    	jmp    *0x4f8a(%rip)        # 6040 <malloc@GLIBC_2.2.5>
+    10b6:	68 08 00 00 00       	push   $0x8
+    10bb:	e9 60 ff ff ff       	jmp    1020 <_init+0x20>
+
+Disassembly of section .plt.got:
+
+00000000000010c0 <__cxa_finalize@plt>:
+    10c0:	ff 25 1a 4f 00 00    	jmp    *0x4f1a(%rip)        # 5fe0 <__cxa_finalize@GLIBC_2.2.5>
+    10c6:	66 90                	xchg   %ax,%ax
+
+Disassembly of section .text:
+
+0000000000001100 <main>:
+    1100:	41 57                	push   %r15
+    1102:	41 56                	push   %r14
+    1104:	41 55                	push   %r13
+    1106:	41 54                	push   %r12
+    1108:	49 89 f4             	mov    %rsi,%r12
+    110b:	55                   	push   %rbp
+    110c:	53                   	push   %rbx
+    110d:	89 fb                	mov    %edi,%ebx
+    110f:	48 81 ec 08 01 00 00 	sub    $0x108,%rsp
+    1116:	e8 65 09 00 00       	call   1a80 <__cpu_indicator_init>
+    111b:	48 8d 05 5e 4f 00 00 	lea    0x4f5e(%rip),%rax        # 6080 <__cpu_model>
+    1122:	c7 84 24 90 00 00 00 	movl   $0x1,0x90(%rsp)
+    1129:	01 00 00 00 
+    112d:	0f b6 50 0d          	movzbl 0xd(%rax),%edx
+    1131:	c0 ea 02             	shr    $0x2,%dl
+    1134:	83 e2 01             	and    $0x1,%edx
+    1137:	0f b6 c2             	movzbl %dl,%eax
+    113a:	89 84 24 94 00 00 00 	mov    %eax,0x94(%rsp)
+    1141:	89 84 24 98 00 00 00 	mov    %eax,0x98(%rsp)
+    1148:	48 8d 05 21 4f 00 00 	lea    0x4f21(%rip),%rax        # 6070 <__cpu_features2>
+    114f:	0f b6 40 07          	movzbl 0x7(%rax),%eax
+    1153:	c0 e8 05             	shr    $0x5,%al
+    1156:	21 d0                	and    %edx,%eax
+    1158:	0f b6 c0             	movzbl %al,%eax
+    115b:	89 84 24 9c 00 00 00 	mov    %eax,0x9c(%rsp)
+    1162:	83 fb 02             	cmp    $0x2,%ebx
+    1165:	0f 84 49 05 00 00    	je     16b4 <main+0x5b4>
+    116b:	83 fb 01             	cmp    $0x1,%ebx
+    116e:	0f 8f 92 05 00 00    	jg     1706 <main+0x606>
+    1174:	bd 00 08 00 00       	mov    $0x800,%ebp
+    1179:	c7 04 24 00 08 00 00 	movl   $0x800,(%rsp)
+    1180:	41 bc 03 00 00 00    	mov    $0x3,%r12d
+    1186:	8b 1c 24             	mov    (%rsp),%ebx
+    1189:	41 89 ed             	mov    %ebp,%r13d
+    118c:	4c 89 e8             	mov    %r13,%rax
+    118f:	49 c1 e5 02          	shl    $0x2,%r13
+    1193:	48 0f af c3          	imul   %rbx,%rax
+    1197:	48 d1 e8             	shr    $1,%rax
+    119a:	48 89 c7             	mov    %rax,%rdi
+    119d:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    11a2:	e8 09 ff ff ff       	call   10b0 <malloc@plt>
+    11a7:	48 89 df             	mov    %rbx,%rdi
+    11aa:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    11af:	e8 fc fe ff ff       	call   10b0 <malloc@plt>
+    11b4:	4c 89 ef             	mov    %r13,%rdi
+    11b7:	4c 89 6c 24 40       	mov    %r13,0x40(%rsp)
+    11bc:	49 89 c7             	mov    %rax,%r15
+    11bf:	e8 ec fe ff ff       	call   10b0 <malloc@plt>
+    11c4:	4c 89 ef             	mov    %r13,%rdi
+    11c7:	49 89 c6             	mov    %rax,%r14
+    11ca:	e8 e1 fe ff ff       	call   10b0 <malloc@plt>
+    11cf:	48 8b 4c 24 08       	mov    0x8(%rsp),%rcx
+    11d4:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    11d9:	48 85 c9             	test   %rcx,%rcx
+    11dc:	0f 84 90 08 00 00    	je     1a72 <main+0x972>
+    11e2:	4d 85 ff             	test   %r15,%r15
+    11e5:	0f 84 87 08 00 00    	je     1a72 <main+0x972>
+    11eb:	4d 85 f6             	test   %r14,%r14
+    11ee:	0f 84 7e 08 00 00    	je     1a72 <main+0x972>
+    11f4:	48 85 c0             	test   %rax,%rax
+    11f7:	0f 84 75 08 00 00    	je     1a72 <main+0x972>
+    11fd:	48 8b 7c 24 38       	mov    0x38(%rsp),%rdi
+    1202:	48 89 ce             	mov    %rcx,%rsi
+    1205:	8b 05 4d 4e 00 00    	mov    0x4e4d(%rip),%eax        # 6058 <rng>
+    120b:	48 01 fe             	add    %rdi,%rsi
+    120e:	89 c2                	mov    %eax,%edx
+    1210:	48 83 c1 01          	add    $0x1,%rcx
+    1214:	c1 e2 0d             	shl    $0xd,%edx
+    1217:	31 d0                	xor    %edx,%eax
+    1219:	89 c2                	mov    %eax,%edx
+    121b:	c1 ea 11             	shr    $0x11,%edx
+    121e:	31 c2                	xor    %eax,%edx
+    1220:	89 d0                	mov    %edx,%eax
+    1222:	c1 e0 05             	shl    $0x5,%eax
+    1225:	31 d0                	xor    %edx,%eax
+    1227:	88 41 ff             	mov    %al,-0x1(%rcx)
+    122a:	48 39 ce             	cmp    %rcx,%rsi
+    122d:	75 df                	jne    120e <main+0x10e>
+    122f:	4c 89 f9             	mov    %r15,%rcx
+    1232:	4c 01 fb             	add    %r15,%rbx
+    1235:	89 c2                	mov    %eax,%edx
+    1237:	48 83 c1 01          	add    $0x1,%rcx
+    123b:	c1 e2 0d             	shl    $0xd,%edx
+    123e:	31 d0                	xor    %edx,%eax
+    1240:	89 c2                	mov    %eax,%edx
+    1242:	c1 ea 11             	shr    $0x11,%edx
+    1245:	31 c2                	xor    %eax,%edx
+    1247:	89 d0                	mov    %edx,%eax
+    1249:	c1 e0 05             	shl    $0x5,%eax
+    124c:	31 d0                	xor    %edx,%eax
+    124e:	88 41 ff             	mov    %al,-0x1(%rcx)
+    1251:	48 39 cb             	cmp    %rcx,%rbx
+    1254:	75 df                	jne    1235 <main+0x135>
+    1256:	44 8b 04 24          	mov    (%rsp),%r8d
+    125a:	48 8b 54 24 30       	mov    0x30(%rsp),%rdx
+    125f:	89 e9                	mov    %ebp,%ecx
+    1261:	4c 89 fe             	mov    %r15,%rsi
+    1264:	48 8b 7c 24 08       	mov    0x8(%rsp),%rdi
+    1269:	4c 8d 0d 90 1c 00 00 	lea    0x1c90(%rip),%r9        # 2f00 <ref_block>
+    1270:	89 05 e2 4d 00 00    	mov    %eax,0x4de2(%rip)        # 6058 <rng>
+    1276:	e8 75 20 00 00       	call   32f0 <matvec>
+    127b:	48 8d 3d ee 2d 00 00 	lea    0x2dee(%rip),%rdi        # 4070 <_IO_stdin_used+0x70>
+    1282:	e8 b9 fd ff ff       	call   1040 <puts@plt>
+    1287:	b8 01 00 00 00       	mov    $0x1,%eax
+    128c:	44 89 64 24 7c       	mov    %r12d,0x7c(%rsp)
+    1291:	31 c9                	xor    %ecx,%ecx
+    1293:	48 c1 e0 20          	shl    $0x20,%rax
+    1297:	4d 89 fc             	mov    %r15,%r12
+    129a:	4d 89 f7             	mov    %r14,%r15
+    129d:	48 89 84 24 a0 00 00 	mov    %rax,0xa0(%rsp)
+    12a4:	00 
+    12a5:	48 b8 02 00 00 00 03 	movabs $0x300000002,%rax
+    12ac:	00 00 00 
+    12af:	48 89 84 24 a8 00 00 	mov    %rax,0xa8(%rsp)
+    12b6:	00 
+    12b7:	8d 45 ff             	lea    -0x1(%rbp),%eax
+    12ba:	89 44 24 20          	mov    %eax,0x20(%rsp)
+    12be:	48 8d 84 24 a0 00 00 	lea    0xa0(%rsp),%rax
+    12c5:	00 
+    12c6:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    12cb:	48 8d 84 24 b0 00 00 	lea    0xb0(%rsp),%rax
+    12d2:	00 
+    12d3:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    12d8:	8b 05 7a 4d 00 00    	mov    0x4d7a(%rip),%eax        # 6058 <rng>
+    12de:	8b b4 24 ac 00 00 00 	mov    0xac(%rsp),%esi
+    12e5:	89 4c 24 78          	mov    %ecx,0x78(%rsp)
+    12e9:	4d 89 fe             	mov    %r15,%r14
+    12ec:	4c 8b 54 24 10       	mov    0x10(%rsp),%r10
+    12f1:	4d 89 e7             	mov    %r12,%r15
+    12f4:	89 c2                	mov    %eax,%edx
+    12f6:	c1 e2 0d             	shl    $0xd,%edx
+    12f9:	31 c2                	xor    %eax,%edx
+    12fb:	89 d0                	mov    %edx,%eax
+    12fd:	c1 e8 11             	shr    $0x11,%eax
+    1300:	31 d0                	xor    %edx,%eax
+    1302:	89 c2                	mov    %eax,%edx
+    1304:	c1 e2 05             	shl    $0x5,%edx
+    1307:	31 c2                	xor    %eax,%edx
+    1309:	83 e0 03             	and    $0x3,%eax
+    130c:	8b bc 84 a0 00 00 00 	mov    0xa0(%rsp,%rax,4),%edi
+    1313:	89 bc 24 ac 00 00 00 	mov    %edi,0xac(%rsp)
+    131a:	89 b4 84 a0 00 00 00 	mov    %esi,0xa0(%rsp,%rax,4)
+    1321:	89 d0                	mov    %edx,%eax
+    1323:	be ab aa aa aa       	mov    $0xaaaaaaab,%esi
+    1328:	c1 e0 0d             	shl    $0xd,%eax
+    132b:	31 d0                	xor    %edx,%eax
+    132d:	89 c2                	mov    %eax,%edx
+    132f:	c1 ea 11             	shr    $0x11,%edx
+    1332:	31 c2                	xor    %eax,%edx
+    1334:	89 d0                	mov    %edx,%eax
+    1336:	c1 e0 05             	shl    $0x5,%eax
+    1339:	31 d0                	xor    %edx,%eax
+    133b:	89 c2                	mov    %eax,%edx
+    133d:	48 0f af d6          	imul   %rsi,%rdx
+    1341:	8b b4 24 a8 00 00 00 	mov    0xa8(%rsp),%esi
+    1348:	48 c1 ea 21          	shr    $0x21,%rdx
+    134c:	8d 3c 52             	lea    (%rdx,%rdx,2),%edi
+    134f:	89 c2                	mov    %eax,%edx
+    1351:	29 fa                	sub    %edi,%edx
+    1353:	8b bc 94 a0 00 00 00 	mov    0xa0(%rsp,%rdx,4),%edi
+    135a:	89 bc 24 a8 00 00 00 	mov    %edi,0xa8(%rsp)
+    1361:	89 b4 94 a0 00 00 00 	mov    %esi,0xa0(%rsp,%rdx,4)
+    1368:	89 c2                	mov    %eax,%edx
+    136a:	c1 e2 0d             	shl    $0xd,%edx
+    136d:	31 d0                	xor    %edx,%eax
+    136f:	89 c2                	mov    %eax,%edx
+    1371:	c1 ea 11             	shr    $0x11,%edx
+    1374:	31 c2                	xor    %eax,%edx
+    1376:	89 d0                	mov    %edx,%eax
+    1378:	c1 e0 05             	shl    $0x5,%eax
+    137b:	31 d0                	xor    %edx,%eax
+    137d:	8b 94 24 a4 00 00 00 	mov    0xa4(%rsp),%edx
+    1384:	89 05 ce 4c 00 00    	mov    %eax,0x4cce(%rip)        # 6058 <rng>
+    138a:	83 e0 01             	and    $0x1,%eax
+    138d:	8b b4 84 a0 00 00 00 	mov    0xa0(%rsp,%rax,4),%esi
+    1394:	89 b4 24 a4 00 00 00 	mov    %esi,0xa4(%rsp)
+    139b:	89 94 84 a0 00 00 00 	mov    %edx,0xa0(%rsp,%rax,4)
+    13a2:	45 8b 1a             	mov    (%r10),%r11d
+    13a5:	42 8b 8c 9c 90 00 00 	mov    0x90(%rsp,%r11,4),%ecx
+    13ac:	00 
+    13ad:	85 c9                	test   %ecx,%ecx
+    13af:	75 4f                	jne    1400 <main+0x300>
+    13b1:	49 83 c2 04          	add    $0x4,%r10
+    13b5:	4c 39 54 24 28       	cmp    %r10,0x28(%rsp)
+    13ba:	75 e6                	jne    13a2 <main+0x2a2>
+    13bc:	8b 4c 24 78          	mov    0x78(%rsp),%ecx
+    13c0:	8b 44 24 7c          	mov    0x7c(%rsp),%eax
+    13c4:	4d 89 fc             	mov    %r15,%r12
+    13c7:	4d 89 f7             	mov    %r14,%r15
+    13ca:	83 c1 01             	add    $0x1,%ecx
+    13cd:	39 c1                	cmp    %eax,%ecx
+    13cf:	0f 82 03 ff ff ff    	jb     12d8 <main+0x1d8>
+    13d5:	48 8b 7c 24 08       	mov    0x8(%rsp),%rdi
+    13da:	e8 51 fc ff ff       	call   1030 <free@plt>
+    13df:	4c 89 e7             	mov    %r12,%rdi
+    13e2:	e8 49 fc ff ff       	call   1030 <free@plt>
+    13e7:	4c 89 f7             	mov    %r14,%rdi
+    13ea:	e8 41 fc ff ff       	call   1030 <free@plt>
+    13ef:	48 8b 7c 24 30       	mov    0x30(%rsp),%rdi
+    13f4:	e8 37 fc ff ff       	call   1030 <free@plt>
+    13f9:	31 c0                	xor    %eax,%eax
+    13fb:	e9 f4 02 00 00       	jmp    16f4 <main+0x5f4>
+    1400:	48 8d 05 b9 49 00 00 	lea    0x49b9(%rip),%rax        # 5dc0 <fns>
+    1407:	44 8b 04 24          	mov    (%rsp),%r8d
+    140b:	4c 89 f2             	mov    %r14,%rdx
+    140e:	89 e9                	mov    %ebp,%ecx
+    1410:	4a 8b 04 d8          	mov    (%rax,%r11,8),%rax
+    1414:	48 8b 7c 24 08       	mov    0x8(%rsp),%rdi
+    1419:	4c 89 fe             	mov    %r15,%rsi
+    141c:	4c 89 54 24 60       	mov    %r10,0x60(%rsp)
+    1421:	4c 89 5c 24 68       	mov    %r11,0x68(%rsp)
+    1426:	49 89 c1             	mov    %rax,%r9
+    1429:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    142e:	e8 bd 1e 00 00       	call   32f0 <matvec>
+    1433:	48 8b 54 24 40       	mov    0x40(%rsp),%rdx
+    1438:	48 8b 74 24 30       	mov    0x30(%rsp),%rsi
+    143d:	4c 89 f7             	mov    %r14,%rdi
+    1440:	e8 3b fc ff ff       	call   1080 <memcmp@plt>
+    1445:	85 c0                	test   %eax,%eax
+    1447:	0f 85 1b 06 00 00    	jne    1a68 <main+0x968>
+    144d:	48 8d 84 24 c0 00 00 	lea    0xc0(%rsp),%rax
+    1454:	00 
+    1455:	bf 01 00 00 00       	mov    $0x1,%edi
+    145a:	31 db                	xor    %ebx,%ebx
+    145c:	41 bd 0c 00 00 00    	mov    $0xc,%r13d
+    1462:	48 89 c6             	mov    %rax,%rsi
+    1465:	48 89 44 24 58       	mov    %rax,0x58(%rsp)
+    146a:	e8 e1 fb ff ff       	call   1050 <clock_gettime@plt>
+    146f:	66 0f ef c0          	pxor   %xmm0,%xmm0
+    1473:	66 0f ef c9          	pxor   %xmm1,%xmm1
+    1477:	f2 48 0f 2a 84 24 c8 	cvtsi2sdq 0xc8(%rsp),%xmm0
+    147e:	00 00 00 
+    1481:	f2 0f 59 05 57 2c 00 	mulsd  0x2c57(%rip),%xmm0        # 40e0 <_IO_stdin_used+0xe0>
+    1488:	00 
+    1489:	f2 48 0f 2a 8c 24 c0 	cvtsi2sdq 0xc0(%rsp),%xmm1
+    1490:	00 00 00 
+    1493:	f2 0f 58 c1          	addsd  %xmm1,%xmm0
+    1497:	f2 0f 11 44 24 50    	movsd  %xmm0,0x50(%rsp)
+    149d:	e8 be fb ff ff       	call   1060 <clock@plt>
+    14a2:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    14a7:	89 e8                	mov    %ebp,%eax
+    14a9:	c1 e8 02             	shr    $0x2,%eax
+    14ac:	48 c1 e0 04          	shl    $0x4,%rax
+    14b0:	4e 8d 24 30          	lea    (%rax,%r14,1),%r12
+    14b4:	4c 89 e0             	mov    %r12,%rax
+    14b7:	49 89 dc             	mov    %rbx,%r12
+    14ba:	89 eb                	mov    %ebp,%ebx
+    14bc:	4c 89 f5             	mov    %r14,%rbp
+    14bf:	49 89 c6             	mov    %rax,%r14
+    14c2:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    14c9:	00 00 00 00 
+    14cd:	0f 1f 00             	nopl   (%rax)
+    14d0:	4c 8b 4c 24 18       	mov    0x18(%rsp),%r9
+    14d5:	44 8b 04 24          	mov    (%rsp),%r8d
+    14d9:	89 d9                	mov    %ebx,%ecx
+    14db:	48 89 ea             	mov    %rbp,%rdx
+    14de:	48 8b 7c 24 08       	mov    0x8(%rsp),%rdi
+    14e3:	4c 89 fe             	mov    %r15,%rsi
+    14e6:	e8 05 1e 00 00       	call   32f0 <matvec>
+    14eb:	83 7c 24 20 02       	cmpl   $0x2,0x20(%rsp)
+    14f0:	0f 86 b7 01 00 00    	jbe    16ad <main+0x5ad>
+    14f6:	48 89 ee             	mov    %rbp,%rsi
+    14f9:	66 0f ef c0          	pxor   %xmm0,%xmm0
+    14fd:	66 0f ef e4          	pxor   %xmm4,%xmm4
+    1501:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    1508:	00 00 00 00 
+    150c:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    1513:	00 00 00 00 
+    1517:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    151e:	00 00 00 00 
+    1522:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    1529:	00 00 00 00 
+    152d:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    1534:	00 00 00 00 
+    1538:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+    153f:	00 
+    1540:	f3 0f 6f 16          	movdqu (%rsi),%xmm2
+    1544:	66 0f 6f dc          	movdqa %xmm4,%xmm3
+    1548:	48 83 c6 10          	add    $0x10,%rsi
+    154c:	66 0f 66 da          	pcmpgtd %xmm2,%xmm3
+    1550:	66 0f 6f ca          	movdqa %xmm2,%xmm1
+    1554:	66 0f 62 cb          	punpckldq %xmm3,%xmm1
+    1558:	66 0f 6a d3          	punpckhdq %xmm3,%xmm2
+    155c:	66 0f d4 c1          	paddq  %xmm1,%xmm0
+    1560:	66 0f d4 c2          	paddq  %xmm2,%xmm0
+    1564:	49 39 f6             	cmp    %rsi,%r14
+    1567:	75 d7                	jne    1540 <main+0x440>
+    1569:	66 0f 6f c8          	movdqa %xmm0,%xmm1
+    156d:	66 0f 73 d9 08       	psrldq $0x8,%xmm1
+    1572:	66 0f d4 c1          	paddq  %xmm1,%xmm0
+    1576:	66 48 0f 7e c6       	movq   %xmm0,%rsi
+    157b:	49 01 f4             	add    %rsi,%r12
+    157e:	89 de                	mov    %ebx,%esi
+    1580:	83 e6 fc             	and    $0xfffffffc,%esi
+    1583:	f6 c3 03             	test   $0x3,%bl
+    1586:	74 28                	je     15b0 <main+0x4b0>
+    1588:	89 f7                	mov    %esi,%edi
+    158a:	48 63 7c bd 00       	movslq 0x0(%rbp,%rdi,4),%rdi
+    158f:	49 01 fc             	add    %rdi,%r12
+    1592:	8d 7e 01             	lea    0x1(%rsi),%edi
+    1595:	39 df                	cmp    %ebx,%edi
+    1597:	73 17                	jae    15b0 <main+0x4b0>
+    1599:	48 63 7c bd 00       	movslq 0x0(%rbp,%rdi,4),%rdi
+    159e:	83 c6 02             	add    $0x2,%esi
+    15a1:	49 01 fc             	add    %rdi,%r12
+    15a4:	39 de                	cmp    %ebx,%esi
+    15a6:	73 08                	jae    15b0 <main+0x4b0>
+    15a8:	48 63 74 b5 00       	movslq 0x0(%rbp,%rsi,4),%rsi
+    15ad:	49 01 f4             	add    %rsi,%r12
+    15b0:	41 83 ed 01          	sub    $0x1,%r13d
+    15b4:	0f 85 16 ff ff ff    	jne    14d0 <main+0x3d0>
+    15ba:	4c 8b 54 24 60       	mov    0x60(%rsp),%r10
+    15bf:	4c 8b 5c 24 68       	mov    0x68(%rsp),%r11
+    15c4:	bf 01 00 00 00       	mov    $0x1,%edi
+    15c9:	49 89 ee             	mov    %rbp,%r14
+    15cc:	48 8b 74 24 58       	mov    0x58(%rsp),%rsi
+    15d1:	89 dd                	mov    %ebx,%ebp
+    15d3:	4c 89 54 24 70       	mov    %r10,0x70(%rsp)
+    15d8:	4c 89 5c 24 60       	mov    %r11,0x60(%rsp)
+    15dd:	e8 6e fa ff ff       	call   1050 <clock_gettime@plt>
+    15e2:	66 0f ef c0          	pxor   %xmm0,%xmm0
+    15e6:	66 0f ef c9          	pxor   %xmm1,%xmm1
+    15ea:	f2 48 0f 2a 84 24 c8 	cvtsi2sdq 0xc8(%rsp),%xmm0
+    15f1:	00 00 00 
+    15f4:	f2 0f 59 05 e4 2a 00 	mulsd  0x2ae4(%rip),%xmm0        # 40e0 <_IO_stdin_used+0xe0>
+    15fb:	00 
+    15fc:	f2 48 0f 2a 8c 24 c0 	cvtsi2sdq 0xc0(%rsp),%xmm1
+    1603:	00 00 00 
+    1606:	f2 0f 58 c1          	addsd  %xmm1,%xmm0
+    160a:	f2 0f 5c 44 24 50    	subsd  0x50(%rsp),%xmm0
+    1610:	f2 0f 11 44 24 50    	movsd  %xmm0,0x50(%rsp)
+    1616:	e8 45 fa ff ff       	call   1060 <clock@plt>
+    161b:	48 8b 4c 24 48       	mov    0x48(%rsp),%rcx
+    1620:	66 0f ef c9          	pxor   %xmm1,%xmm1
+    1624:	4c 89 f7             	mov    %r14,%rdi
+    1627:	48 8b 54 24 40       	mov    0x40(%rsp),%rdx
+    162c:	48 8b 74 24 30       	mov    0x30(%rsp),%rsi
+    1631:	4c 89 25 30 4a 00 00 	mov    %r12,0x4a30(%rip)        # 6068 <sink>
+    1638:	48 29 c8             	sub    %rcx,%rax
+    163b:	f2 48 0f 2a c8       	cvtsi2sd %rax,%xmm1
+    1640:	f2 0f 5e 0d a0 2a 00 	divsd  0x2aa0(%rip),%xmm1        # 40e8 <_IO_stdin_used+0xe8>
+    1647:	00 
+    1648:	f2 0f 11 4c 24 18    	movsd  %xmm1,0x18(%rsp)
+    164e:	e8 2d fa ff ff       	call   1080 <memcmp@plt>
+    1653:	85 c0                	test   %eax,%eax
+    1655:	0f 85 03 04 00 00    	jne    1a5e <main+0x95e>
+    165b:	48 83 ec 08          	sub    $0x8,%rsp
+    165f:	48 8d 05 3a 47 00 00 	lea    0x473a(%rip),%rax        # 5da0 <names>
+    1666:	89 de                	mov    %ebx,%esi
+    1668:	41 54                	push   %r12
+    166a:	4c 8b 5c 24 70       	mov    0x70(%rsp),%r11
+    166f:	48 8d 3d 3a 2a 00 00 	lea    0x2a3a(%rip),%rdi        # 40b0 <_IO_stdin_used+0xb0>
+    1676:	f2 0f 10 4c 24 28    	movsd  0x28(%rsp),%xmm1
+    167c:	f2 0f 10 44 24 60    	movsd  0x60(%rsp),%xmm0
+    1682:	44 8b 84 24 88 00 00 	mov    0x88(%rsp),%r8d
+    1689:	00 
+    168a:	48 8b 4c 24 48       	mov    0x48(%rsp),%rcx
+    168f:	8b 54 24 10          	mov    0x10(%rsp),%edx
+    1693:	4e 8b 0c d8          	mov    (%rax,%r11,8),%r9
+    1697:	b8 02 00 00 00       	mov    $0x2,%eax
+    169c:	e8 cf f9 ff ff       	call   1070 <printf@plt>
+    16a1:	58                   	pop    %rax
+    16a2:	5a                   	pop    %rdx
+    16a3:	4c 8b 54 24 70       	mov    0x70(%rsp),%r10
+    16a8:	e9 04 fd ff ff       	jmp    13b1 <main+0x2b1>
+    16ad:	31 f6                	xor    %esi,%esi
+    16af:	e9 d4 fe ff ff       	jmp    1588 <main+0x488>
+    16b4:	49 8b 5c 24 08       	mov    0x8(%r12),%rbx
+    16b9:	48 8d 35 4a 29 00 00 	lea    0x294a(%rip),%rsi        # 400a <_IO_stdin_used+0xa>
+    16c0:	48 89 df             	mov    %rbx,%rdi
+    16c3:	e8 c8 f9 ff ff       	call   1090 <strcmp@plt>
+    16c8:	85 c0                	test   %eax,%eax
+    16ca:	0f 84 b1 00 00 00    	je     1781 <main+0x681>
+    16d0:	ba 0a 00 00 00       	mov    $0xa,%edx
+    16d5:	31 f6                	xor    %esi,%esi
+    16d7:	48 89 df             	mov    %rbx,%rdi
+    16da:	e8 c1 f9 ff ff       	call   10a0 <strtol@plt>
+    16df:	89 c5                	mov    %eax,%ebp
+    16e1:	83 e8 01             	sub    $0x1,%eax
+    16e4:	3d ff 7f 00 00       	cmp    $0x7fff,%eax
+    16e9:	0f 86 8a fa ff ff    	jbe    1179 <main+0x79>
+    16ef:	b8 02 00 00 00       	mov    $0x2,%eax
+    16f4:	48 81 c4 08 01 00 00 	add    $0x108,%rsp
+    16fb:	5b                   	pop    %rbx
+    16fc:	5d                   	pop    %rbp
+    16fd:	41 5c                	pop    %r12
+    16ff:	41 5d                	pop    %r13
+    1701:	41 5e                	pop    %r14
+    1703:	41 5f                	pop    %r15
+    1705:	c3                   	ret
+    1706:	49 8b 7c 24 08       	mov    0x8(%r12),%rdi
+    170b:	ba 0a 00 00 00       	mov    $0xa,%edx
+    1710:	31 f6                	xor    %esi,%esi
+    1712:	e8 89 f9 ff ff       	call   10a0 <strtol@plt>
+    1717:	49 8b 7c 24 10       	mov    0x10(%r12),%rdi
+    171c:	ba 0a 00 00 00       	mov    $0xa,%edx
+    1721:	31 f6                	xor    %esi,%esi
+    1723:	49 89 c5             	mov    %rax,%r13
+    1726:	89 c5                	mov    %eax,%ebp
+    1728:	e8 73 f9 ff ff       	call   10a0 <strtol@plt>
+    172d:	89 04 24             	mov    %eax,(%rsp)
+    1730:	49 89 c6             	mov    %rax,%r14
+    1733:	83 fb 03             	cmp    $0x3,%ebx
+    1736:	75 33                	jne    176b <main+0x66b>
+    1738:	41 bc 03 00 00 00    	mov    $0x3,%r12d
+    173e:	41 83 ed 01          	sub    $0x1,%r13d
+    1742:	41 81 fd ff 7f 00 00 	cmp    $0x7fff,%r13d
+    1749:	77 a4                	ja     16ef <main+0x5ef>
+    174b:	41 8d 46 ff          	lea    -0x1(%r14),%eax
+    174f:	3d ff 1f 00 00       	cmp    $0x1fff,%eax
+    1754:	77 99                	ja     16ef <main+0x5ef>
+    1756:	41 80 e6 3f          	and    $0x3f,%r14b
+    175a:	75 93                	jne    16ef <main+0x5ef>
+    175c:	41 8d 44 24 ff       	lea    -0x1(%r12),%eax
+    1761:	83 f8 63             	cmp    $0x63,%eax
+    1764:	77 89                	ja     16ef <main+0x5ef>
+    1766:	e9 1b fa ff ff       	jmp    1186 <main+0x86>
+    176b:	49 8b 7c 24 18       	mov    0x18(%r12),%rdi
+    1770:	ba 0a 00 00 00       	mov    $0xa,%edx
+    1775:	31 f6                	xor    %esi,%esi
+    1777:	e8 24 f9 ff ff       	call   10a0 <strtol@plt>
+    177c:	41 89 c4             	mov    %eax,%r12d
+    177f:	eb bd                	jmp    173e <main+0x63e>
+    1781:	31 f6                	xor    %esi,%esi
+    1783:	48 8d 84 24 a1 00 00 	lea    0xa1(%rsp),%rax
+    178a:	00 
+    178b:	4c 8d bc 24 c0 00 00 	lea    0xc0(%rsp),%r15
+    1792:	00 
+    1793:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+    1798:	48 8d 84 24 c1 00 00 	lea    0xc1(%rsp),%rax
+    179f:	00 
+    17a0:	4d 89 fe             	mov    %r15,%r14
+    17a3:	4c 8d ac 24 00 01 00 	lea    0x100(%rsp),%r13
+    17aa:	00 
+    17ab:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    17b0:	48 8d 84 24 90 00 00 	lea    0x90(%rsp),%rax
+    17b7:	00 
+    17b8:	4c 8d 25 5a 28 00 00 	lea    0x285a(%rip),%r12        # 4019 <_IO_stdin_used+0x19>
+    17bf:	4d 89 ef             	mov    %r13,%r15
+    17c2:	48 89 34 24          	mov    %rsi,(%rsp)
+    17c6:	48 83 3c 24 03       	cmpq   $0x3,(%rsp)
+    17cb:	48 8d 1d 36 28 00 00 	lea    0x2836(%rip),%rbx        # 4008 <_IO_stdin_used+0x8>
+    17d2:	48 8d 2d 4d 28 00 00 	lea    0x284d(%rip),%rbp        # 4026 <_IO_stdin_used+0x26>
+    17d9:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    17de:	48 8d 84 24 a0 00 00 	lea    0xa0(%rsp),%rax
+    17e5:	00 
+    17e6:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    17eb:	8b 05 67 48 00 00    	mov    0x4867(%rip),%eax        # 6058 <rng>
+    17f1:	0f 86 07 02 00 00    	jbe    19fe <main+0x8fe>
+    17f7:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+    17fe:	00 00 
+    1800:	48 8b 74 24 10       	mov    0x10(%rsp),%rsi
+    1805:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    180c:	00 00 00 00 
+    1810:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    1817:	00 00 00 00 
+    181b:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    1822:	00 00 00 00 
+    1826:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    182d:	00 00 00 00 
+    1831:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    1838:	00 00 00 00 
+    183c:	0f 1f 40 00          	nopl   0x0(%rax)
+    1840:	89 c2                	mov    %eax,%edx
+    1842:	48 83 c6 01          	add    $0x1,%rsi
+    1846:	c1 e2 0d             	shl    $0xd,%edx
+    1849:	31 d0                	xor    %edx,%eax
+    184b:	89 c2                	mov    %eax,%edx
+    184d:	c1 ea 11             	shr    $0x11,%edx
+    1850:	31 c2                	xor    %eax,%edx
+    1852:	89 d0                	mov    %edx,%eax
+    1854:	c1 e0 05             	shl    $0x5,%eax
+    1857:	31 d0                	xor    %edx,%eax
+    1859:	88 46 ff             	mov    %al,-0x1(%rsi)
+    185c:	49 39 f6             	cmp    %rsi,%r14
+    185f:	75 df                	jne    1840 <main+0x740>
+    1861:	4c 89 f6             	mov    %r14,%rsi
+    1864:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    186b:	00 00 00 00 
+    186f:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    1876:	00 00 00 00 
+    187a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    1880:	89 c2                	mov    %eax,%edx
+    1882:	48 83 c6 01          	add    $0x1,%rsi
+    1886:	c1 e2 0d             	shl    $0xd,%edx
+    1889:	31 d0                	xor    %edx,%eax
+    188b:	89 c2                	mov    %eax,%edx
+    188d:	c1 ea 11             	shr    $0x11,%edx
+    1890:	31 c2                	xor    %eax,%edx
+    1892:	89 d0                	mov    %edx,%eax
+    1894:	c1 e0 05             	shl    $0x5,%eax
+    1897:	31 d0                	xor    %edx,%eax
+    1899:	88 46 ff             	mov    %al,-0x1(%rsi)
+    189c:	49 39 f7             	cmp    %rsi,%r15
+    189f:	75 df                	jne    1880 <main+0x780>
+    18a1:	89 05 b1 47 00 00    	mov    %eax,0x47b1(%rip)        # 6058 <rng>
+    18a7:	48 8d 3d 64 27 00 00 	lea    0x2764(%rip),%rdi        # 4012 <_IO_stdin_used+0x12>
+    18ae:	31 c0                	xor    %eax,%eax
+    18b0:	e8 bb f7 ff ff       	call   1070 <printf@plt>
+    18b5:	0f b6 94 24 a0 00 00 	movzbl 0xa0(%rsp),%edx
+    18bc:	00 
+    18bd:	48 8d 35 45 27 00 00 	lea    0x2745(%rip),%rsi        # 4009 <_IO_stdin_used+0x9>
+    18c4:	31 c0                	xor    %eax,%eax
+    18c6:	4c 89 e7             	mov    %r12,%rdi
+    18c9:	e8 a2 f7 ff ff       	call   1070 <printf@plt>
+    18ce:	4c 8b 6c 24 20       	mov    0x20(%rsp),%r13
+    18d3:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    18da:	00 00 00 00 
+    18de:	66 90                	xchg   %ax,%ax
+    18e0:	41 0f b6 55 00       	movzbl 0x0(%r13),%edx
+    18e5:	48 89 de             	mov    %rbx,%rsi
+    18e8:	4c 89 e7             	mov    %r12,%rdi
+    18eb:	31 c0                	xor    %eax,%eax
+    18ed:	49 83 c5 01          	add    $0x1,%r13
+    18f1:	e8 7a f7 ff ff       	call   1070 <printf@plt>
+    18f6:	4d 39 ee             	cmp    %r13,%r14
+    18f9:	75 e5                	jne    18e0 <main+0x7e0>
+    18fb:	48 8d 3d 1c 27 00 00 	lea    0x271c(%rip),%rdi        # 401e <_IO_stdin_used+0x1e>
+    1902:	31 c0                	xor    %eax,%eax
+    1904:	e8 67 f7 ff ff       	call   1070 <printf@plt>
+    1909:	0f be 94 24 c0 00 00 	movsbl 0xc0(%rsp),%edx
+    1910:	00 
+    1911:	48 8d 35 f1 26 00 00 	lea    0x26f1(%rip),%rsi        # 4009 <_IO_stdin_used+0x9>
+    1918:	31 c0                	xor    %eax,%eax
+    191a:	48 89 ef             	mov    %rbp,%rdi
+    191d:	e8 4e f7 ff ff       	call   1070 <printf@plt>
+    1922:	4c 8b 6c 24 28       	mov    0x28(%rsp),%r13
+    1927:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+    192e:	00 00 
+    1930:	41 0f be 55 00       	movsbl 0x0(%r13),%edx
+    1935:	48 89 de             	mov    %rbx,%rsi
+    1938:	48 89 ef             	mov    %rbp,%rdi
+    193b:	31 c0                	xor    %eax,%eax
+    193d:	49 83 c5 01          	add    $0x1,%r13
+    1941:	e8 2a f7 ff ff       	call   1070 <printf@plt>
+    1946:	4d 39 fd             	cmp    %r15,%r13
+    1949:	75 e5                	jne    1930 <main+0x830>
+    194b:	48 8d 3d d9 26 00 00 	lea    0x26d9(%rip),%rdi        # 402b <_IO_stdin_used+0x2b>
+    1952:	31 c0                	xor    %eax,%eax
+    1954:	45 31 ed             	xor    %r13d,%r13d
+    1957:	e8 14 f7 ff ff       	call   1070 <printf@plt>
+    195c:	45 31 d2             	xor    %r10d,%r10d
+    195f:	4c 89 7c 24 18       	mov    %r15,0x18(%rsp)
+    1964:	45 89 d7             	mov    %r10d,%r15d
+    1967:	48 8b 44 24 08       	mov    0x8(%rsp),%rax
+    196c:	42 8b 3c a8          	mov    (%rax,%r13,4),%edi
+    1970:	85 ff                	test   %edi,%edi
+    1972:	74 49                	je     19bd <main+0x8bd>
+    1974:	48 8d 05 45 44 00 00 	lea    0x4445(%rip),%rax        # 5dc0 <fns>
+    197b:	48 8b 7c 24 10       	mov    0x10(%rsp),%rdi
+    1980:	4c 89 f6             	mov    %r14,%rsi
+    1983:	42 ff 14 e8          	call   *(%rax,%r13,8)
+    1987:	45 85 ff             	test   %r15d,%r15d
+    198a:	48 8d 35 77 26 00 00 	lea    0x2677(%rip),%rsi        # 4008 <_IO_stdin_used+0x8>
+    1991:	48 8d 3d 9b 26 00 00 	lea    0x269b(%rip),%rdi        # 4033 <_IO_stdin_used+0x33>
+    1998:	89 c1                	mov    %eax,%ecx
+    199a:	48 8d 05 ff 43 00 00 	lea    0x43ff(%rip),%rax        # 5da0 <names>
+    19a1:	41 bf 01 00 00 00    	mov    $0x1,%r15d
+    19a7:	4a 8b 14 e8          	mov    (%rax,%r13,8),%rdx
+    19ab:	48 8d 05 57 26 00 00 	lea    0x2657(%rip),%rax        # 4009 <_IO_stdin_used+0x9>
+    19b2:	48 0f 44 f0          	cmove  %rax,%rsi
+    19b6:	31 c0                	xor    %eax,%eax
+    19b8:	e8 b3 f6 ff ff       	call   1070 <printf@plt>
+    19bd:	49 83 c5 01          	add    $0x1,%r13
+    19c1:	49 83 fd 04          	cmp    $0x4,%r13
+    19c5:	75 a0                	jne    1967 <main+0x867>
+    19c7:	48 8d 3d 6f 26 00 00 	lea    0x266f(%rip),%rdi        # 403d <_IO_stdin_used+0x3d>
+    19ce:	4c 8b 7c 24 18       	mov    0x18(%rsp),%r15
+    19d3:	e8 68 f6 ff ff       	call   1040 <puts@plt>
+    19d8:	48 83 04 24 01       	addq   $0x1,(%rsp)
+    19dd:	48 8b 04 24          	mov    (%rsp),%rax
+    19e1:	48 3d 2c 01 00 00    	cmp    $0x12c,%rax
+    19e7:	0f 84 0c fa ff ff    	je     13f9 <main+0x2f9>
+    19ed:	48 83 3c 24 03       	cmpq   $0x3,(%rsp)
+    19f2:	8b 05 60 46 00 00    	mov    0x4660(%rip),%eax        # 6058 <rng>
+    19f8:	0f 87 02 fe ff ff    	ja     1800 <main+0x700>
+    19fe:	48 8b 44 24 10       	mov    0x10(%rsp),%rax
+    1a03:	48 8b 0c 24          	mov    (%rsp),%rcx
+    1a07:	48 8d b4 24 8c 00 00 	lea    0x8c(%rsp),%rsi
+    1a0e:	00 
+    1a0f:	8b 3d ef 25 00 00    	mov    0x25ef(%rip),%edi        # 4004 <_IO_stdin_used+0x4>
+    1a15:	48 83 c0 01          	add    $0x1,%rax
+    1a19:	89 bc 24 8c 00 00 00 	mov    %edi,0x8c(%rsp)
+    1a20:	0f b6 14 0e          	movzbl (%rsi,%rcx,1),%edx
+    1a24:	88 50 ff             	mov    %dl,-0x1(%rax)
+    1a27:	49 39 c6             	cmp    %rax,%r14
+    1a2a:	75 e3                	jne    1a0f <main+0x90f>
+    1a2c:	31 d2                	xor    %edx,%edx
+    1a2e:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    1a35:	00 00 00 00 
+    1a39:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    1a40:	89 d0                	mov    %edx,%eax
+    1a42:	48 83 c2 01          	add    $0x1,%rdx
+    1a46:	83 e0 01             	and    $0x1,%eax
+    1a49:	f7 d8                	neg    %eax
+    1a4b:	83 c0 80             	add    $0xffffff80,%eax
+    1a4e:	42 88 44 32 ff       	mov    %al,-0x1(%rdx,%r14,1)
+    1a53:	48 83 fa 40          	cmp    $0x40,%rdx
+    1a57:	75 e7                	jne    1a40 <main+0x940>
+    1a59:	e9 49 fe ff ff       	jmp    18a7 <main+0x7a7>
+    1a5e:	b8 05 00 00 00       	mov    $0x5,%eax
+    1a63:	e9 8c fc ff ff       	jmp    16f4 <main+0x5f4>
+    1a68:	b8 04 00 00 00       	mov    $0x4,%eax
+    1a6d:	e9 82 fc ff ff       	jmp    16f4 <main+0x5f4>
+    1a72:	b8 03 00 00 00       	mov    $0x3,%eax
+    1a77:	e9 78 fc ff ff       	jmp    16f4 <main+0x5f4>
+    1a7c:	0f 1f 40 00          	nopl   0x0(%rax)
+
+0000000000001a80 <__cpu_indicator_init>:
+    1a80:	f3 0f 1e fa          	endbr64
+    1a84:	8b 05 f6 45 00 00    	mov    0x45f6(%rip),%eax        # 6080 <__cpu_model>
+    1a8a:	85 c0                	test   %eax,%eax
+    1a8c:	0f 85 37 07 00 00    	jne    21c9 <__cpu_indicator_init+0x749>
+    1a92:	41 57                	push   %r15
+    1a94:	31 c0                	xor    %eax,%eax
+    1a96:	41 56                	push   %r14
+    1a98:	41 55                	push   %r13
+    1a9a:	41 54                	push   %r12
+    1a9c:	55                   	push   %rbp
+    1a9d:	53                   	push   %rbx
+    1a9e:	0f a2                	cpuid
+    1aa0:	85 c0                	test   %eax,%eax
+    1aa2:	0f 84 09 07 00 00    	je     21b1 <__cpu_indicator_init+0x731>
+    1aa8:	31 c0                	xor    %eax,%eax
+    1aaa:	0f a2                	cpuid
+    1aac:	41 89 db             	mov    %ebx,%r11d
+    1aaf:	89 c7                	mov    %eax,%edi
+    1ab1:	85 c0                	test   %eax,%eax
+    1ab3:	0f 8e f8 06 00 00    	jle    21b1 <__cpu_indicator_init+0x731>
+    1ab9:	31 c0                	xor    %eax,%eax
+    1abb:	0f a2                	cpuid
+    1abd:	85 c0                	test   %eax,%eax
+    1abf:	0f 84 ec 06 00 00    	je     21b1 <__cpu_indicator_init+0x731>
+    1ac5:	b8 01 00 00 00       	mov    $0x1,%eax
+    1aca:	0f a2                	cpuid
+    1acc:	41 89 c1             	mov    %eax,%r9d
+    1acf:	c1 e8 04             	shr    $0x4,%eax
+    1ad2:	89 cb                	mov    %ecx,%ebx
+    1ad4:	41 89 d7             	mov    %edx,%r15d
+    1ad7:	83 e0 0f             	and    $0xf,%eax
+    1ada:	45 89 ca             	mov    %r9d,%r10d
+    1add:	41 89 c8             	mov    %ecx,%r8d
+    1ae0:	89 44 24 f8          	mov    %eax,-0x8(%rsp)
+    1ae4:	44 89 c8             	mov    %r9d,%eax
+    1ae7:	41 c1 ea 08          	shr    $0x8,%r10d
+    1aeb:	c1 e8 0c             	shr    $0xc,%eax
+    1aee:	41 83 e2 0f          	and    $0xf,%r10d
+    1af2:	25 f0 00 00 00       	and    $0xf0,%eax
+    1af7:	89 44 24 fc          	mov    %eax,-0x4(%rsp)
+    1afb:	81 e3 00 00 00 08    	and    $0x8000000,%ebx
+    1b01:	0f 85 c5 06 00 00    	jne    21cc <__cpu_indicator_init+0x74c>
+    1b07:	45 31 f6             	xor    %r14d,%r14d
+    1b0a:	45 31 ed             	xor    %r13d,%r13d
+    1b0d:	45 31 e4             	xor    %r12d,%r12d
+    1b10:	31 ed                	xor    %ebp,%ebp
+    1b12:	41 f7 c7 00 80 00 00 	test   $0x8000,%r15d
+    1b19:	74 07                	je     1b22 <__cpu_indicator_init+0xa2>
+    1b1b:	83 0d 6a 45 00 00 01 	orl    $0x1,0x456a(%rip)        # 608c <__cpu_model+0xc>
+    1b22:	41 f7 c7 00 00 80 00 	test   $0x800000,%r15d
+    1b29:	74 07                	je     1b32 <__cpu_indicator_init+0xb2>
+    1b2b:	83 0d 5a 45 00 00 02 	orl    $0x2,0x455a(%rip)        # 608c <__cpu_model+0xc>
+    1b32:	41 f7 c7 00 00 00 02 	test   $0x2000000,%r15d
+    1b39:	74 07                	je     1b42 <__cpu_indicator_init+0xc2>
+    1b3b:	83 0d 4a 45 00 00 08 	orl    $0x8,0x454a(%rip)        # 608c <__cpu_model+0xc>
+    1b42:	41 f7 c7 00 00 00 04 	test   $0x4000000,%r15d
+    1b49:	74 07                	je     1b52 <__cpu_indicator_init+0xd2>
+    1b4b:	83 0d 3a 45 00 00 10 	orl    $0x10,0x453a(%rip)        # 608c <__cpu_model+0xc>
+    1b52:	8b 35 18 45 00 00    	mov    0x4518(%rip),%esi        # 6070 <__cpu_features2>
+    1b58:	41 f7 c7 00 01 00 00 	test   $0x100,%r15d
+    1b5f:	0f 85 41 07 00 00    	jne    22a6 <__cpu_indicator_init+0x826>
+    1b65:	41 81 e7 00 00 00 01 	and    $0x1000000,%r15d
+    1b6c:	0f 85 56 07 00 00    	jne    22c8 <__cpu_indicator_init+0x848>
+    1b72:	41 f7 c0 00 00 80 00 	test   $0x800000,%r8d
+    1b79:	74 07                	je     1b82 <__cpu_indicator_init+0x102>
+    1b7b:	83 0d 0a 45 00 00 04 	orl    $0x4,0x450a(%rip)        # 608c <__cpu_model+0xc>
+    1b82:	44 89 c0             	mov    %r8d,%eax
+    1b85:	25 00 00 00 02       	and    $0x2000000,%eax
+    1b8a:	74 0a                	je     1b96 <__cpu_indicator_init+0x116>
+    1b8c:	81 0d f6 44 00 00 00 	orl    $0x40000,0x44f6(%rip)        # 608c <__cpu_model+0xc>
+    1b93:	00 04 00 
+    1b96:	41 f6 c0 02          	test   $0x2,%r8b
+    1b9a:	74 0a                	je     1ba6 <__cpu_indicator_init+0x126>
+    1b9c:	81 0d e6 44 00 00 00 	orl    $0x80000,0x44e6(%rip)        # 608c <__cpu_model+0xc>
+    1ba3:	00 08 00 
+    1ba6:	41 f6 c0 01          	test   $0x1,%r8b
+    1baa:	74 07                	je     1bb3 <__cpu_indicator_init+0x133>
+    1bac:	83 0d d9 44 00 00 20 	orl    $0x20,0x44d9(%rip)        # 608c <__cpu_model+0xc>
+    1bb3:	41 f7 c0 00 02 00 00 	test   $0x200,%r8d
+    1bba:	74 07                	je     1bc3 <__cpu_indicator_init+0x143>
+    1bbc:	83 0d c9 44 00 00 40 	orl    $0x40,0x44c9(%rip)        # 608c <__cpu_model+0xc>
+    1bc3:	41 f7 c0 00 00 08 00 	test   $0x80000,%r8d
+    1bca:	74 0a                	je     1bd6 <__cpu_indicator_init+0x156>
+    1bcc:	81 0d b6 44 00 00 80 	orl    $0x80,0x44b6(%rip)        # 608c <__cpu_model+0xc>
+    1bd3:	00 00 00 
+    1bd6:	41 f7 c0 00 00 10 00 	test   $0x100000,%r8d
+    1bdd:	74 0a                	je     1be9 <__cpu_indicator_init+0x169>
+    1bdf:	81 0d a3 44 00 00 00 	orl    $0x100,0x44a3(%rip)        # 608c <__cpu_model+0xc>
+    1be6:	01 00 00 
+    1be9:	85 db                	test   %ebx,%ebx
+    1beb:	0f 85 c6 06 00 00    	jne    22b7 <__cpu_indicator_init+0x837>
+    1bf1:	41 f7 c0 00 20 00 00 	test   $0x2000,%r8d
+    1bf8:	0f 85 07 07 00 00    	jne    2305 <__cpu_indicator_init+0x885>
+    1bfe:	41 f7 c0 00 00 40 00 	test   $0x400000,%r8d
+    1c05:	0f 85 e9 06 00 00    	jne    22f4 <__cpu_indicator_init+0x874>
+    1c0b:	85 c0                	test   %eax,%eax
+    1c0d:	74 0a                	je     1c19 <__cpu_indicator_init+0x199>
+    1c0f:	81 0d 73 44 00 00 00 	orl    $0x40000,0x4473(%rip)        # 608c <__cpu_model+0xc>
+    1c16:	00 04 00 
+    1c19:	41 f7 c0 00 00 00 40 	test   $0x40000000,%r8d
+    1c20:	0f 85 c2 06 00 00    	jne    22e8 <__cpu_indicator_init+0x868>
+    1c26:	41 f7 c0 00 00 00 04 	test   $0x4000000,%r8d
+    1c2d:	0f 85 a6 06 00 00    	jne    22d9 <__cpu_indicator_init+0x859>
+    1c33:	85 ed                	test   %ebp,%ebp
+    1c35:	74 33                	je     1c6a <__cpu_indicator_init+0x1ea>
+    1c37:	41 f7 c0 00 00 00 10 	test   $0x10000000,%r8d
+    1c3e:	74 0a                	je     1c4a <__cpu_indicator_init+0x1ca>
+    1c40:	81 0d 42 44 00 00 00 	orl    $0x200,0x4442(%rip)        # 608c <__cpu_model+0xc>
+    1c47:	02 00 00 
+    1c4a:	41 f7 c0 00 10 00 00 	test   $0x1000,%r8d
+    1c51:	74 0a                	je     1c5d <__cpu_indicator_init+0x1dd>
+    1c53:	81 0d 2f 44 00 00 00 	orl    $0x4000,0x442f(%rip)        # 608c <__cpu_model+0xc>
+    1c5a:	40 00 00 
+    1c5d:	41 81 e0 00 00 00 20 	and    $0x20000000,%r8d
+    1c64:	0f 85 fb 0d 00 00    	jne    2a65 <__cpu_indicator_init+0xfe5>
+    1c6a:	83 ff 06             	cmp    $0x6,%edi
+    1c6d:	0f 86 13 04 00 00    	jbe    2086 <__cpu_indicator_init+0x606>
+    1c73:	b8 07 00 00 00       	mov    $0x7,%eax
+    1c78:	31 c9                	xor    %ecx,%ecx
+    1c7a:	0f a2                	cpuid
+    1c7c:	41 89 c8             	mov    %ecx,%r8d
+    1c7f:	f6 c3 08             	test   $0x8,%bl
+    1c82:	74 0a                	je     1c8e <__cpu_indicator_init+0x20e>
+    1c84:	81 0d fe 43 00 00 00 	orl    $0x10000,0x43fe(%rip)        # 608c <__cpu_model+0xc>
+    1c8b:	00 01 00 
+    1c8e:	f6 c3 04             	test   $0x4,%bl
+    1c91:	0f 85 bf 0d 00 00    	jne    2a56 <__cpu_indicator_init+0xfd6>
+    1c97:	f6 c3 10             	test   $0x10,%bl
+    1c9a:	0f 85 c7 0c 00 00    	jne    2967 <__cpu_indicator_init+0xee7>
+    1ca0:	f6 c7 08             	test   $0x8,%bh
+    1ca3:	0f 85 af 0c 00 00    	jne    2958 <__cpu_indicator_init+0xed8>
+    1ca9:	85 ed                	test   %ebp,%ebp
+    1cab:	74 29                	je     1cd6 <__cpu_indicator_init+0x256>
+    1cad:	f6 c3 20             	test   $0x20,%bl
+    1cb0:	74 0a                	je     1cbc <__cpu_indicator_init+0x23c>
+    1cb2:	81 0d d0 43 00 00 00 	orl    $0x400,0x43d0(%rip)        # 608c <__cpu_model+0xc>
+    1cb9:	04 00 00 
+    1cbc:	41 f7 c0 00 04 00 00 	test   $0x400,%r8d
+    1cc3:	0f 85 84 08 00 00    	jne    254d <__cpu_indicator_init+0xacd>
+    1cc9:	41 f7 c0 00 02 00 00 	test   $0x200,%r8d
+    1cd0:	0f 85 68 08 00 00    	jne    253e <__cpu_indicator_init+0xabe>
+    1cd6:	f6 c7 01             	test   $0x1,%bh
+    1cd9:	74 0a                	je     1ce5 <__cpu_indicator_init+0x265>
+    1cdb:	81 0d a7 43 00 00 00 	orl    $0x20000,0x43a7(%rip)        # 608c <__cpu_model+0xc>
+    1ce2:	00 02 00 
+    1ce5:	f6 c3 01             	test   $0x1,%bl
+    1ce8:	0f 85 a5 0c 00 00    	jne    2993 <__cpu_indicator_init+0xf13>
+    1cee:	f7 c3 00 00 04 00    	test   $0x40000,%ebx
+    1cf4:	0f 85 8d 0c 00 00    	jne    2987 <__cpu_indicator_init+0xf07>
+    1cfa:	f7 c3 00 00 08 00    	test   $0x80000,%ebx
+    1d00:	0f 85 53 0e 00 00    	jne    2b59 <__cpu_indicator_init+0x10d9>
+    1d06:	f7 c3 00 00 00 20    	test   $0x20000000,%ebx
+    1d0c:	0f 85 38 0e 00 00    	jne    2b4a <__cpu_indicator_init+0x10ca>
+    1d12:	f7 c3 00 00 80 00    	test   $0x800000,%ebx
+    1d18:	0f 85 1b 0e 00 00    	jne    2b39 <__cpu_indicator_init+0x10b9>
+    1d1e:	f7 c3 00 00 00 01    	test   $0x1000000,%ebx
+    1d24:	0f 85 fe 0d 00 00    	jne    2b28 <__cpu_indicator_init+0x10a8>
+    1d2a:	41 f6 c0 01          	test   $0x1,%r8b
+    1d2e:	0f 85 e8 0d 00 00    	jne    2b1c <__cpu_indicator_init+0x109c>
+    1d34:	41 f6 c0 10          	test   $0x10,%r8b
+    1d38:	0f 85 d2 0d 00 00    	jne    2b10 <__cpu_indicator_init+0x1090>
+    1d3e:	41 f7 c0 00 00 40 00 	test   $0x400000,%r8d
+    1d45:	0f 85 b9 0d 00 00    	jne    2b04 <__cpu_indicator_init+0x1084>
+    1d4b:	41 f7 c0 00 01 00 00 	test   $0x100,%r8d
+    1d52:	0f 85 9e 0d 00 00    	jne    2af6 <__cpu_indicator_init+0x1076>
+    1d58:	41 f7 c0 00 00 00 08 	test   $0x8000000,%r8d
+    1d5f:	0f 85 80 0d 00 00    	jne    2ae5 <__cpu_indicator_init+0x1065>
+    1d65:	41 f7 c0 00 00 00 10 	test   $0x10000000,%r8d
+    1d6c:	0f 85 62 0d 00 00    	jne    2ad4 <__cpu_indicator_init+0x1054>
+    1d72:	41 f7 c0 00 00 00 20 	test   $0x20000000,%r8d
+    1d79:	0f 85 44 0d 00 00    	jne    2ac3 <__cpu_indicator_init+0x1043>
+    1d7f:	41 f7 c0 00 00 00 02 	test   $0x2000000,%r8d
+    1d86:	0f 85 26 0d 00 00    	jne    2ab2 <__cpu_indicator_init+0x1032>
+    1d8c:	41 f6 c0 20          	test   $0x20,%r8b
+    1d90:	0f 85 0d 0d 00 00    	jne    2aa3 <__cpu_indicator_init+0x1023>
+    1d96:	41 f6 c0 80          	test   $0x80,%r8b
+    1d9a:	0f 85 f4 0c 00 00    	jne    2a94 <__cpu_indicator_init+0x1014>
+    1da0:	f6 c6 40             	test   $0x40,%dh
+    1da3:	0f 85 dc 0c 00 00    	jne    2a85 <__cpu_indicator_init+0x1005>
+    1da9:	f7 c2 00 00 01 00    	test   $0x10000,%edx
+    1daf:	0f 85 c1 0c 00 00    	jne    2a76 <__cpu_indicator_init+0xff6>
+    1db5:	f7 c2 00 00 04 00    	test   $0x40000,%edx
+    1dbb:	0f 85 73 0c 00 00    	jne    2a34 <__cpu_indicator_init+0xfb4>
+    1dc1:	f7 c2 00 00 10 00    	test   $0x100000,%edx
+    1dc7:	0f 85 56 0c 00 00    	jne    2a23 <__cpu_indicator_init+0xfa3>
+    1dcd:	f6 c2 20             	test   $0x20,%dl
+    1dd0:	0f 85 a2 0b 00 00    	jne    2978 <__cpu_indicator_init+0xef8>
+    1dd6:	45 85 ed             	test   %r13d,%r13d
+    1dd9:	74 24                	je     1dff <__cpu_indicator_init+0x37f>
+    1ddb:	f7 c2 00 00 00 01    	test   $0x1000000,%edx
+    1de1:	0f 85 fe 06 00 00    	jne    24e5 <__cpu_indicator_init+0xa65>
+    1de7:	f7 c2 00 00 00 02    	test   $0x2000000,%edx
+    1ded:	0f 85 c7 06 00 00    	jne    24ba <__cpu_indicator_init+0xa3a>
+    1df3:	f7 c2 00 00 40 00    	test   $0x400000,%edx
+    1df9:	0f 85 ac 06 00 00    	jne    24ab <__cpu_indicator_init+0xa2b>
+    1dff:	45 85 e4             	test   %r12d,%r12d
+    1e02:	0f 84 06 01 00 00    	je     1f0e <__cpu_indicator_init+0x48e>
+    1e08:	f7 c3 00 00 01 00    	test   $0x10000,%ebx
+    1e0e:	74 0a                	je     1e1a <__cpu_indicator_init+0x39a>
+    1e10:	81 0d 72 42 00 00 00 	orl    $0x8000,0x4272(%rip)        # 608c <__cpu_model+0xc>
+    1e17:	80 00 00 
+    1e1a:	85 db                	test   %ebx,%ebx
+    1e1c:	0f 88 12 06 00 00    	js     2434 <__cpu_indicator_init+0x9b4>
+    1e22:	f7 c3 00 00 00 40    	test   $0x40000000,%ebx
+    1e28:	74 0a                	je     1e34 <__cpu_indicator_init+0x3b4>
+    1e2a:	81 0d 58 42 00 00 00 	orl    $0x200000,0x4258(%rip)        # 608c <__cpu_model+0xc>
+    1e31:	00 20 00 
+    1e34:	f7 c3 00 00 02 00    	test   $0x20000,%ebx
+    1e3a:	74 0a                	je     1e46 <__cpu_indicator_init+0x3c6>
+    1e3c:	81 0d 46 42 00 00 00 	orl    $0x400000,0x4246(%rip)        # 608c <__cpu_model+0xc>
+    1e43:	00 40 00 
+    1e46:	f7 c3 00 00 00 10    	test   $0x10000000,%ebx
+    1e4c:	74 0a                	je     1e58 <__cpu_indicator_init+0x3d8>
+    1e4e:	81 0d 34 42 00 00 00 	orl    $0x800000,0x4234(%rip)        # 608c <__cpu_model+0xc>
+    1e55:	00 80 00 
+    1e58:	f7 c3 00 00 00 04    	test   $0x4000000,%ebx
+    1e5e:	74 0a                	je     1e6a <__cpu_indicator_init+0x3ea>
+    1e60:	81 0d 22 42 00 00 00 	orl    $0x2000000,0x4222(%rip)        # 608c <__cpu_model+0xc>
+    1e67:	00 00 02 
+    1e6a:	f7 c3 00 00 00 08    	test   $0x8000000,%ebx
+    1e70:	74 0a                	je     1e7c <__cpu_indicator_init+0x3fc>
+    1e72:	81 0d 10 42 00 00 00 	orl    $0x1000000,0x4210(%rip)        # 608c <__cpu_model+0xc>
+    1e79:	00 00 01 
+    1e7c:	81 e3 00 00 20 00    	and    $0x200000,%ebx
+    1e82:	74 0a                	je     1e8e <__cpu_indicator_init+0x40e>
+    1e84:	81 0d fe 41 00 00 00 	orl    $0x8000000,0x41fe(%rip)        # 608c <__cpu_model+0xc>
+    1e8b:	00 00 08 
+    1e8e:	41 f6 c0 02          	test   $0x2,%r8b
+    1e92:	74 0a                	je     1e9e <__cpu_indicator_init+0x41e>
+    1e94:	81 0d ee 41 00 00 00 	orl    $0x4000000,0x41ee(%rip)        # 608c <__cpu_model+0xc>
+    1e9b:	00 00 04 
+    1e9e:	41 f6 c0 40          	test   $0x40,%r8b
+    1ea2:	74 0a                	je     1eae <__cpu_indicator_init+0x42e>
+    1ea4:	81 0d de 41 00 00 00 	orl    $0x80000000,0x41de(%rip)        # 608c <__cpu_model+0xc>
+    1eab:	00 00 80 
+    1eae:	41 f7 c0 00 08 00 00 	test   $0x800,%r8d
+    1eb5:	0f 85 1c 06 00 00    	jne    24d7 <__cpu_indicator_init+0xa57>
+    1ebb:	41 f7 c0 00 10 00 00 	test   $0x1000,%r8d
+    1ec2:	0f 85 01 06 00 00    	jne    24c9 <__cpu_indicator_init+0xa49>
+    1ec8:	41 f7 c0 00 40 00 00 	test   $0x4000,%r8d
+    1ecf:	74 0a                	je     1edb <__cpu_indicator_init+0x45b>
+    1ed1:	81 0d b1 41 00 00 00 	orl    $0x40000000,0x41b1(%rip)        # 608c <__cpu_model+0xc>
+    1ed8:	00 00 40 
+    1edb:	f6 c2 04             	test   $0x4,%dl
+    1ede:	74 0a                	je     1eea <__cpu_indicator_init+0x46a>
+    1ee0:	81 0d a2 41 00 00 00 	orl    $0x10000000,0x41a2(%rip)        # 608c <__cpu_model+0xc>
+    1ee7:	00 00 10 
+    1eea:	f6 c2 08             	test   $0x8,%dl
+    1eed:	74 0a                	je     1ef9 <__cpu_indicator_init+0x479>
+    1eef:	81 0d 93 41 00 00 00 	orl    $0x20000000,0x4193(%rip)        # 608c <__cpu_model+0xc>
+    1ef6:	00 00 20 
+    1ef9:	f6 c6 01             	test   $0x1,%dh
+    1efc:	0f 85 f2 05 00 00    	jne    24f4 <__cpu_indicator_init+0xa74>
+    1f02:	81 e2 00 00 80 00    	and    $0x800000,%edx
+    1f08:	0f 85 8e 05 00 00    	jne    249c <__cpu_indicator_init+0xa1c>
+    1f0e:	85 c0                	test   %eax,%eax
+    1f10:	0f 84 00 04 00 00    	je     2316 <__cpu_indicator_init+0x896>
+    1f16:	b8 07 00 00 00       	mov    $0x7,%eax
+    1f1b:	b9 01 00 00 00       	mov    $0x1,%ecx
+    1f20:	0f a2                	cpuid
+    1f22:	a9 00 00 40 00       	test   $0x400000,%eax
+    1f27:	0f 85 60 05 00 00    	jne    248d <__cpu_indicator_init+0xa0d>
+    1f2d:	a8 80                	test   $0x80,%al
+    1f2f:	0f 85 3b 05 00 00    	jne    2470 <__cpu_indicator_init+0x9f0>
+    1f35:	f6 c6 40             	test   $0x40,%dh
+    1f38:	0f 85 23 05 00 00    	jne    2461 <__cpu_indicator_init+0x9e1>
+    1f3e:	a8 08                	test   $0x8,%al
+    1f40:	0f 85 0c 05 00 00    	jne    2452 <__cpu_indicator_init+0x9d2>
+    1f46:	f6 c6 80             	test   $0x80,%dh
+    1f49:	0f 85 f4 04 00 00    	jne    2443 <__cpu_indicator_init+0x9c3>
+    1f4f:	85 ed                	test   %ebp,%ebp
+    1f51:	74 4c                	je     1f9f <__cpu_indicator_init+0x51f>
+    1f53:	a8 10                	test   $0x10,%al
+    1f55:	0f 85 cc 0c 00 00    	jne    2c27 <__cpu_indicator_init+0x11a7>
+    1f5b:	a9 00 00 80 00       	test   $0x800000,%eax
+    1f60:	0f 85 b5 0c 00 00    	jne    2c1b <__cpu_indicator_init+0x119b>
+    1f66:	f6 c2 10             	test   $0x10,%dl
+    1f69:	0f 85 a0 0c 00 00    	jne    2c0f <__cpu_indicator_init+0x118f>
+    1f6f:	f6 c2 20             	test   $0x20,%dl
+    1f72:	0f 85 8b 0c 00 00    	jne    2c03 <__cpu_indicator_init+0x1183>
+    1f78:	f6 c6 04             	test   $0x4,%dh
+    1f7b:	0f 85 73 0c 00 00    	jne    2bf4 <__cpu_indicator_init+0x1174>
+    1f81:	a8 02                	test   $0x2,%al
+    1f83:	0f 85 5c 0c 00 00    	jne    2be5 <__cpu_indicator_init+0x1165>
+    1f89:	a8 01                	test   $0x1,%al
+    1f8b:	0f 85 45 0c 00 00    	jne    2bd6 <__cpu_indicator_init+0x1156>
+    1f91:	a8 04                	test   $0x4,%al
+    1f93:	74 0a                	je     1f9f <__cpu_indicator_init+0x51f>
+    1f95:	81 0d d9 40 00 00 00 	orl    $0x4000,0x40d9(%rip)        # 6078 <__cpu_features2+0x8>
+    1f9c:	40 00 00 
+    1f9f:	45 85 e4             	test   %r12d,%r12d
+    1fa2:	74 13                	je     1fb7 <__cpu_indicator_init+0x537>
+    1fa4:	a8 20                	test   $0x20,%al
+    1fa6:	0f 85 1c 0c 00 00    	jne    2bc8 <__cpu_indicator_init+0x1148>
+    1fac:	41 89 d4             	mov    %edx,%r12d
+    1faf:	41 c1 ec 13          	shr    $0x13,%r12d
+    1fb3:	41 83 e4 01          	and    $0x1,%r12d
+    1fb7:	45 85 ed             	test   %r13d,%r13d
+    1fba:	74 1a                	je     1fd6 <__cpu_indicator_init+0x556>
+    1fbc:	a9 00 00 20 00       	test   $0x200000,%eax
+    1fc1:	0f 85 f2 0b 00 00    	jne    2bb9 <__cpu_indicator_init+0x1139>
+    1fc7:	f6 c6 01             	test   $0x1,%dh
+    1fca:	74 0a                	je     1fd6 <__cpu_indicator_init+0x556>
+    1fcc:	81 0d a2 40 00 00 00 	orl    $0x400,0x40a2(%rip)        # 6078 <__cpu_features2+0x8>
+    1fd3:	04 00 00 
+    1fd6:	45 85 f6             	test   %r14d,%r14d
+    1fd9:	74 12                	je     1fed <__cpu_indicator_init+0x56d>
+    1fdb:	81 e2 00 00 20 00    	and    $0x200000,%edx
+    1fe1:	74 0a                	je     1fed <__cpu_indicator_init+0x56d>
+    1fe3:	81 0d 8b 40 00 00 00 	orl    $0x8000,0x408b(%rip)        # 6078 <__cpu_features2+0x8>
+    1fea:	80 00 00 
+    1fed:	83 ff 0c             	cmp    $0xc,%edi
+    1ff0:	0f 86 90 00 00 00    	jbe    2086 <__cpu_indicator_init+0x606>
+    1ff6:	b8 0d 00 00 00       	mov    $0xd,%eax
+    1ffb:	b9 01 00 00 00       	mov    $0x1,%ecx
+    2000:	0f a2                	cpuid
+    2002:	a8 01                	test   $0x1,%al
+    2004:	0f 85 16 05 00 00    	jne    2520 <__cpu_indicator_init+0xaa0>
+    200a:	a8 02                	test   $0x2,%al
+    200c:	0f 85 ff 04 00 00    	jne    2511 <__cpu_indicator_init+0xa91>
+    2012:	a8 08                	test   $0x8,%al
+    2014:	0f 85 e8 04 00 00    	jne    2502 <__cpu_indicator_init+0xa82>
+    201a:	83 ff 13             	cmp    $0x13,%edi
+    201d:	76 67                	jbe    2086 <__cpu_indicator_init+0x606>
+    201f:	b8 14 00 00 00       	mov    $0x14,%eax
+    2024:	31 c9                	xor    %ecx,%ecx
+    2026:	0f a2                	cpuid
+    2028:	80 e3 10             	and    $0x10,%bl
+    202b:	0f 85 47 0b 00 00    	jne    2b78 <__cpu_indicator_init+0x10f8>
+    2031:	83 ff 18             	cmp    $0x18,%edi
+    2034:	76 50                	jbe    2086 <__cpu_indicator_init+0x606>
+    2036:	b8 19 00 00 00       	mov    $0x19,%eax
+    203b:	0f a2                	cpuid
+    203d:	f6 c3 01             	test   $0x1,%bl
+    2040:	0f 85 44 05 00 00    	jne    258a <__cpu_indicator_init+0xb0a>
+    2046:	83 ff 23             	cmp    $0x23,%edi
+    2049:	76 3b                	jbe    2086 <__cpu_indicator_init+0x606>
+    204b:	45 85 e4             	test   %r12d,%r12d
+    204e:	74 36                	je     2086 <__cpu_indicator_init+0x606>
+    2050:	b8 24 00 00 00       	mov    $0x24,%eax
+    2055:	31 c9                	xor    %ecx,%ecx
+    2057:	0f a2                	cpuid
+    2059:	89 d8                	mov    %ebx,%eax
+    205b:	25 00 00 04 00       	and    $0x40000,%eax
+    2060:	81 e3 00 00 02 00    	and    $0x20000,%ebx
+    2066:	0f 84 96 01 00 00    	je     2202 <__cpu_indicator_init+0x782>
+    206c:	8b 15 06 40 00 00    	mov    0x4006(%rip),%edx        # 6078 <__cpu_features2+0x8>
+    2072:	81 ca 00 00 02 00    	or     $0x20000,%edx
+    2078:	89 15 fa 3f 00 00    	mov    %edx,0x3ffa(%rip)        # 6078 <__cpu_features2+0x8>
+    207e:	85 c0                	test   %eax,%eax
+    2080:	0f 85 84 01 00 00    	jne    220a <__cpu_indicator_init+0x78a>
+    2086:	b8 00 00 00 80       	mov    $0x80000000,%eax
+    208b:	0f a2                	cpuid
+    208d:	89 c7                	mov    %eax,%edi
+    208f:	3d 00 00 00 80       	cmp    $0x80000000,%eax
+    2094:	0f 86 bc 00 00 00    	jbe    2156 <__cpu_indicator_init+0x6d6>
+    209a:	b8 01 00 00 80       	mov    $0x80000001,%eax
+    209f:	0f a2                	cpuid
+    20a1:	f6 c1 40             	test   $0x40,%cl
+    20a4:	74 0a                	je     20b0 <__cpu_indicator_init+0x630>
+    20a6:	81 0d dc 3f 00 00 00 	orl    $0x800,0x3fdc(%rip)        # 608c <__cpu_model+0xc>
+    20ad:	08 00 00 
+    20b0:	f6 c1 01             	test   $0x1,%cl
+    20b3:	0f 85 8c 09 00 00    	jne    2a45 <__cpu_indicator_init+0xfc5>
+    20b9:	89 c8                	mov    %ecx,%eax
+    20bb:	83 e0 20             	and    $0x20,%eax
+    20be:	0f 85 4e 09 00 00    	jne    2a12 <__cpu_indicator_init+0xf92>
+    20c4:	f6 c5 80             	test   $0x80,%ch
+    20c7:	0f 85 34 09 00 00    	jne    2a01 <__cpu_indicator_init+0xf81>
+    20cd:	f7 c1 00 00 20 00    	test   $0x200000,%ecx
+    20d3:	0f 85 19 09 00 00    	jne    29f2 <__cpu_indicator_init+0xf72>
+    20d9:	85 c0                	test   %eax,%eax
+    20db:	0f 85 00 09 00 00    	jne    29e1 <__cpu_indicator_init+0xf61>
+    20e1:	f6 c5 01             	test   $0x1,%ch
+    20e4:	0f 85 eb 08 00 00    	jne    29d5 <__cpu_indicator_init+0xf55>
+    20ea:	f7 c1 00 00 00 20    	test   $0x20000000,%ecx
+    20f0:	0f 85 ce 08 00 00    	jne    29c4 <__cpu_indicator_init+0xf44>
+    20f6:	f7 c2 00 00 00 20    	test   $0x20000000,%edx
+    20fc:	0f 85 b1 08 00 00    	jne    29b3 <__cpu_indicator_init+0xf33>
+    2102:	f7 c2 00 00 00 40    	test   $0x40000000,%edx
+    2108:	0f 85 96 08 00 00    	jne    29a4 <__cpu_indicator_init+0xf24>
+    210e:	85 d2                	test   %edx,%edx
+    2110:	0f 88 54 0a 00 00    	js     2b6a <__cpu_indicator_init+0x10ea>
+    2116:	85 ed                	test   %ebp,%ebp
+    2118:	74 1b                	je     2135 <__cpu_indicator_init+0x6b5>
+    211a:	f7 c1 00 00 01 00    	test   $0x10000,%ecx
+    2120:	74 0a                	je     212c <__cpu_indicator_init+0x6ac>
+    2122:	81 0d 60 3f 00 00 00 	orl    $0x1000,0x3f60(%rip)        # 608c <__cpu_model+0xc>
+    2129:	10 00 00 
+    212c:	80 e5 08             	and    $0x8,%ch
+    212f:	0f 85 f0 02 00 00    	jne    2425 <__cpu_indicator_init+0x9a5>
+    2135:	81 ff 07 00 00 80    	cmp    $0x80000007,%edi
+    213b:	76 19                	jbe    2156 <__cpu_indicator_init+0x6d6>
+    213d:	b8 08 00 00 80       	mov    $0x80000008,%eax
+    2142:	0f a2                	cpuid
+    2144:	f6 c3 01             	test   $0x1,%bl
+    2147:	0f 85 2f 03 00 00    	jne    247c <__cpu_indicator_init+0x9fc>
+    214d:	80 e7 02             	and    $0x2,%bh
+    2150:	0f 85 d9 03 00 00    	jne    252f <__cpu_indicator_init+0xaaf>
+    2156:	41 81 fb 47 65 6e 75 	cmp    $0x756e6547,%r11d
+    215d:	0f 84 b6 00 00 00    	je     2219 <__cpu_indicator_init+0x799>
+    2163:	41 81 fb 41 75 74 68 	cmp    $0x68747541,%r11d
+    216a:	0f 84 ae 01 00 00    	je     231e <__cpu_indicator_init+0x89e>
+    2170:	41 81 fb 43 65 6e 74 	cmp    $0x746e6543,%r11d
+    2177:	0f 94 c2             	sete   %dl
+    217a:	41 83 fa 06          	cmp    $0x6,%r10d
+    217e:	0f 87 ae 01 00 00    	ja     2332 <__cpu_indicator_init+0x8b2>
+    2184:	b8 05 00 00 00       	mov    $0x5,%eax
+    2189:	84 d2                	test   %dl,%dl
+    218b:	0f 84 a1 01 00 00    	je     2332 <__cpu_indicator_init+0x8b2>
+    2191:	89 05 e9 3e 00 00    	mov    %eax,0x3ee9(%rip)        # 6080 <__cpu_model>
+    2197:	f7 c6 00 00 80 00    	test   $0x800000,%esi
+    219d:	74 0e                	je     21ad <__cpu_indicator_init+0x72d>
+    219f:	8b 05 e7 3e 00 00    	mov    0x3ee7(%rip),%eax        # 608c <__cpu_model+0xc>
+    21a5:	a8 10                	test   $0x10,%al
+    21a7:	0f 85 be 01 00 00    	jne    236b <__cpu_indicator_init+0x8eb>
+    21ad:	31 c0                	xor    %eax,%eax
+    21af:	eb 0d                	jmp    21be <__cpu_indicator_init+0x73e>
+    21b1:	c7 05 c5 3e 00 00 04 	movl   $0x4,0x3ec5(%rip)        # 6080 <__cpu_model>
+    21b8:	00 00 00 
+    21bb:	83 c8 ff             	or     $0xffffffff,%eax
+    21be:	5b                   	pop    %rbx
+    21bf:	5d                   	pop    %rbp
+    21c0:	41 5c                	pop    %r12
+    21c2:	41 5d                	pop    %r13
+    21c4:	41 5e                	pop    %r14
+    21c6:	41 5f                	pop    %r15
+    21c8:	c3                   	ret
+    21c9:	31 c0                	xor    %eax,%eax
+    21cb:	c3                   	ret
+    21cc:	31 c9                	xor    %ecx,%ecx
+    21ce:	0f 01 d0             	xgetbv
+    21d1:	89 c2                	mov    %eax,%edx
+    21d3:	f7 d2                	not    %edx
+    21d5:	80 e2 06             	and    $0x6,%dl
+    21d8:	0f 84 62 07 00 00    	je     2940 <__cpu_indicator_init+0xec0>
+    21de:	45 31 e4             	xor    %r12d,%r12d
+    21e1:	31 ed                	xor    %ebp,%ebp
+    21e3:	89 c2                	mov    %eax,%edx
+    21e5:	45 31 ed             	xor    %r13d,%r13d
+    21e8:	f7 d2                	not    %edx
+    21ea:	81 e2 00 00 06 00    	and    $0x60000,%edx
+    21f0:	41 0f 94 c5          	sete   %r13b
+    21f4:	c1 e8 13             	shr    $0x13,%eax
+    21f7:	83 e0 01             	and    $0x1,%eax
+    21fa:	41 89 c6             	mov    %eax,%r14d
+    21fd:	e9 10 f9 ff ff       	jmp    1b12 <__cpu_indicator_init+0x92>
+    2202:	85 c0                	test   %eax,%eax
+    2204:	0f 84 7c fe ff ff    	je     2086 <__cpu_indicator_init+0x606>
+    220a:	81 0d 64 3e 00 00 00 	orl    $0x40000,0x3e64(%rip)        # 6078 <__cpu_features2+0x8>
+    2211:	00 04 00 
+    2214:	e9 6d fe ff ff       	jmp    2086 <__cpu_indicator_init+0x606>
+    2219:	41 83 fa 06          	cmp    $0x6,%r10d
+    221d:	75 7d                	jne    229c <__cpu_indicator_init+0x81c>
+    221f:	8b 4c 24 f8          	mov    -0x8(%rsp),%ecx
+    2223:	8b 44 24 fc          	mov    -0x4(%rsp),%eax
+    2227:	09 c1                	or     %eax,%ecx
+    2229:	81 f9 b6 00 00 00    	cmp    $0xb6,%ecx
+    222f:	77 22                	ja     2253 <__cpu_indicator_init+0x7d3>
+    2231:	83 f9 46             	cmp    $0x46,%ecx
+    2234:	0f 86 87 03 00 00    	jbe    25c1 <__cpu_indicator_init+0xb41>
+    223a:	83 e9 47             	sub    $0x47,%ecx
+    223d:	83 f9 6f             	cmp    $0x6f,%ecx
+    2240:	77 5a                	ja     229c <__cpu_indicator_init+0x81c>
+    2242:	48 8d 15 3f 1f 00 00 	lea    0x1f3f(%rip),%rdx        # 4188 <_IO_stdin_used+0x188>
+    2249:	48 63 04 8a          	movslq (%rdx,%rcx,4),%rax
+    224d:	48 01 d0             	add    %rdx,%rax
+    2250:	3e ff e0             	notrack jmp *%rax
+    2253:	81 f9 cc 00 00 00    	cmp    $0xcc,%ecx
+    2259:	0f 84 16 0b 00 00    	je     2d75 <__cpu_indicator_init+0x12f5>
+    225f:	0f 87 38 0a 00 00    	ja     2c9d <__cpu_indicator_init+0x121d>
+    2265:	81 e9 b7 00 00 00    	sub    $0xb7,%ecx
+    226b:	83 f9 0f             	cmp    $0xf,%ecx
+    226e:	77 2c                	ja     229c <__cpu_indicator_init+0x81c>
+    2270:	b8 01 00 00 00       	mov    $0x1,%eax
+    2275:	48 d3 e0             	shl    %cl,%rax
+    2278:	a9 89 01 00 00       	test   $0x189,%eax
+    227d:	0f 85 d7 04 00 00    	jne    275a <__cpu_indicator_init+0xcda>
+    2283:	a9 40 80 00 00       	test   $0x8040,%eax
+    2288:	0f 84 10 06 00 00    	je     289e <__cpu_indicator_init+0xe1e>
+    228e:	48 8b 05 e3 1e 00 00 	mov    0x1ee3(%rip),%rax        # 4178 <_IO_stdin_used+0x178>
+    2295:	48 89 05 e8 3d 00 00 	mov    %rax,0x3de8(%rip)        # 6084 <__cpu_model+0x4>
+    229c:	b8 01 00 00 00       	mov    $0x1,%eax
+    22a1:	e9 eb fe ff ff       	jmp    2191 <__cpu_indicator_init+0x711>
+    22a6:	81 ce 00 80 00 00    	or     $0x8000,%esi
+    22ac:	89 35 be 3d 00 00    	mov    %esi,0x3dbe(%rip)        # 6070 <__cpu_features2>
+    22b2:	e9 ae f8 ff ff       	jmp    1b65 <__cpu_indicator_init+0xe5>
+    22b7:	81 ce 00 00 00 40    	or     $0x40000000,%esi
+    22bd:	89 35 ad 3d 00 00    	mov    %esi,0x3dad(%rip)        # 6070 <__cpu_features2>
+    22c3:	e9 29 f9 ff ff       	jmp    1bf1 <__cpu_indicator_init+0x171>
+    22c8:	81 ce 00 00 08 00    	or     $0x80000,%esi
+    22ce:	89 35 9c 3d 00 00    	mov    %esi,0x3d9c(%rip)        # 6070 <__cpu_features2>
+    22d4:	e9 99 f8 ff ff       	jmp    1b72 <__cpu_indicator_init+0xf2>
+    22d9:	81 0d 91 3d 00 00 00 	orl    $0x20000,0x3d91(%rip)        # 6074 <__cpu_features2+0x4>
+    22e0:	00 02 00 
+    22e3:	e9 4b f9 ff ff       	jmp    1c33 <__cpu_indicator_init+0x1b3>
+    22e8:	83 0d 85 3d 00 00 20 	orl    $0x20,0x3d85(%rip)        # 6074 <__cpu_features2+0x4>
+    22ef:	e9 32 f9 ff ff       	jmp    1c26 <__cpu_indicator_init+0x1a6>
+    22f4:	81 ce 00 00 00 04    	or     $0x4000000,%esi
+    22fa:	89 35 70 3d 00 00    	mov    %esi,0x3d70(%rip)        # 6070 <__cpu_features2>
+    2300:	e9 06 f9 ff ff       	jmp    1c0b <__cpu_indicator_init+0x18b>
+    2305:	81 ce 00 40 00 00    	or     $0x4000,%esi
+    230b:	89 35 5f 3d 00 00    	mov    %esi,0x3d5f(%rip)        # 6070 <__cpu_features2>
+    2311:	e9 e8 f8 ff ff       	jmp    1bfe <__cpu_indicator_init+0x17e>
+    2316:	45 31 e4             	xor    %r12d,%r12d
+    2319:	e9 cf fc ff ff       	jmp    1fed <__cpu_indicator_init+0x56d>
+    231e:	41 83 fa 0f          	cmp    $0xf,%r10d
+    2322:	0f 84 33 02 00 00    	je     255b <__cpu_indicator_init+0xadb>
+    2328:	b8 02 00 00 00       	mov    $0x2,%eax
+    232d:	e9 5f fe ff ff       	jmp    2191 <__cpu_indicator_init+0x711>
+    2332:	41 81 fb 20 20 53 68 	cmp    $0x68532020,%r11d
+    2339:	0f 84 b1 02 00 00    	je     25f0 <__cpu_indicator_init+0xb70>
+    233f:	84 d2                	test   %dl,%dl
+    2341:	0f 85 a9 02 00 00    	jne    25f0 <__cpu_indicator_init+0xb70>
+    2347:	41 81 fb 43 79 72 69 	cmp    $0x69727943,%r11d
+    234e:	0f 84 e2 08 00 00    	je     2c36 <__cpu_indicator_init+0x11b6>
+    2354:	41 81 fb 47 65 6f 64 	cmp    $0x646f6547,%r11d
+    235b:	0f 84 df 08 00 00    	je     2c40 <__cpu_indicator_init+0x11c0>
+    2361:	b8 04 00 00 00       	mov    $0x4,%eax
+    2366:	e9 26 fe ff ff       	jmp    2191 <__cpu_indicator_init+0x711>
+    236b:	81 0d ff 3c 00 00 00 	orl    $0x80000000,0x3cff(%rip)        # 6074 <__cpu_features2+0x4>
+    2372:	00 00 80 
+    2375:	f7 c6 00 40 00 00    	test   $0x4000,%esi
+    237b:	0f 84 2c fe ff ff    	je     21ad <__cpu_indicator_init+0x72d>
+    2381:	a8 04                	test   $0x4,%al
+    2383:	0f 84 24 fe ff ff    	je     21ad <__cpu_indicator_init+0x72d>
+    2389:	f7 c6 00 00 40 00    	test   $0x400000,%esi
+    238f:	0f 84 18 fe ff ff    	je     21ad <__cpu_indicator_init+0x72d>
+    2395:	f6 c4 01             	test   $0x1,%ah
+    2398:	0f 84 0f fe ff ff    	je     21ad <__cpu_indicator_init+0x72d>
+    239e:	8b 15 d4 3c 00 00    	mov    0x3cd4(%rip),%edx        # 6078 <__cpu_features2+0x8>
+    23a4:	89 d1                	mov    %edx,%ecx
+    23a6:	83 c9 01             	or     $0x1,%ecx
+    23a9:	89 0d c9 3c 00 00    	mov    %ecx,0x3cc9(%rip)        # 6078 <__cpu_features2+0x8>
+    23af:	89 c1                	mov    %eax,%ecx
+    23b1:	f7 d1                	not    %ecx
+    23b3:	81 e1 00 04 01 00    	and    $0x10400,%ecx
+    23b9:	0f 85 ee fd ff ff    	jne    21ad <__cpu_indicator_init+0x72d>
+    23bf:	a9 00 00 02 00       	test   $0x20000,%eax
+    23c4:	0f 84 e3 fd ff ff    	je     21ad <__cpu_indicator_init+0x72d>
+    23ca:	f7 c6 00 00 02 00    	test   $0x20000,%esi
+    23d0:	0f 84 d7 fd ff ff    	je     21ad <__cpu_indicator_init+0x72d>
+    23d6:	f6 c4 40             	test   $0x40,%ah
+    23d9:	0f 84 ce fd ff ff    	je     21ad <__cpu_indicator_init+0x72d>
+    23df:	f7 d6                	not    %esi
+    23e1:	81 e6 00 00 00 06    	and    $0x6000000,%esi
+    23e7:	0f 85 c0 fd ff ff    	jne    21ad <__cpu_indicator_init+0x72d>
+    23ed:	89 d1                	mov    %edx,%ecx
+    23ef:	83 c9 03             	or     $0x3,%ecx
+    23f2:	89 0d 80 3c 00 00    	mov    %ecx,0x3c80(%rip)        # 6078 <__cpu_features2+0x8>
+    23f8:	89 c1                	mov    %eax,%ecx
+    23fa:	f7 d1                	not    %ecx
+    23fc:	f7 c1 00 00 a0 00    	test   $0xa00000,%ecx
+    2402:	0f 85 a5 fd ff ff    	jne    21ad <__cpu_indicator_init+0x72d>
+    2408:	89 c8                	mov    %ecx,%eax
+    240a:	a9 00 00 50 00       	test   $0x500000,%eax
+    240f:	0f 85 98 fd ff ff    	jne    21ad <__cpu_indicator_init+0x72d>
+    2415:	83 ca 07             	or     $0x7,%edx
+    2418:	31 c0                	xor    %eax,%eax
+    241a:	89 15 58 3c 00 00    	mov    %edx,0x3c58(%rip)        # 6078 <__cpu_features2+0x8>
+    2420:	e9 99 fd ff ff       	jmp    21be <__cpu_indicator_init+0x73e>
+    2425:	81 0d 5d 3c 00 00 00 	orl    $0x2000,0x3c5d(%rip)        # 608c <__cpu_model+0xc>
+    242c:	20 00 00 
+    242f:	e9 01 fd ff ff       	jmp    2135 <__cpu_indicator_init+0x6b5>
+    2434:	81 0d 4e 3c 00 00 00 	orl    $0x100000,0x3c4e(%rip)        # 608c <__cpu_model+0xc>
+    243b:	00 10 00 
+    243e:	e9 df f9 ff ff       	jmp    1e22 <__cpu_indicator_init+0x3a2>
+    2443:	81 0d 2b 3c 00 00 00 	orl    $0x10000,0x3c2b(%rip)        # 6078 <__cpu_features2+0x8>
+    244a:	00 01 00 
+    244d:	e9 fd fa ff ff       	jmp    1f4f <__cpu_indicator_init+0x4cf>
+    2452:	81 0d 1c 3c 00 00 00 	orl    $0x200,0x3c1c(%rip)        # 6078 <__cpu_features2+0x8>
+    2459:	02 00 00 
+    245c:	e9 e5 fa ff ff       	jmp    1f46 <__cpu_indicator_init+0x4c6>
+    2461:	81 0d 0d 3c 00 00 00 	orl    $0x100,0x3c0d(%rip)        # 6078 <__cpu_features2+0x8>
+    2468:	01 00 00 
+    246b:	e9 ce fa ff ff       	jmp    1f3e <__cpu_indicator_init+0x4be>
+    2470:	83 0d 01 3c 00 00 40 	orl    $0x40,0x3c01(%rip)        # 6078 <__cpu_features2+0x8>
+    2477:	e9 b9 fa ff ff       	jmp    1f35 <__cpu_indicator_init+0x4b5>
+    247c:	81 ce 00 20 00 00    	or     $0x2000,%esi
+    2482:	89 35 e8 3b 00 00    	mov    %esi,0x3be8(%rip)        # 6070 <__cpu_features2>
+    2488:	e9 c0 fc ff ff       	jmp    214d <__cpu_indicator_init+0x6cd>
+    248d:	81 0d dd 3b 00 00 00 	orl    $0x2000000,0x3bdd(%rip)        # 6074 <__cpu_features2+0x4>
+    2494:	00 00 02 
+    2497:	e9 91 fa ff ff       	jmp    1f2d <__cpu_indicator_init+0x4ad>
+    249c:	81 0d ce 3b 00 00 00 	orl    $0x40000000,0x3bce(%rip)        # 6074 <__cpu_features2+0x4>
+    24a3:	00 00 40 
+    24a6:	e9 63 fa ff ff       	jmp    1f0e <__cpu_indicator_init+0x48e>
+    24ab:	81 0d bf 3b 00 00 00 	orl    $0x800000,0x3bbf(%rip)        # 6074 <__cpu_features2+0x4>
+    24b2:	00 80 00 
+    24b5:	e9 45 f9 ff ff       	jmp    1dff <__cpu_indicator_init+0x37f>
+    24ba:	81 0d b0 3b 00 00 00 	orl    $0x400000,0x3bb0(%rip)        # 6074 <__cpu_features2+0x4>
+    24c1:	00 40 00 
+    24c4:	e9 2a f9 ff ff       	jmp    1df3 <__cpu_indicator_init+0x373>
+    24c9:	83 ce 08             	or     $0x8,%esi
+    24cc:	89 35 9e 3b 00 00    	mov    %esi,0x3b9e(%rip)        # 6070 <__cpu_features2>
+    24d2:	e9 f1 f9 ff ff       	jmp    1ec8 <__cpu_indicator_init+0x448>
+    24d7:	83 ce 04             	or     $0x4,%esi
+    24da:	89 35 90 3b 00 00    	mov    %esi,0x3b90(%rip)        # 6070 <__cpu_features2>
+    24e0:	e9 d6 f9 ff ff       	jmp    1ebb <__cpu_indicator_init+0x43b>
+    24e5:	81 0d 85 3b 00 00 00 	orl    $0x200000,0x3b85(%rip)        # 6074 <__cpu_features2+0x4>
+    24ec:	00 20 00 
+    24ef:	e9 f3 f8 ff ff       	jmp    1de7 <__cpu_indicator_init+0x367>
+    24f4:	83 ce 20             	or     $0x20,%esi
+    24f7:	89 35 73 3b 00 00    	mov    %esi,0x3b73(%rip)        # 6070 <__cpu_features2>
+    24fd:	e9 00 fa ff ff       	jmp    1f02 <__cpu_indicator_init+0x482>
+    2502:	81 0d 68 3b 00 00 00 	orl    $0x100000,0x3b68(%rip)        # 6074 <__cpu_features2+0x4>
+    2509:	00 10 00 
+    250c:	e9 09 fb ff ff       	jmp    201a <__cpu_indicator_init+0x59a>
+    2511:	81 0d 59 3b 00 00 00 	orl    $0x40000,0x3b59(%rip)        # 6074 <__cpu_features2+0x4>
+    2518:	00 04 00 
+    251b:	e9 f2 fa ff ff       	jmp    2012 <__cpu_indicator_init+0x592>
+    2520:	81 0d 4a 3b 00 00 00 	orl    $0x80000,0x3b4a(%rip)        # 6074 <__cpu_features2+0x4>
+    2527:	00 08 00 
+    252a:	e9 db fa ff ff       	jmp    200a <__cpu_indicator_init+0x58a>
+    252f:	81 0d 3b 3b 00 00 00 	orl    $0x10000,0x3b3b(%rip)        # 6074 <__cpu_features2+0x4>
+    2536:	00 01 00 
+    2539:	e9 18 fc ff ff       	jmp    2156 <__cpu_indicator_init+0x6d6>
+    253e:	81 0d 2c 3b 00 00 00 	orl    $0x4000,0x3b2c(%rip)        # 6074 <__cpu_features2+0x4>
+    2545:	40 00 00 
+    2548:	e9 89 f7 ff ff       	jmp    1cd6 <__cpu_indicator_init+0x256>
+    254d:	83 ce 02             	or     $0x2,%esi
+    2550:	89 35 1a 3b 00 00    	mov    %esi,0x3b1a(%rip)        # 6070 <__cpu_features2>
+    2556:	e9 6e f7 ff ff       	jmp    1cc9 <__cpu_indicator_init+0x249>
+    255b:	8b 44 24 fc          	mov    -0x4(%rsp),%eax
+    255f:	8b 54 24 f8          	mov    -0x8(%rsp),%edx
+    2563:	41 c1 e9 14          	shr    $0x14,%r9d
+    2567:	09 c2                	or     %eax,%edx
+    2569:	41 0f b6 c1          	movzbl %r9b,%eax
+    256d:	83 e8 01             	sub    $0x1,%eax
+    2570:	83 f8 0a             	cmp    $0xa,%eax
+    2573:	0f 87 af fd ff ff    	ja     2328 <__cpu_indicator_init+0x8a8>
+    2579:	48 8d 0d c8 1d 00 00 	lea    0x1dc8(%rip),%rcx        # 4348 <_IO_stdin_used+0x348>
+    2580:	48 63 04 81          	movslq (%rcx,%rax,4),%rax
+    2584:	48 01 c8             	add    %rcx,%rax
+    2587:	3e ff e0             	notrack jmp *%rax
+    258a:	80 e3 04             	and    $0x4,%bl
+    258d:	8b 05 e1 3a 00 00    	mov    0x3ae1(%rip),%eax        # 6074 <__cpu_features2+0x4>
+    2593:	0f 85 b1 06 00 00    	jne    2c4a <__cpu_indicator_init+0x11ca>
+    2599:	0d 00 00 00 08       	or     $0x8000000,%eax
+    259e:	41 81 e0 00 00 80 00 	and    $0x800000,%r8d
+    25a5:	89 05 c9 3a 00 00    	mov    %eax,0x3ac9(%rip)        # 6074 <__cpu_features2+0x4>
+    25ab:	0f 84 95 fa ff ff    	je     2046 <__cpu_indicator_init+0x5c6>
+    25b1:	0d 00 00 00 04       	or     $0x4000000,%eax
+    25b6:	89 05 b8 3a 00 00    	mov    %eax,0x3ab8(%rip)        # 6074 <__cpu_features2+0x4>
+    25bc:	e9 85 fa ff ff       	jmp    2046 <__cpu_indicator_init+0x5c6>
+    25c1:	83 f9 37             	cmp    $0x37,%ecx
+    25c4:	0f 87 8a 06 00 00    	ja     2c54 <__cpu_indicator_init+0x11d4>
+    25ca:	83 f9 24             	cmp    $0x24,%ecx
+    25cd:	0f 86 2f 03 00 00    	jbe    2902 <__cpu_indicator_init+0xe82>
+    25d3:	83 e9 25             	sub    $0x25,%ecx
+    25d6:	83 f9 12             	cmp    $0x12,%ecx
+    25d9:	0f 87 bd fc ff ff    	ja     229c <__cpu_indicator_init+0x81c>
+    25df:	48 8d 15 8e 1d 00 00 	lea    0x1d8e(%rip),%rdx        # 4374 <_IO_stdin_used+0x374>
+    25e6:	48 63 04 8a          	movslq (%rdx,%rcx,4),%rax
+    25ea:	48 01 d0             	add    %rdx,%rax
+    25ed:	3e ff e0             	notrack jmp *%rax
+    25f0:	41 83 fa 07          	cmp    $0x7,%r10d
+    25f4:	0f 84 8a 05 00 00    	je     2b84 <__cpu_indicator_init+0x1104>
+    25fa:	b8 03 00 00 00       	mov    $0x3,%eax
+    25ff:	e9 8d fb ff ff       	jmp    2191 <__cpu_indicator_init+0x711>
+    2604:	48 8b 05 15 1b 00 00 	mov    0x1b15(%rip),%rax        # 4120 <_IO_stdin_used+0x120>
+    260b:	48 89 05 72 3a 00 00 	mov    %rax,0x3a72(%rip)        # 6084 <__cpu_model+0x4>
+    2612:	e9 85 fc ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    2617:	c7 05 63 3a 00 00 06 	movl   $0x6,0x3a63(%rip)        # 6084 <__cpu_model+0x4>
+    261e:	00 00 00 
+    2621:	e9 76 fc ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    2626:	c7 05 54 3a 00 00 14 	movl   $0x14,0x3a54(%rip)        # 6084 <__cpu_model+0x4>
+    262d:	00 00 00 
+    2630:	83 fa 77             	cmp    $0x77,%edx
+    2633:	76 0a                	jbe    263f <__cpu_indicator_init+0xbbf>
+    2635:	40 f6 c6 20          	test   $0x20,%sil
+    2639:	0f 84 e9 fc ff ff    	je     2328 <__cpu_indicator_init+0x8a8>
+    263f:	c7 05 3f 3a 00 00 24 	movl   $0x24,0x3a3f(%rip)        # 6088 <__cpu_model+0x8>
+    2646:	00 00 00 
+    2649:	e9 da fc ff ff       	jmp    2328 <__cpu_indicator_init+0x8a8>
+    264e:	c7 05 2c 3a 00 00 0f 	movl   $0xf,0x3a2c(%rip)        # 6084 <__cpu_model+0x4>
+    2655:	00 00 00 
+    2658:	83 fa 0f             	cmp    $0xf,%edx
+    265b:	76 32                	jbe    268f <__cpu_indicator_init+0xc0f>
+    265d:	8d 42 f0             	lea    -0x10(%rdx),%eax
+    2660:	83 f8 0f             	cmp    $0xf,%eax
+    2663:	0f 86 80 06 00 00    	jbe    2ce9 <__cpu_indicator_init+0x1269>
+    2669:	83 ea 60             	sub    $0x60,%edx
+    266c:	83 fa 4f             	cmp    $0x4f,%edx
+    266f:	0f 86 74 06 00 00    	jbe    2ce9 <__cpu_indicator_init+0x1269>
+    2675:	f6 05 11 3a 00 00 80 	testb  $0x80,0x3a11(%rip)        # 608d <__cpu_model+0xd>
+    267c:	0f 85 67 06 00 00    	jne    2ce9 <__cpu_indicator_init+0x1269>
+    2682:	f6 05 ec 39 00 00 40 	testb  $0x40,0x39ec(%rip)        # 6075 <__cpu_features2+0x5>
+    2689:	0f 84 99 fc ff ff    	je     2328 <__cpu_indicator_init+0x8a8>
+    268f:	c7 05 ef 39 00 00 1a 	movl   $0x1a,0x39ef(%rip)        # 6088 <__cpu_model+0x8>
+    2696:	00 00 00 
+    2699:	e9 8a fc ff ff       	jmp    2328 <__cpu_indicator_init+0x8a8>
+    269e:	c7 05 dc 39 00 00 0a 	movl   $0xa,0x39dc(%rip)        # 6084 <__cpu_model+0x4>
+    26a5:	00 00 00 
+    26a8:	83 fa 1f             	cmp    $0x1f,%edx
+    26ab:	76 21                	jbe    26ce <__cpu_indicator_init+0xc4e>
+    26ad:	83 fa 2f             	cmp    $0x2f,%edx
+    26b0:	0f 87 42 06 00 00    	ja     2cf8 <__cpu_indicator_init+0x1278>
+    26b6:	f7 c6 00 10 00 00    	test   $0x1000,%esi
+    26bc:	0f 85 36 06 00 00    	jne    2cf8 <__cpu_indicator_init+0x1278>
+    26c2:	f7 c6 00 20 00 00    	test   $0x2000,%esi
+    26c8:	0f 84 5a fc ff ff    	je     2328 <__cpu_indicator_init+0x8a8>
+    26ce:	c7 05 b0 39 00 00 0b 	movl   $0xb,0x39b0(%rip)        # 6088 <__cpu_model+0x8>
+    26d5:	00 00 00 
+    26d8:	e9 4b fc ff ff       	jmp    2328 <__cpu_indicator_init+0x8a8>
+    26dd:	c7 05 9d 39 00 00 09 	movl   $0x9,0x399d(%rip)        # 6084 <__cpu_model+0x4>
+    26e4:	00 00 00 
+    26e7:	e9 3c fc ff ff       	jmp    2328 <__cpu_indicator_init+0x8a8>
+    26ec:	c7 05 8e 39 00 00 05 	movl   $0x5,0x398e(%rip)        # 6084 <__cpu_model+0x4>
+    26f3:	00 00 00 
+    26f6:	83 fa 02             	cmp    $0x2,%edx
+    26f9:	0f 84 8f 05 00 00    	je     2c8e <__cpu_indicator_init+0x120e>
+    26ff:	83 fa 0f             	cmp    $0xf,%edx
+    2702:	0f 87 ff 05 00 00    	ja     2d07 <__cpu_indicator_init+0x1287>
+    2708:	c7 05 76 39 00 00 07 	movl   $0x7,0x3976(%rip)        # 6088 <__cpu_model+0x8>
+    270f:	00 00 00 
+    2712:	e9 11 fc ff ff       	jmp    2328 <__cpu_indicator_init+0x8a8>
+    2717:	c7 05 63 39 00 00 08 	movl   $0x8,0x3963(%rip)        # 6084 <__cpu_model+0x4>
+    271e:	00 00 00 
+    2721:	e9 02 fc ff ff       	jmp    2328 <__cpu_indicator_init+0x8a8>
+    2726:	c7 05 54 39 00 00 04 	movl   $0x4,0x3954(%rip)        # 6084 <__cpu_model+0x4>
+    272d:	00 00 00 
+    2730:	83 fa 04             	cmp    $0x4,%edx
+    2733:	0f 84 5e 06 00 00    	je     2d97 <__cpu_indicator_init+0x1317>
+    2739:	83 fa 08             	cmp    $0x8,%edx
+    273c:	0f 84 46 06 00 00    	je     2d88 <__cpu_indicator_init+0x1308>
+    2742:	83 fa 02             	cmp    $0x2,%edx
+    2745:	0f 85 dd fb ff ff    	jne    2328 <__cpu_indicator_init+0x8a8>
+    274b:	c7 05 33 39 00 00 04 	movl   $0x4,0x3933(%rip)        # 6088 <__cpu_model+0x8>
+    2752:	00 00 00 
+    2755:	e9 ce fb ff ff       	jmp    2328 <__cpu_indicator_init+0x8a8>
+    275a:	48 8b 05 ef 19 00 00 	mov    0x19ef(%rip),%rax        # 4150 <_IO_stdin_used+0x150>
+    2761:	48 89 05 1c 39 00 00 	mov    %rax,0x391c(%rip)        # 6084 <__cpu_model+0x4>
+    2768:	e9 2f fb ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    276d:	83 f9 03             	cmp    $0x3,%ecx
+    2770:	0f 85 26 fb ff ff    	jne    229c <__cpu_indicator_init+0x81c>
+    2776:	48 8b 05 9b 19 00 00 	mov    0x199b(%rip),%rax        # 4118 <_IO_stdin_used+0x118>
+    277d:	48 89 05 00 39 00 00 	mov    %rax,0x3900(%rip)        # 6084 <__cpu_model+0x4>
+    2784:	e9 13 fb ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    2789:	c7 05 f1 38 00 00 0e 	movl   $0xe,0x38f1(%rip)        # 6084 <__cpu_model+0x4>
+    2790:	00 00 00 
+    2793:	e9 04 fb ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    2798:	48 8b 05 a1 19 00 00 	mov    0x19a1(%rip),%rax        # 4140 <_IO_stdin_used+0x140>
+    279f:	48 89 05 de 38 00 00 	mov    %rax,0x38de(%rip)        # 6084 <__cpu_model+0x4>
+    27a6:	e9 f1 fa ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    27ab:	48 8b 05 46 19 00 00 	mov    0x1946(%rip),%rax        # 40f8 <_IO_stdin_used+0xf8>
+    27b2:	48 89 05 cb 38 00 00 	mov    %rax,0x38cb(%rip)        # 6084 <__cpu_model+0x4>
+    27b9:	e9 de fa ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    27be:	48 8b 05 83 19 00 00 	mov    0x1983(%rip),%rax        # 4148 <_IO_stdin_used+0x148>
+    27c5:	48 89 05 b8 38 00 00 	mov    %rax,0x38b8(%rip)        # 6084 <__cpu_model+0x4>
+    27cc:	e9 cb fa ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    27d1:	48 8b 05 60 19 00 00 	mov    0x1960(%rip),%rax        # 4138 <_IO_stdin_used+0x138>
+    27d8:	48 89 05 a5 38 00 00 	mov    %rax,0x38a5(%rip)        # 6084 <__cpu_model+0x4>
+    27df:	e9 b8 fa ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    27e4:	c7 05 96 38 00 00 0c 	movl   $0xc,0x3896(%rip)        # 6084 <__cpu_model+0x4>
+    27eb:	00 00 00 
+    27ee:	e9 a9 fa ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    27f3:	48 8b 05 06 19 00 00 	mov    0x1906(%rip),%rax        # 4100 <_IO_stdin_used+0x100>
+    27fa:	48 89 05 83 38 00 00 	mov    %rax,0x3883(%rip)        # 6084 <__cpu_model+0x4>
+    2801:	e9 96 fa ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    2806:	48 8b 05 4b 19 00 00 	mov    0x194b(%rip),%rax        # 4158 <_IO_stdin_used+0x158>
+    280d:	48 89 05 70 38 00 00 	mov    %rax,0x3870(%rip)        # 6084 <__cpu_model+0x4>
+    2814:	e9 83 fa ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    2819:	48 8b 05 10 19 00 00 	mov    0x1910(%rip),%rax        # 4130 <_IO_stdin_used+0x130>
+    2820:	48 89 05 5d 38 00 00 	mov    %rax,0x385d(%rip)        # 6084 <__cpu_model+0x4>
+    2827:	e9 70 fa ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    282c:	c7 05 4e 38 00 00 07 	movl   $0x7,0x384e(%rip)        # 6084 <__cpu_model+0x4>
+    2833:	00 00 00 
+    2836:	e9 61 fa ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    283b:	c7 05 3f 38 00 00 0b 	movl   $0xb,0x383f(%rip)        # 6084 <__cpu_model+0x4>
+    2842:	00 00 00 
+    2845:	e9 52 fa ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    284a:	c7 05 30 38 00 00 0d 	movl   $0xd,0x3830(%rip)        # 6084 <__cpu_model+0x4>
+    2851:	00 00 00 
+    2854:	e9 43 fa ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    2859:	48 8b 05 c8 18 00 00 	mov    0x18c8(%rip),%rax        # 4128 <_IO_stdin_used+0x128>
+    2860:	48 89 05 1d 38 00 00 	mov    %rax,0x381d(%rip)        # 6084 <__cpu_model+0x4>
+    2867:	e9 30 fa ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    286c:	c7 05 0e 38 00 00 03 	movl   $0x3,0x380e(%rip)        # 6084 <__cpu_model+0x4>
+    2873:	00 00 00 
+    2876:	40 f6 c6 10          	test   $0x10,%sil
+    287a:	0f 84 26 05 00 00    	je     2da6 <__cpu_indicator_init+0x1326>
+    2880:	c7 05 fe 37 00 00 17 	movl   $0x17,0x37fe(%rip)        # 6088 <__cpu_model+0x8>
+    2887:	00 00 00 
+    288a:	e9 0d fa ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    288f:	c7 05 eb 37 00 00 12 	movl   $0x12,0x37eb(%rip)        # 6084 <__cpu_model+0x4>
+    2896:	00 00 00 
+    2899:	e9 fe f9 ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    289e:	83 f9 0e             	cmp    $0xe,%ecx
+    28a1:	0f 85 f5 f9 ff ff    	jne    229c <__cpu_indicator_init+0x81c>
+    28a7:	48 8b 05 c2 18 00 00 	mov    0x18c2(%rip),%rax        # 4170 <_IO_stdin_used+0x170>
+    28ae:	48 89 05 cf 37 00 00 	mov    %rax,0x37cf(%rip)        # 6084 <__cpu_model+0x4>
+    28b5:	e9 e2 f9 ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    28ba:	c7 05 c0 37 00 00 11 	movl   $0x11,0x37c0(%rip)        # 6084 <__cpu_model+0x4>
+    28c1:	00 00 00 
+    28c4:	e9 d3 f9 ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    28c9:	48 8b 05 98 18 00 00 	mov    0x1898(%rip),%rax        # 4168 <_IO_stdin_used+0x168>
+    28d0:	48 89 05 ad 37 00 00 	mov    %rax,0x37ad(%rip)        # 6084 <__cpu_model+0x4>
+    28d7:	e9 c0 f9 ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    28dc:	48 8b 05 7d 18 00 00 	mov    0x187d(%rip),%rax        # 4160 <_IO_stdin_used+0x160>
+    28e3:	48 89 05 9a 37 00 00 	mov    %rax,0x379a(%rip)        # 6084 <__cpu_model+0x4>
+    28ea:	e9 ad f9 ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    28ef:	48 8b 05 fa 17 00 00 	mov    0x17fa(%rip),%rax        # 40f0 <_IO_stdin_used+0xf0>
+    28f6:	48 89 05 87 37 00 00 	mov    %rax,0x3787(%rip)        # 6084 <__cpu_model+0x4>
+    28fd:	e9 9a f9 ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    2902:	8d 41 f1             	lea    -0xf(%rcx),%eax
+    2905:	83 f8 10             	cmp    $0x10,%eax
+    2908:	0f 87 8e f9 ff ff    	ja     229c <__cpu_indicator_init+0x81c>
+    290e:	b8 01 00 00 00       	mov    $0x1,%eax
+    2913:	48 d3 e0             	shl    %cl,%rax
+    2916:	a9 00 80 80 20       	test   $0x20808000,%eax
+    291b:	0f 85 32 04 00 00    	jne    2d53 <__cpu_indicator_init+0x12d3>
+    2921:	a9 00 00 00 c4       	test   $0xc4000000,%eax
+    2926:	75 c7                	jne    28ef <__cpu_indicator_init+0xe6f>
+    2928:	83 f9 1c             	cmp    $0x1c,%ecx
+    292b:	0f 85 6b f9 ff ff    	jne    229c <__cpu_indicator_init+0x81c>
+    2931:	c7 05 49 37 00 00 01 	movl   $0x1,0x3749(%rip)        # 6084 <__cpu_model+0x4>
+    2938:	00 00 00 
+    293b:	e9 5c f9 ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    2940:	89 c2                	mov    %eax,%edx
+    2942:	45 31 e4             	xor    %r12d,%r12d
+    2945:	bd 01 00 00 00       	mov    $0x1,%ebp
+    294a:	f7 d2                	not    %edx
+    294c:	80 e2 e6             	and    $0xe6,%dl
+    294f:	41 0f 94 c4          	sete   %r12b
+    2953:	e9 8b f8 ff ff       	jmp    21e3 <__cpu_indicator_init+0x763>
+    2958:	81 0d 12 37 00 00 80 	orl    $0x80,0x3712(%rip)        # 6074 <__cpu_features2+0x4>
+    295f:	00 00 00 
+    2962:	e9 42 f3 ff ff       	jmp    1ca9 <__cpu_indicator_init+0x229>
+    2967:	81 ce 00 00 10 00    	or     $0x100000,%esi
+    296d:	89 35 fd 36 00 00    	mov    %esi,0x36fd(%rip)        # 6070 <__cpu_features2>
+    2973:	e9 28 f3 ff ff       	jmp    1ca0 <__cpu_indicator_init+0x220>
+    2978:	81 0d f2 36 00 00 00 	orl    $0x1000000,0x36f2(%rip)        # 6074 <__cpu_features2+0x4>
+    297f:	00 00 01 
+    2982:	e9 4f f4 ff ff       	jmp    1dd6 <__cpu_indicator_init+0x356>
+    2987:	83 0d e6 36 00 00 40 	orl    $0x40,0x36e6(%rip)        # 6074 <__cpu_features2+0x4>
+    298e:	e9 67 f3 ff ff       	jmp    1cfa <__cpu_indicator_init+0x27a>
+    2993:	81 ce 00 00 04 00    	or     $0x40000,%esi
+    2999:	89 35 d1 36 00 00    	mov    %esi,0x36d1(%rip)        # 6070 <__cpu_features2>
+    299f:	e9 4a f3 ff ff       	jmp    1cee <__cpu_indicator_init+0x26e>
+    29a4:	40 80 ce 80          	or     $0x80,%sil
+    29a8:	89 35 c2 36 00 00    	mov    %esi,0x36c2(%rip)        # 6070 <__cpu_features2>
+    29ae:	e9 5b f7 ff ff       	jmp    210e <__cpu_indicator_init+0x68e>
+    29b3:	81 ce 00 00 80 00    	or     $0x800000,%esi
+    29b9:	89 35 b1 36 00 00    	mov    %esi,0x36b1(%rip)        # 6070 <__cpu_features2>
+    29bf:	e9 3e f7 ff ff       	jmp    2102 <__cpu_indicator_init+0x682>
+    29c4:	81 ce 00 00 00 20    	or     $0x20000000,%esi
+    29ca:	89 35 a0 36 00 00    	mov    %esi,0x36a0(%rip)        # 6070 <__cpu_features2>
+    29d0:	e9 21 f7 ff ff       	jmp    20f6 <__cpu_indicator_init+0x676>
+    29d5:	83 0d 98 36 00 00 04 	orl    $0x4,0x3698(%rip)        # 6074 <__cpu_features2+0x4>
+    29dc:	e9 09 f7 ff ff       	jmp    20ea <__cpu_indicator_init+0x66a>
+    29e1:	81 ce 00 00 00 02    	or     $0x2000000,%esi
+    29e7:	89 35 83 36 00 00    	mov    %esi,0x3683(%rip)        # 6070 <__cpu_features2>
+    29ed:	e9 ef f6 ff ff       	jmp    20e1 <__cpu_indicator_init+0x661>
+    29f2:	81 0d 78 36 00 00 00 	orl    $0x1000,0x3678(%rip)        # 6074 <__cpu_features2+0x4>
+    29f9:	10 00 00 
+    29fc:	e9 d8 f6 ff ff       	jmp    20d9 <__cpu_indicator_init+0x659>
+    2a01:	81 ce 00 00 00 01    	or     $0x1000000,%esi
+    2a07:	89 35 63 36 00 00    	mov    %esi,0x3663(%rip)        # 6070 <__cpu_features2>
+    2a0d:	e9 bb f6 ff ff       	jmp    20cd <__cpu_indicator_init+0x64d>
+    2a12:	81 ce 00 02 00 00    	or     $0x200,%esi
+    2a18:	89 35 52 36 00 00    	mov    %esi,0x3652(%rip)        # 6070 <__cpu_features2>
+    2a1e:	e9 a1 f6 ff ff       	jmp    20c4 <__cpu_indicator_init+0x644>
+    2a23:	81 ce 00 00 20 00    	or     $0x200000,%esi
+    2a29:	89 35 41 36 00 00    	mov    %esi,0x3641(%rip)        # 6070 <__cpu_features2>
+    2a2f:	e9 99 f3 ff ff       	jmp    1dcd <__cpu_indicator_init+0x34d>
+    2a34:	81 ce 00 00 00 80    	or     $0x80000000,%esi
+    2a3a:	89 35 30 36 00 00    	mov    %esi,0x3630(%rip)        # 6070 <__cpu_features2>
+    2a40:	e9 7c f3 ff ff       	jmp    1dc1 <__cpu_indicator_init+0x341>
+    2a45:	81 ce 00 00 40 00    	or     $0x400000,%esi
+    2a4b:	89 35 1f 36 00 00    	mov    %esi,0x361f(%rip)        # 6070 <__cpu_features2>
+    2a51:	e9 63 f6 ff ff       	jmp    20b9 <__cpu_indicator_init+0x639>
+    2a56:	81 0d 14 36 00 00 00 	orl    $0x200,0x3614(%rip)        # 6074 <__cpu_features2+0x4>
+    2a5d:	02 00 00 
+    2a60:	e9 32 f2 ff ff       	jmp    1c97 <__cpu_indicator_init+0x217>
+    2a65:	81 ce 00 00 02 00    	or     $0x20000,%esi
+    2a6b:	89 35 ff 35 00 00    	mov    %esi,0x35ff(%rip)        # 6070 <__cpu_features2>
+    2a71:	e9 f4 f1 ff ff       	jmp    1c6a <__cpu_indicator_init+0x1ea>
+    2a76:	81 0d f4 35 00 00 00 	orl    $0x2000,0x35f4(%rip)        # 6074 <__cpu_features2+0x4>
+    2a7d:	20 00 00 
+    2a80:	e9 30 f3 ff ff       	jmp    1db5 <__cpu_indicator_init+0x335>
+    2a85:	81 0d e5 35 00 00 00 	orl    $0x100,0x35e5(%rip)        # 6074 <__cpu_features2+0x4>
+    2a8c:	01 00 00 
+    2a8f:	e9 15 f3 ff ff       	jmp    1da9 <__cpu_indicator_init+0x329>
+    2a94:	81 0d d6 35 00 00 00 	orl    $0x800,0x35d6(%rip)        # 6074 <__cpu_features2+0x4>
+    2a9b:	08 00 00 
+    2a9e:	e9 fd f2 ff ff       	jmp    1da0 <__cpu_indicator_init+0x320>
+    2aa3:	81 0d c7 35 00 00 00 	orl    $0x8000,0x35c7(%rip)        # 6074 <__cpu_features2+0x4>
+    2aaa:	80 00 00 
+    2aad:	e9 e4 f2 ff ff       	jmp    1d96 <__cpu_indicator_init+0x316>
+    2ab2:	81 ce 00 04 00 00    	or     $0x400,%esi
+    2ab8:	89 35 b2 35 00 00    	mov    %esi,0x35b2(%rip)        # 6070 <__cpu_features2>
+    2abe:	e9 c9 f2 ff ff       	jmp    1d8c <__cpu_indicator_init+0x30c>
+    2ac3:	81 ce 00 00 01 00    	or     $0x10000,%esi
+    2ac9:	89 35 a1 35 00 00    	mov    %esi,0x35a1(%rip)        # 6070 <__cpu_features2>
+    2acf:	e9 ab f2 ff ff       	jmp    1d7f <__cpu_indicator_init+0x2ff>
+    2ad4:	81 ce 00 00 00 08    	or     $0x8000000,%esi
+    2ada:	89 35 90 35 00 00    	mov    %esi,0x3590(%rip)        # 6070 <__cpu_features2>
+    2ae0:	e9 8d f2 ff ff       	jmp    1d72 <__cpu_indicator_init+0x2f2>
+    2ae5:	81 ce 00 00 00 10    	or     $0x10000000,%esi
+    2aeb:	89 35 7f 35 00 00    	mov    %esi,0x357f(%rip)        # 6070 <__cpu_features2>
+    2af1:	e9 6f f2 ff ff       	jmp    1d65 <__cpu_indicator_init+0x2e5>
+    2af6:	83 ce 01             	or     $0x1,%esi
+    2af9:	89 35 71 35 00 00    	mov    %esi,0x3571(%rip)        # 6070 <__cpu_features2>
+    2aff:	e9 54 f2 ff ff       	jmp    1d58 <__cpu_indicator_init+0x2d8>
+    2b04:	83 0d 69 35 00 00 10 	orl    $0x10,0x3569(%rip)        # 6074 <__cpu_features2+0x4>
+    2b0b:	e9 3b f2 ff ff       	jmp    1d4b <__cpu_indicator_init+0x2cb>
+    2b10:	83 0d 5d 35 00 00 01 	orl    $0x1,0x355d(%rip)        # 6074 <__cpu_features2+0x4>
+    2b17:	e9 22 f2 ff ff       	jmp    1d3e <__cpu_indicator_init+0x2be>
+    2b1c:	83 0d 51 35 00 00 02 	orl    $0x2,0x3551(%rip)        # 6074 <__cpu_features2+0x4>
+    2b23:	e9 0c f2 ff ff       	jmp    1d34 <__cpu_indicator_init+0x2b4>
+    2b28:	81 ce 00 10 00 00    	or     $0x1000,%esi
+    2b2e:	89 35 3c 35 00 00    	mov    %esi,0x353c(%rip)        # 6070 <__cpu_features2>
+    2b34:	e9 f1 f1 ff ff       	jmp    1d2a <__cpu_indicator_init+0x2aa>
+    2b39:	81 ce 00 08 00 00    	or     $0x800,%esi
+    2b3f:	89 35 2b 35 00 00    	mov    %esi,0x352b(%rip)        # 6070 <__cpu_features2>
+    2b45:	e9 d4 f1 ff ff       	jmp    1d1e <__cpu_indicator_init+0x29e>
+    2b4a:	81 0d 20 35 00 00 00 	orl    $0x400,0x3520(%rip)        # 6074 <__cpu_features2+0x4>
+    2b51:	04 00 00 
+    2b54:	e9 b9 f1 ff ff       	jmp    1d12 <__cpu_indicator_init+0x292>
+    2b59:	81 ce 00 01 00 00    	or     $0x100,%esi
+    2b5f:	89 35 0b 35 00 00    	mov    %esi,0x350b(%rip)        # 6070 <__cpu_features2>
+    2b65:	e9 9c f1 ff ff       	jmp    1d06 <__cpu_indicator_init+0x286>
+    2b6a:	83 ce 40             	or     $0x40,%esi
+    2b6d:	89 35 fd 34 00 00    	mov    %esi,0x34fd(%rip)        # 6070 <__cpu_features2>
+    2b73:	e9 9e f5 ff ff       	jmp    2116 <__cpu_indicator_init+0x696>
+    2b78:	83 0d f5 34 00 00 08 	orl    $0x8,0x34f5(%rip)        # 6074 <__cpu_features2+0x4>
+    2b7f:	e9 ad f4 ff ff       	jmp    2031 <__cpu_indicator_init+0x5b1>
+    2b84:	8b 44 24 f8          	mov    -0x8(%rsp),%eax
+    2b88:	8b 7c 24 fc          	mov    -0x4(%rsp),%edi
+    2b8c:	c7 05 ee 34 00 00 10 	movl   $0x10,0x34ee(%rip)        # 6084 <__cpu_model+0x4>
+    2b93:	00 00 00 
+    2b96:	09 f8                	or     %edi,%eax
+    2b98:	83 f8 3b             	cmp    $0x3b,%eax
+    2b9b:	0f 84 23 01 00 00    	je     2cc4 <__cpu_indicator_init+0x1244>
+    2ba1:	83 f8 5a             	cmp    $0x5a,%eax
+    2ba4:	0f 86 50 fa ff ff    	jbe    25fa <__cpu_indicator_init+0xb7a>
+    2baa:	c7 05 d4 34 00 00 23 	movl   $0x23,0x34d4(%rip)        # 6088 <__cpu_model+0x8>
+    2bb1:	00 00 00 
+    2bb4:	e9 41 fa ff ff       	jmp    25fa <__cpu_indicator_init+0xb7a>
+    2bb9:	81 0d b5 34 00 00 80 	orl    $0x80,0x34b5(%rip)        # 6078 <__cpu_features2+0x8>
+    2bc0:	00 00 00 
+    2bc3:	e9 ff f3 ff ff       	jmp    1fc7 <__cpu_indicator_init+0x547>
+    2bc8:	83 ce 10             	or     $0x10,%esi
+    2bcb:	89 35 9f 34 00 00    	mov    %esi,0x349f(%rip)        # 6070 <__cpu_features2>
+    2bd1:	e9 d6 f3 ff ff       	jmp    1fac <__cpu_indicator_init+0x52c>
+    2bd6:	81 0d 98 34 00 00 00 	orl    $0x2000,0x3498(%rip)        # 6078 <__cpu_features2+0x8>
+    2bdd:	20 00 00 
+    2be0:	e9 ac f3 ff ff       	jmp    1f91 <__cpu_indicator_init+0x511>
+    2be5:	81 0d 89 34 00 00 00 	orl    $0x1000,0x3489(%rip)        # 6078 <__cpu_features2+0x8>
+    2bec:	10 00 00 
+    2bef:	e9 95 f3 ff ff       	jmp    1f89 <__cpu_indicator_init+0x509>
+    2bf4:	81 0d 7a 34 00 00 00 	orl    $0x800,0x347a(%rip)        # 6078 <__cpu_features2+0x8>
+    2bfb:	08 00 00 
+    2bfe:	e9 7e f3 ff ff       	jmp    1f81 <__cpu_indicator_init+0x501>
+    2c03:	83 0d 6e 34 00 00 20 	orl    $0x20,0x346e(%rip)        # 6078 <__cpu_features2+0x8>
+    2c0a:	e9 69 f3 ff ff       	jmp    1f78 <__cpu_indicator_init+0x4f8>
+    2c0f:	83 0d 62 34 00 00 10 	orl    $0x10,0x3462(%rip)        # 6078 <__cpu_features2+0x8>
+    2c16:	e9 54 f3 ff ff       	jmp    1f6f <__cpu_indicator_init+0x4ef>
+    2c1b:	83 0d 56 34 00 00 08 	orl    $0x8,0x3456(%rip)        # 6078 <__cpu_features2+0x8>
+    2c22:	e9 3f f3 ff ff       	jmp    1f66 <__cpu_indicator_init+0x4e6>
+    2c27:	81 0d 43 34 00 00 00 	orl    $0x20000000,0x3443(%rip)        # 6074 <__cpu_features2+0x4>
+    2c2e:	00 00 20 
+    2c31:	e9 25 f3 ff ff       	jmp    1f5b <__cpu_indicator_init+0x4db>
+    2c36:	b8 06 00 00 00       	mov    $0x6,%eax
+    2c3b:	e9 51 f5 ff ff       	jmp    2191 <__cpu_indicator_init+0x711>
+    2c40:	b8 07 00 00 00       	mov    $0x7,%eax
+    2c45:	e9 47 f5 ff ff       	jmp    2191 <__cpu_indicator_init+0x711>
+    2c4a:	0d 00 00 00 18       	or     $0x18000000,%eax
+    2c4f:	e9 4a f9 ff ff       	jmp    259e <__cpu_indicator_init+0xb1e>
+    2c54:	83 e9 3a             	sub    $0x3a,%ecx
+    2c57:	83 f9 0c             	cmp    $0xc,%ecx
+    2c5a:	0f 87 3c f6 ff ff    	ja     229c <__cpu_indicator_init+0x81c>
+    2c60:	b8 01 00 00 00       	mov    $0x1,%eax
+    2c65:	48 d3 e0             	shl    %cl,%rax
+    2c68:	a9 24 18 00 00       	test   $0x1824,%eax
+    2c6d:	0f 85 ef 00 00 00    	jne    2d62 <__cpu_indicator_init+0x12e2>
+    2c73:	a8 11                	test   $0x11,%al
+    2c75:	0f 84 f2 fa ff ff    	je     276d <__cpu_indicator_init+0xced>
+    2c7b:	48 8b 05 86 14 00 00 	mov    0x1486(%rip),%rax        # 4108 <_IO_stdin_used+0x108>
+    2c82:	48 89 05 fb 33 00 00 	mov    %rax,0x33fb(%rip)        # 6084 <__cpu_model+0x4>
+    2c89:	e9 0e f6 ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    2c8e:	c7 05 f0 33 00 00 08 	movl   $0x8,0x33f0(%rip)        # 6088 <__cpu_model+0x8>
+    2c95:	00 00 00 
+    2c98:	e9 8b f6 ff ff       	jmp    2328 <__cpu_indicator_init+0x8a8>
+    2c9d:	81 f9 cf 00 00 00    	cmp    $0xcf,%ecx
+    2ca3:	0f 84 5d fb ff ff    	je     2806 <__cpu_indicator_init+0xd86>
+    2ca9:	81 f9 dd 00 00 00    	cmp    $0xdd,%ecx
+    2caf:	0f 85 e7 f5 ff ff    	jne    229c <__cpu_indicator_init+0x81c>
+    2cb5:	c7 05 c5 33 00 00 13 	movl   $0x13,0x33c5(%rip)        # 6084 <__cpu_model+0x4>
+    2cbc:	00 00 00 
+    2cbf:	e9 d8 f5 ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    2cc4:	81 25 be 33 00 00 ff 	andl   $0xfffffdff,0x33be(%rip)        # 608c <__cpu_model+0xc>
+    2ccb:	fd ff ff 
+    2cce:	81 e6 ff ff fd ff    	and    $0xfffdffff,%esi
+    2cd4:	89 35 96 33 00 00    	mov    %esi,0x3396(%rip)        # 6070 <__cpu_features2>
+    2cda:	c7 05 a4 33 00 00 1c 	movl   $0x1c,0x33a4(%rip)        # 6088 <__cpu_model+0x8>
+    2ce1:	00 00 00 
+    2ce4:	e9 11 f9 ff ff       	jmp    25fa <__cpu_indicator_init+0xb7a>
+    2ce9:	c7 05 95 33 00 00 1d 	movl   $0x1d,0x3395(%rip)        # 6088 <__cpu_model+0x8>
+    2cf0:	00 00 00 
+    2cf3:	e9 30 f6 ff ff       	jmp    2328 <__cpu_indicator_init+0x8a8>
+    2cf8:	c7 05 86 33 00 00 14 	movl   $0x14,0x3386(%rip)        # 6088 <__cpu_model+0x8>
+    2cff:	00 00 00 
+    2d02:	e9 21 f6 ff ff       	jmp    2328 <__cpu_indicator_init+0x8a8>
+    2d07:	83 fa 2f             	cmp    $0x2f,%edx
+    2d0a:	76 82                	jbe    2c8e <__cpu_indicator_init+0x120e>
+    2d0c:	83 fa 4f             	cmp    $0x4f,%edx
+    2d0f:	0f 86 a6 00 00 00    	jbe    2dbb <__cpu_indicator_init+0x133b>
+    2d15:	83 fa 7f             	cmp    $0x7f,%edx
+    2d18:	0f 86 bb 00 00 00    	jbe    2dd9 <__cpu_indicator_init+0x1359>
+    2d1e:	8b 05 68 33 00 00    	mov    0x3368(%rip),%eax        # 608c <__cpu_model+0xc>
+    2d24:	f6 c4 04             	test   $0x4,%ah
+    2d27:	0f 85 ac 00 00 00    	jne    2dd9 <__cpu_indicator_init+0x1359>
+    2d2d:	f6 05 42 33 00 00 08 	testb  $0x8,0x3342(%rip)        # 6076 <__cpu_features2+0x6>
+    2d34:	0f 85 81 00 00 00    	jne    2dbb <__cpu_indicator_init+0x133b>
+    2d3a:	a9 00 00 01 00       	test   $0x10000,%eax
+    2d3f:	0f 85 49 ff ff ff    	jne    2c8e <__cpu_indicator_init+0x120e>
+    2d45:	f6 c4 20             	test   $0x20,%ah
+    2d48:	0f 85 ba f9 ff ff    	jne    2708 <__cpu_indicator_init+0xc88>
+    2d4e:	e9 d5 f5 ff ff       	jmp    2328 <__cpu_indicator_init+0x8a8>
+    2d53:	c7 05 27 33 00 00 02 	movl   $0x2,0x3327(%rip)        # 6084 <__cpu_model+0x4>
+    2d5a:	00 00 00 
+    2d5d:	e9 3a f5 ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    2d62:	48 8b 05 a7 13 00 00 	mov    0x13a7(%rip),%rax        # 4110 <_IO_stdin_used+0x110>
+    2d69:	48 89 05 14 33 00 00 	mov    %rax,0x3314(%rip)        # 6084 <__cpu_model+0x4>
+    2d70:	e9 27 f5 ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    2d75:	48 8b 05 04 14 00 00 	mov    0x1404(%rip),%rax        # 4180 <_IO_stdin_used+0x180>
+    2d7c:	48 89 05 01 33 00 00 	mov    %rax,0x3301(%rip)        # 6084 <__cpu_model+0x4>
+    2d83:	e9 14 f5 ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    2d88:	c7 05 f6 32 00 00 06 	movl   $0x6,0x32f6(%rip)        # 6088 <__cpu_model+0x8>
+    2d8f:	00 00 00 
+    2d92:	e9 91 f5 ff ff       	jmp    2328 <__cpu_indicator_init+0x8a8>
+    2d97:	c7 05 e7 32 00 00 05 	movl   $0x5,0x32e7(%rip)        # 6088 <__cpu_model+0x8>
+    2d9e:	00 00 00 
+    2da1:	e9 82 f5 ff ff       	jmp    2328 <__cpu_indicator_init+0x8a8>
+    2da6:	40 f6 c6 04          	test   $0x4,%sil
+    2daa:	74 1e                	je     2dca <__cpu_indicator_init+0x134a>
+    2dac:	c7 05 d2 32 00 00 15 	movl   $0x15,0x32d2(%rip)        # 6088 <__cpu_model+0x8>
+    2db3:	00 00 00 
+    2db6:	e9 e1 f4 ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    2dbb:	c7 05 c3 32 00 00 09 	movl   $0x9,0x32c3(%rip)        # 6088 <__cpu_model+0x8>
+    2dc2:	00 00 00 
+    2dc5:	e9 5e f5 ff ff       	jmp    2328 <__cpu_indicator_init+0x8a8>
+    2dca:	c7 05 b4 32 00 00 10 	movl   $0x10,0x32b4(%rip)        # 6088 <__cpu_model+0x8>
+    2dd1:	00 00 00 
+    2dd4:	e9 c3 f4 ff ff       	jmp    229c <__cpu_indicator_init+0x81c>
+    2dd9:	c7 05 a5 32 00 00 0a 	movl   $0xa,0x32a5(%rip)        # 6088 <__cpu_model+0x8>
+    2de0:	00 00 00 
+    2de3:	e9 40 f5 ff ff       	jmp    2328 <__cpu_indicator_init+0x8a8>
+    2de8:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+    2def:	00 
+
+0000000000002df0 <_start>:
+    2df0:	31 ed                	xor    %ebp,%ebp
+    2df2:	49 89 d1             	mov    %rdx,%r9
+    2df5:	5e                   	pop    %rsi
+    2df6:	48 89 e2             	mov    %rsp,%rdx
+    2df9:	48 83 e4 f0          	and    $0xfffffffffffffff0,%rsp
+    2dfd:	50                   	push   %rax
+    2dfe:	54                   	push   %rsp
+    2dff:	45 31 c0             	xor    %r8d,%r8d
+    2e02:	31 c9                	xor    %ecx,%ecx
+    2e04:	48 8d 3d f5 e2 ff ff 	lea    -0x1d0b(%rip),%rdi        # 1100 <main>
+    2e0b:	ff 15 af 31 00 00    	call   *0x31af(%rip)        # 5fc0 <__libc_start_main@GLIBC_2.34>
+    2e11:	f4                   	hlt
+    2e12:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+    2e19:	00 00 00 
+    2e1c:	0f 1f 40 00          	nopl   0x0(%rax)
+
+0000000000002e20 <deregister_tm_clones>:
+    2e20:	48 8d 3d 39 32 00 00 	lea    0x3239(%rip),%rdi        # 6060 <__TMC_END__>
+    2e27:	48 8d 05 32 32 00 00 	lea    0x3232(%rip),%rax        # 6060 <__TMC_END__>
+    2e2e:	48 39 f8             	cmp    %rdi,%rax
+    2e31:	74 15                	je     2e48 <deregister_tm_clones+0x28>
+    2e33:	48 8b 05 8e 31 00 00 	mov    0x318e(%rip),%rax        # 5fc8 <_ITM_deregisterTMCloneTable@Base>
+    2e3a:	48 85 c0             	test   %rax,%rax
+    2e3d:	74 09                	je     2e48 <deregister_tm_clones+0x28>
+    2e3f:	ff e0                	jmp    *%rax
+    2e41:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    2e48:	c3                   	ret
+    2e49:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+0000000000002e50 <register_tm_clones>:
+    2e50:	48 8d 3d 09 32 00 00 	lea    0x3209(%rip),%rdi        # 6060 <__TMC_END__>
+    2e57:	48 8d 35 02 32 00 00 	lea    0x3202(%rip),%rsi        # 6060 <__TMC_END__>
+    2e5e:	48 29 fe             	sub    %rdi,%rsi
+    2e61:	48 89 f0             	mov    %rsi,%rax
+    2e64:	48 c1 ee 3f          	shr    $0x3f,%rsi
+    2e68:	48 c1 f8 03          	sar    $0x3,%rax
+    2e6c:	48 01 c6             	add    %rax,%rsi
+    2e6f:	48 d1 fe             	sar    $1,%rsi
+    2e72:	74 14                	je     2e88 <register_tm_clones+0x38>
+    2e74:	48 8b 05 5d 31 00 00 	mov    0x315d(%rip),%rax        # 5fd8 <_ITM_registerTMCloneTable@Base>
+    2e7b:	48 85 c0             	test   %rax,%rax
+    2e7e:	74 08                	je     2e88 <register_tm_clones+0x38>
+    2e80:	ff e0                	jmp    *%rax
+    2e82:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    2e88:	c3                   	ret
+    2e89:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+0000000000002e90 <__do_global_dtors_aux>:
+    2e90:	f3 0f 1e fa          	endbr64
+    2e94:	80 3d c5 31 00 00 00 	cmpb   $0x0,0x31c5(%rip)        # 6060 <__TMC_END__>
+    2e9b:	75 2b                	jne    2ec8 <__do_global_dtors_aux+0x38>
+    2e9d:	55                   	push   %rbp
+    2e9e:	48 83 3d 3a 31 00 00 	cmpq   $0x0,0x313a(%rip)        # 5fe0 <__cxa_finalize@GLIBC_2.2.5>
+    2ea5:	00 
+    2ea6:	48 89 e5             	mov    %rsp,%rbp
+    2ea9:	74 0c                	je     2eb7 <__do_global_dtors_aux+0x27>
+    2eab:	48 8b 3d 9e 31 00 00 	mov    0x319e(%rip),%rdi        # 6050 <__dso_handle>
+    2eb2:	e8 09 e2 ff ff       	call   10c0 <__cxa_finalize@plt>
+    2eb7:	e8 64 ff ff ff       	call   2e20 <deregister_tm_clones>
+    2ebc:	c6 05 9d 31 00 00 01 	movb   $0x1,0x319d(%rip)        # 6060 <__TMC_END__>
+    2ec3:	5d                   	pop    %rbp
+    2ec4:	c3                   	ret
+    2ec5:	0f 1f 00             	nopl   (%rax)
+    2ec8:	c3                   	ret
+    2ec9:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+0000000000002ed0 <frame_dummy>:
+    2ed0:	f3 0f 1e fa          	endbr64
+    2ed4:	e9 77 ff ff ff       	jmp    2e50 <register_tm_clones>
+    2ed9:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+    2ee0:	00 00 00 
+    2ee3:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+    2eea:	00 00 00 
+    2eed:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+    2ef4:	00 00 00 
+    2ef7:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+    2efe:	00 00 
+
+0000000000002f00 <ref_block>:
+    2f00:	49 89 f8             	mov    %rdi,%r8
+    2f03:	31 c9                	xor    %ecx,%ecx
+    2f05:	31 c0                	xor    %eax,%eax
+    2f07:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    2f0e:	00 00 00 00 
+    2f12:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    2f19:	00 00 00 00 
+    2f1d:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    2f24:	00 00 00 00 
+    2f28:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    2f2f:	00 00 00 00 
+    2f33:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    2f3a:	00 00 00 00 
+    2f3e:	66 90                	xchg   %ax,%ax
+    2f40:	41 0f b6 14 08       	movzbl (%r8,%rcx,1),%edx
+    2f45:	44 0f be 0c 0e       	movsbl (%rsi,%rcx,1),%r9d
+    2f4a:	89 d7                	mov    %edx,%edi
+    2f4c:	c0 ea 04             	shr    $0x4,%dl
+    2f4f:	83 e7 0f             	and    $0xf,%edi
+    2f52:	0f b6 d2             	movzbl %dl,%edx
+    2f55:	83 ef 08             	sub    $0x8,%edi
+    2f58:	83 ea 08             	sub    $0x8,%edx
+    2f5b:	41 0f af f9          	imul   %r9d,%edi
+    2f5f:	01 f8                	add    %edi,%eax
+    2f61:	0f be 7c 0e 20       	movsbl 0x20(%rsi,%rcx,1),%edi
+    2f66:	48 83 c1 01          	add    $0x1,%rcx
+    2f6a:	0f af d7             	imul   %edi,%edx
+    2f6d:	01 d0                	add    %edx,%eax
+    2f6f:	48 83 f9 20          	cmp    $0x20,%rcx
+    2f73:	75 cb                	jne    2f40 <ref_block+0x40>
+    2f75:	c3                   	ret
+    2f76:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+    2f7d:	00 00 00 
+
+0000000000002f80 <autovec>:
+    2f80:	c5 fa 7e 07          	vmovq  (%rdi),%xmm0
+    2f84:	c5 fa 7e 16          	vmovq  (%rsi),%xmm2
+    2f88:	b9 0f 0f 0f 0f       	mov    $0xf0f0f0f,%ecx
+    2f8d:	c5 fa 7e 1d 3b 11 00 	vmovq  0x113b(%rip),%xmm3        # 40d0 <_IO_stdin_used+0xd0>
+    2f94:	00 
+    2f95:	c5 fa 7e 25 3b 11 00 	vmovq  0x113b(%rip),%xmm4        # 40d8 <_IO_stdin_used+0xd8>
+    2f9c:	00 
+    2f9d:	c4 e2 79 20 ea       	vpmovsxbw %xmm2,%xmm5
+    2fa2:	c5 e9 73 d2 20       	vpsrlq $0x20,%xmm2,%xmm2
+    2fa7:	c5 fa 7e 7e 08       	vmovq  0x8(%rsi),%xmm7
+    2fac:	c5 f9 db cb          	vpand  %xmm3,%xmm0,%xmm1
+    2fb0:	c5 f9 71 d0 04       	vpsrlw $0x4,%xmm0,%xmm0
+    2fb5:	c4 e2 79 20 d2       	vpmovsxbw %xmm2,%xmm2
+    2fba:	c5 f1 fc cc          	vpaddb %xmm4,%xmm1,%xmm1
+    2fbe:	c4 62 79 20 c7       	vpmovsxbw %xmm7,%xmm8
+    2fc3:	c5 c1 73 d7 20       	vpsrlq $0x20,%xmm7,%xmm7
+    2fc8:	c4 e2 79 20 ff       	vpmovsxbw %xmm7,%xmm7
+    2fcd:	c4 62 79 20 d1       	vpmovsxbw %xmm1,%xmm10
+    2fd2:	c5 f1 73 d1 20       	vpsrlq $0x20,%xmm1,%xmm1
+    2fd7:	c5 29 d5 d5          	vpmullw %xmm5,%xmm10,%xmm10
+    2fdb:	c4 e2 79 20 c9       	vpmovsxbw %xmm1,%xmm1
+    2fe0:	c5 71 d5 ca          	vpmullw %xmm2,%xmm1,%xmm9
+    2fe4:	c5 f9 6e d1          	vmovd  %ecx,%xmm2
+    2fe8:	c5 fa 7e 4e 20       	vmovq  0x20(%rsi),%xmm1
+    2fed:	c4 e2 79 58 d2       	vpbroadcastd %xmm2,%xmm2
+    2ff2:	c5 e9 db c0          	vpand  %xmm0,%xmm2,%xmm0
+    2ff6:	c5 a1 73 d1 20       	vpsrlq $0x20,%xmm1,%xmm11
+    2ffb:	c4 e2 79 20 e9       	vpmovsxbw %xmm1,%xmm5
+    3000:	c5 f9 fc c4          	vpaddb %xmm4,%xmm0,%xmm0
+    3004:	c4 42 79 20 db       	vpmovsxbw %xmm11,%xmm11
+    3009:	c4 e2 79 20 f0       	vpmovsxbw %xmm0,%xmm6
+    300e:	c5 f9 73 d0 20       	vpsrlq $0x20,%xmm0,%xmm0
+    3013:	c5 d1 d5 ee          	vpmullw %xmm6,%xmm5,%xmm5
+    3017:	c4 e2 79 20 c0       	vpmovsxbw %xmm0,%xmm0
+    301c:	c5 21 d5 d8          	vpmullw %xmm0,%xmm11,%xmm11
+    3020:	c5 fa 7e 47 08       	vmovq  0x8(%rdi),%xmm0
+    3025:	c5 f9 db cb          	vpand  %xmm3,%xmm0,%xmm1
+    3029:	c5 f9 71 d0 04       	vpsrlw $0x4,%xmm0,%xmm0
+    302e:	c5 f1 fc cc          	vpaddb %xmm4,%xmm1,%xmm1
+    3032:	c5 f9 db c2          	vpand  %xmm2,%xmm0,%xmm0
+    3036:	c5 f9 fc c4          	vpaddb %xmm4,%xmm0,%xmm0
+    303a:	c4 e2 79 20 f1       	vpmovsxbw %xmm1,%xmm6
+    303f:	c5 f1 73 d1 20       	vpsrlq $0x20,%xmm1,%xmm1
+    3044:	c4 c1 49 d5 f0       	vpmullw %xmm8,%xmm6,%xmm6
+    3049:	c4 e2 79 20 c9       	vpmovsxbw %xmm1,%xmm1
+    304e:	c4 42 79 23 c2       	vpmovsxwd %xmm10,%xmm8
+    3053:	c5 f1 d5 cf          	vpmullw %xmm7,%xmm1,%xmm1
+    3057:	c4 c1 29 73 d2 20    	vpsrlq $0x20,%xmm10,%xmm10
+    305d:	c4 e2 79 23 fd       	vpmovsxwd %xmm5,%xmm7
+    3062:	c5 39 fe c7          	vpaddd %xmm7,%xmm8,%xmm8
+    3066:	c4 42 79 23 d2       	vpmovsxwd %xmm10,%xmm10
+    306b:	c4 e2 79 23 fe       	vpmovsxwd %xmm6,%xmm7
+    3070:	c5 c9 73 d6 20       	vpsrlq $0x20,%xmm6,%xmm6
+    3075:	c5 39 fe c7          	vpaddd %xmm7,%xmm8,%xmm8
+    3079:	c5 c1 73 d5 20       	vpsrlq $0x20,%xmm5,%xmm7
+    307e:	c4 c2 79 23 e9       	vpmovsxwd %xmm9,%xmm5
+    3083:	c4 e2 79 23 ff       	vpmovsxwd %xmm7,%xmm7
+    3088:	c4 c1 31 73 d1 20    	vpsrlq $0x20,%xmm9,%xmm9
+    308e:	c4 e2 79 23 f6       	vpmovsxwd %xmm6,%xmm6
+    3093:	c4 c1 41 fe fa       	vpaddd %xmm10,%xmm7,%xmm7
+    3098:	c4 42 79 23 d3       	vpmovsxwd %xmm11,%xmm10
+    309d:	c4 42 79 23 c9       	vpmovsxwd %xmm9,%xmm9
+    30a2:	c5 29 fe d5          	vpaddd %xmm5,%xmm10,%xmm10
+    30a6:	c4 e2 79 23 e9       	vpmovsxwd %xmm1,%xmm5
+    30ab:	c5 f1 73 d1 20       	vpsrlq $0x20,%xmm1,%xmm1
+    30b0:	c5 c1 fe fe          	vpaddd %xmm6,%xmm7,%xmm7
+    30b4:	c5 fa 7e 76 28       	vmovq  0x28(%rsi),%xmm6
+    30b9:	c4 e2 79 23 c9       	vpmovsxwd %xmm1,%xmm1
+    30be:	c5 29 fe d5          	vpaddd %xmm5,%xmm10,%xmm10
+    30c2:	c4 c1 51 73 d3 20    	vpsrlq $0x20,%xmm11,%xmm5
+    30c8:	c4 e2 79 23 ed       	vpmovsxwd %xmm5,%xmm5
+    30cd:	c4 c1 51 fe e9       	vpaddd %xmm9,%xmm5,%xmm5
+    30d2:	c4 62 79 20 ce       	vpmovsxbw %xmm6,%xmm9
+    30d7:	c5 c9 73 d6 20       	vpsrlq $0x20,%xmm6,%xmm6
+    30dc:	c4 e2 79 20 f6       	vpmovsxbw %xmm6,%xmm6
+    30e1:	c5 d1 fe e9          	vpaddd %xmm1,%xmm5,%xmm5
+    30e5:	c4 e2 79 20 c8       	vpmovsxbw %xmm0,%xmm1
+    30ea:	c4 c1 71 d5 c9       	vpmullw %xmm9,%xmm1,%xmm1
+    30ef:	c5 f9 73 d0 20       	vpsrlq $0x20,%xmm0,%xmm0
+    30f4:	c4 e2 79 20 c0       	vpmovsxbw %xmm0,%xmm0
+    30f9:	c5 f9 d5 c6          	vpmullw %xmm6,%xmm0,%xmm0
+    30fd:	c4 62 79 23 d9       	vpmovsxwd %xmm1,%xmm11
+    3102:	c5 c9 73 d1 20       	vpsrlq $0x20,%xmm1,%xmm6
+    3107:	c4 41 21 fe d8       	vpaddd %xmm8,%xmm11,%xmm11
+    310c:	c5 7a 7e 46 10       	vmovq  0x10(%rsi),%xmm8
+    3111:	c4 e2 79 23 f6       	vpmovsxwd %xmm6,%xmm6
+    3116:	c4 62 79 23 c8       	vpmovsxwd %xmm0,%xmm9
+    311b:	c5 f1 73 d0 20       	vpsrlq $0x20,%xmm0,%xmm1
+    3120:	c5 fa 7e 47 10       	vmovq  0x10(%rdi),%xmm0
+    3125:	c5 c9 fe f7          	vpaddd %xmm7,%xmm6,%xmm6
+    3129:	c4 e2 79 23 c9       	vpmovsxwd %xmm1,%xmm1
+    312e:	c4 41 31 fe ca       	vpaddd %xmm10,%xmm9,%xmm9
+    3133:	c4 42 79 20 d0       	vpmovsxbw %xmm8,%xmm10
+    3138:	c5 f1 fe cd          	vpaddd %xmm5,%xmm1,%xmm1
+    313c:	c4 c1 39 73 d0 20    	vpsrlq $0x20,%xmm8,%xmm8
+    3142:	c5 f9 db eb          	vpand  %xmm3,%xmm0,%xmm5
+    3146:	c5 d1 fc ec          	vpaddb %xmm4,%xmm5,%xmm5
+    314a:	c5 f9 71 d0 04       	vpsrlw $0x4,%xmm0,%xmm0
+    314f:	c4 42 79 20 c0       	vpmovsxbw %xmm8,%xmm8
+    3154:	c5 f9 db c2          	vpand  %xmm2,%xmm0,%xmm0
+    3158:	c5 f9 fc c4          	vpaddb %xmm4,%xmm0,%xmm0
+    315c:	c4 e2 79 20 fd       	vpmovsxbw %xmm5,%xmm7
+    3161:	c5 d1 73 d5 20       	vpsrlq $0x20,%xmm5,%xmm5
+    3166:	c4 c1 41 d5 fa       	vpmullw %xmm10,%xmm7,%xmm7
+    316b:	c4 e2 79 20 ed       	vpmovsxbw %xmm5,%xmm5
+    3170:	c4 c1 51 d5 e8       	vpmullw %xmm8,%xmm5,%xmm5
+    3175:	c4 62 79 23 c7       	vpmovsxwd %xmm7,%xmm8
+    317a:	c5 c1 73 d7 20       	vpsrlq $0x20,%xmm7,%xmm7
+    317f:	c4 e2 79 23 ff       	vpmovsxwd %xmm7,%xmm7
+    3184:	c4 62 79 23 d5       	vpmovsxwd %xmm5,%xmm10
+    3189:	c4 41 39 fe c3       	vpaddd %xmm11,%xmm8,%xmm8
+    318e:	c5 c1 fe fe          	vpaddd %xmm6,%xmm7,%xmm7
+    3192:	c5 d1 73 d5 20       	vpsrlq $0x20,%xmm5,%xmm5
+    3197:	c5 fa 7e 76 30       	vmovq  0x30(%rsi),%xmm6
+    319c:	c4 41 29 fe d1       	vpaddd %xmm9,%xmm10,%xmm10
+    31a1:	c4 e2 79 23 ed       	vpmovsxwd %xmm5,%xmm5
+    31a6:	c5 d1 fe e9          	vpaddd %xmm1,%xmm5,%xmm5
+    31aa:	c4 62 79 20 ce       	vpmovsxbw %xmm6,%xmm9
+    31af:	c4 e2 79 20 c8       	vpmovsxbw %xmm0,%xmm1
+    31b4:	c5 c9 73 d6 20       	vpsrlq $0x20,%xmm6,%xmm6
+    31b9:	c5 f9 73 d0 20       	vpsrlq $0x20,%xmm0,%xmm0
+    31be:	c4 c1 71 d5 c9       	vpmullw %xmm9,%xmm1,%xmm1
+    31c3:	c4 e2 79 20 f6       	vpmovsxbw %xmm6,%xmm6
+    31c8:	c4 e2 79 20 c0       	vpmovsxbw %xmm0,%xmm0
+    31cd:	c5 f9 d5 c6          	vpmullw %xmm6,%xmm0,%xmm0
+    31d1:	c4 62 79 23 c9       	vpmovsxwd %xmm1,%xmm9
+    31d6:	c5 c9 73 d1 20       	vpsrlq $0x20,%xmm1,%xmm6
+    31db:	c4 41 31 fe c8       	vpaddd %xmm8,%xmm9,%xmm9
+    31e0:	c5 f1 73 d0 20       	vpsrlq $0x20,%xmm0,%xmm1
+    31e5:	c4 62 79 23 c0       	vpmovsxwd %xmm0,%xmm8
+    31ea:	c5 fa 7e 47 18       	vmovq  0x18(%rdi),%xmm0
+    31ef:	c4 e2 79 23 f6       	vpmovsxwd %xmm6,%xmm6
+    31f4:	c4 e2 79 23 c9       	vpmovsxwd %xmm1,%xmm1
+    31f9:	c4 41 39 fe c2       	vpaddd %xmm10,%xmm8,%xmm8
+    31fe:	c5 f9 db db          	vpand  %xmm3,%xmm0,%xmm3
+    3202:	c5 c9 fe f7          	vpaddd %xmm7,%xmm6,%xmm6
+    3206:	c5 fa 7e 7e 18       	vmovq  0x18(%rsi),%xmm7
+    320b:	c5 f1 fe cd          	vpaddd %xmm5,%xmm1,%xmm1
+    320f:	c5 e1 fc dc          	vpaddb %xmm4,%xmm3,%xmm3
+    3213:	c5 f9 71 d0 04       	vpsrlw $0x4,%xmm0,%xmm0
+    3218:	c4 62 79 20 d7       	vpmovsxbw %xmm7,%xmm10
+    321d:	c5 c1 73 d7 20       	vpsrlq $0x20,%xmm7,%xmm7
+    3222:	c5 f9 db c2          	vpand  %xmm2,%xmm0,%xmm0
+    3226:	c4 e2 79 20 ff       	vpmovsxbw %xmm7,%xmm7
+    322b:	c5 f9 fc c4          	vpaddb %xmm4,%xmm0,%xmm0
+    322f:	c4 e2 79 20 eb       	vpmovsxbw %xmm3,%xmm5
+    3234:	c5 e1 73 d3 20       	vpsrlq $0x20,%xmm3,%xmm3
+    3239:	c4 c1 51 d5 ea       	vpmullw %xmm10,%xmm5,%xmm5
+    323e:	c4 e2 79 20 db       	vpmovsxbw %xmm3,%xmm3
+    3243:	c5 e1 d5 df          	vpmullw %xmm7,%xmm3,%xmm3
+    3247:	c4 e2 79 20 d0       	vpmovsxbw %xmm0,%xmm2
+    324c:	c5 f9 73 d0 20       	vpsrlq $0x20,%xmm0,%xmm0
+    3251:	c4 e2 79 20 c0       	vpmovsxbw %xmm0,%xmm0
+    3256:	c4 e2 79 23 fd       	vpmovsxwd %xmm5,%xmm7
+    325b:	c5 d1 73 d5 20       	vpsrlq $0x20,%xmm5,%xmm5
+    3260:	c4 e2 79 23 ed       	vpmovsxwd %xmm5,%xmm5
+    3265:	c4 c1 41 fe f9       	vpaddd %xmm9,%xmm7,%xmm7
+    326a:	c5 d1 fe ee          	vpaddd %xmm6,%xmm5,%xmm5
+    326e:	c4 e2 79 23 f3       	vpmovsxwd %xmm3,%xmm6
+    3273:	c5 e1 73 d3 20       	vpsrlq $0x20,%xmm3,%xmm3
+    3278:	c4 c1 49 fe f0       	vpaddd %xmm8,%xmm6,%xmm6
+    327d:	c4 e2 79 23 db       	vpmovsxwd %xmm3,%xmm3
+    3282:	c5 e1 fe d9          	vpaddd %xmm1,%xmm3,%xmm3
+    3286:	c5 fa 7e 4e 38       	vmovq  0x38(%rsi),%xmm1
+    328b:	c4 e2 79 20 e1       	vpmovsxbw %xmm1,%xmm4
+    3290:	c5 f1 73 d1 20       	vpsrlq $0x20,%xmm1,%xmm1
+    3295:	c5 e9 d5 d4          	vpmullw %xmm4,%xmm2,%xmm2
+    3299:	c4 e2 79 20 c9       	vpmovsxbw %xmm1,%xmm1
+    329e:	c5 f9 d5 c1          	vpmullw %xmm1,%xmm0,%xmm0
+    32a2:	c4 e2 79 23 ca       	vpmovsxwd %xmm2,%xmm1
+    32a7:	c5 e9 73 d2 20       	vpsrlq $0x20,%xmm2,%xmm2
+    32ac:	c4 e2 79 23 d2       	vpmovsxwd %xmm2,%xmm2
+    32b1:	c5 f1 fe cf          	vpaddd %xmm7,%xmm1,%xmm1
+    32b5:	c5 e9 fe d5          	vpaddd %xmm5,%xmm2,%xmm2
+    32b9:	c5 f1 fe ca          	vpaddd %xmm2,%xmm1,%xmm1
+    32bd:	c4 e2 79 23 d0       	vpmovsxwd %xmm0,%xmm2
+    32c2:	c5 e9 fe d6          	vpaddd %xmm6,%xmm2,%xmm2
+    32c6:	c5 f9 73 d0 20       	vpsrlq $0x20,%xmm0,%xmm0
+    32cb:	c4 e2 79 23 c0       	vpmovsxwd %xmm0,%xmm0
+    32d0:	c5 f9 fe c3          	vpaddd %xmm3,%xmm0,%xmm0
+    32d4:	c5 f1 fe ca          	vpaddd %xmm2,%xmm1,%xmm1
+    32d8:	c5 f1 fe c0          	vpaddd %xmm0,%xmm1,%xmm0
+    32dc:	c5 f1 73 d0 20       	vpsrlq $0x20,%xmm0,%xmm1
+    32e1:	c5 f9 fe c1          	vpaddd %xmm1,%xmm0,%xmm0
+    32e5:	c5 f9 7e c0          	vmovd  %xmm0,%eax
+    32e9:	c3                   	ret
+    32ea:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+00000000000032f0 <matvec>:
+    32f0:	41 57                	push   %r15
+    32f2:	44 89 c0             	mov    %r8d,%eax
+    32f5:	89 c9                	mov    %ecx,%ecx
+    32f7:	41 56                	push   %r14
+    32f9:	49 89 fe             	mov    %rdi,%r14
+    32fc:	41 55                	push   %r13
+    32fe:	41 54                	push   %r12
+    3300:	49 89 c4             	mov    %rax,%r12
+    3303:	55                   	push   %rbp
+    3304:	53                   	push   %rbx
+    3305:	48 83 ec 38          	sub    $0x38,%rsp
+    3309:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+    330e:	48 8d 04 8a          	lea    (%rdx,%rcx,4),%rax
+    3312:	48 89 74 24 28       	mov    %rsi,0x28(%rsp)
+    3317:	4c 89 0c 24          	mov    %r9,(%rsp)
+    331b:	48 89 54 24 08       	mov    %rdx,0x8(%rsp)
+    3320:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    3325:	48 c7 44 24 10 00 00 	movq   $0x0,0x10(%rsp)
+    332c:	00 00 
+    332e:	66 90                	xchg   %ax,%ax
+    3330:	48 8b 6c 24 10       	mov    0x10(%rsp),%rbp
+    3335:	4c 8b 6c 24 28       	mov    0x28(%rsp),%r13
+    333a:	45 31 ff             	xor    %r15d,%r15d
+    333d:	31 db                	xor    %ebx,%ebx
+    333f:	48 d1 ed             	shr    $1,%rbp
+    3342:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    3349:	00 00 00 00 
+    334d:	0f 1f 00             	nopl   (%rax)
+    3350:	44 89 ff             	mov    %r15d,%edi
+    3353:	4c 89 ee             	mov    %r13,%rsi
+    3356:	48 8b 04 24          	mov    (%rsp),%rax
+    335a:	41 83 c7 40          	add    $0x40,%r15d
+    335e:	d1 ef                	shr    $1,%edi
+    3360:	49 83 c5 40          	add    $0x40,%r13
+    3364:	48 01 ef             	add    %rbp,%rdi
+    3367:	4c 01 f7             	add    %r14,%rdi
+    336a:	ff d0                	call   *%rax
+    336c:	01 c3                	add    %eax,%ebx
+    336e:	45 39 e7             	cmp    %r12d,%r15d
+    3371:	72 dd                	jb     3350 <matvec+0x60>
+    3373:	48 8b 44 24 08       	mov    0x8(%rsp),%rax
+    3378:	48 8b 4c 24 20       	mov    0x20(%rsp),%rcx
+    337d:	48 01 4c 24 10       	add    %rcx,0x10(%rsp)
+    3382:	89 18                	mov    %ebx,(%rax)
+    3384:	48 83 c0 04          	add    $0x4,%rax
+    3388:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    338d:	48 39 44 24 18       	cmp    %rax,0x18(%rsp)
+    3392:	75 9c                	jne    3330 <matvec+0x40>
+    3394:	48 83 c4 38          	add    $0x38,%rsp
+    3398:	5b                   	pop    %rbx
+    3399:	5d                   	pop    %rbp
+    339a:	41 5c                	pop    %r12
+    339c:	41 5d                	pop    %r13
+    339e:	41 5e                	pop    %r14
+    33a0:	41 5f                	pop    %r15
+    33a2:	c3                   	ret
+    33a3:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    33aa:	00 00 00 00 
+    33ae:	66 90                	xchg   %ax,%ax
+
+00000000000033b0 <vnni_block>:
+    33b0:	b8 0f 0f 0f 0f       	mov    $0xf0f0f0f,%eax
+    33b5:	c5 fe 6f 07          	vmovdqu (%rdi),%ymm0
+    33b9:	c5 fe 6f 2e          	vmovdqu (%rsi),%ymm5
+    33bd:	c5 f1 ef c9          	vpxor  %xmm1,%xmm1,%xmm1
+    33c1:	c5 f9 6e d0          	vmovd  %eax,%xmm2
+    33c5:	b8 08 08 08 08       	mov    $0x8080808,%eax
+    33ca:	c4 e2 7d 58 d2       	vpbroadcastd %xmm2,%ymm2
+    33cf:	c5 dd 71 d0 04       	vpsrlw $0x4,%ymm0,%ymm4
+    33d4:	c5 fd db da          	vpand  %ymm2,%ymm0,%ymm3
+    33d8:	c5 fd 6f c1          	vmovdqa %ymm1,%ymm0
+    33dc:	c5 dd db d2          	vpand  %ymm2,%ymm4,%ymm2
+    33e0:	c4 e2 65 50 c5       	{vex} vpdpbusd %ymm5,%ymm3,%ymm0
+    33e5:	c5 fe 6f 5e 20       	vmovdqu 0x20(%rsi),%ymm3
+    33ea:	c4 e2 6d 50 c3       	{vex} vpdpbusd %ymm3,%ymm2,%ymm0
+    33ef:	c5 f9 6e d0          	vmovd  %eax,%xmm2
+    33f3:	c4 e2 7d 58 d2       	vpbroadcastd %xmm2,%ymm2
+    33f8:	c4 e2 6d 50 cd       	{vex} vpdpbusd %ymm5,%ymm2,%ymm1
+    33fd:	c4 e2 6d 50 cb       	{vex} vpdpbusd %ymm3,%ymm2,%ymm1
+    3402:	c5 fd fa c1          	vpsubd %ymm1,%ymm0,%ymm0
+    3406:	c4 e3 7d 39 c1 01    	vextracti128 $0x1,%ymm0,%xmm1
+    340c:	c5 f9 fe c1          	vpaddd %xmm1,%xmm0,%xmm0
+    3410:	c4 e2 79 02 c0       	vphaddd %xmm0,%xmm0,%xmm0
+    3415:	c4 e2 79 02 c0       	vphaddd %xmm0,%xmm0,%xmm0
+    341a:	c5 f9 7e c0          	vmovd  %xmm0,%eax
+    341e:	c5 f8 77             	vzeroupper
+    3421:	c3                   	ret
+    3422:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    3429:	00 00 00 00 
+    342d:	0f 1f 00             	nopl   (%rax)
+
+0000000000003430 <avx2_block>:
+    3430:	c5 fe 6f 07          	vmovdqu (%rdi),%ymm0
+    3434:	b8 0f 0f 0f 0f       	mov    $0xf0f0f0f,%eax
+    3439:	c5 fe 6f 66 20       	vmovdqu 0x20(%rsi),%ymm4
+    343e:	c5 f9 6e d8          	vmovd  %eax,%xmm3
+    3442:	b8 08 08 08 08       	mov    $0x8080808,%eax
+    3447:	c5 fe 6f 0e          	vmovdqu (%rsi),%ymm1
+    344b:	c4 e2 7d 58 db       	vpbroadcastd %xmm3,%ymm3
+    3450:	c5 ed 71 d0 04       	vpsrlw $0x4,%ymm0,%ymm2
+    3455:	c5 ed db d3          	vpand  %ymm3,%ymm2,%ymm2
+    3459:	c5 fd db c3          	vpand  %ymm3,%ymm0,%ymm0
+    345d:	c4 e2 6d 04 dc       	vpmaddubsw %ymm4,%ymm2,%ymm3
+    3462:	c5 f9 6e d0          	vmovd  %eax,%xmm2
+    3466:	c4 e2 7d 04 c1       	vpmaddubsw %ymm1,%ymm0,%ymm0
+    346b:	b8 01 00 01 00       	mov    $0x10001,%eax
+    3470:	c4 e2 7d 58 d2       	vpbroadcastd %xmm2,%ymm2
+    3475:	c5 fd fd c3          	vpaddw %ymm3,%ymm0,%ymm0
+    3479:	c4 e2 6d 04 c9       	vpmaddubsw %ymm1,%ymm2,%ymm1
+    347e:	c4 e2 6d 04 d4       	vpmaddubsw %ymm4,%ymm2,%ymm2
+    3483:	c5 f5 fd ca          	vpaddw %ymm2,%ymm1,%ymm1
+    3487:	c5 fd f9 c1          	vpsubw %ymm1,%ymm0,%ymm0
+    348b:	c5 f9 6e c8          	vmovd  %eax,%xmm1
+    348f:	c4 e2 7d 58 c9       	vpbroadcastd %xmm1,%ymm1
+    3494:	c5 fd f5 c1          	vpmaddwd %ymm1,%ymm0,%ymm0
+    3498:	c4 e3 7d 39 c1 01    	vextracti128 $0x1,%ymm0,%xmm1
+    349e:	c5 f9 fe c1          	vpaddd %xmm1,%xmm0,%xmm0
+    34a2:	c4 e2 79 02 c0       	vphaddd %xmm0,%xmm0,%xmm0
+    34a7:	c4 e2 79 02 c0       	vphaddd %xmm0,%xmm0,%xmm0
+    34ac:	c5 f9 7e c0          	vmovd  %xmm0,%eax
+    34b0:	c5 f8 77             	vzeroupper
+    34b3:	c3                   	ret
+
+Disassembly of section .fini:
+
+00000000000034b4 <_fini>:
+    34b4:	48 83 ec 08          	sub    $0x8,%rsp
+    34b8:	48 83 c4 08          	add    $0x8,%rsp
+    34bc:	c3                   	ret
