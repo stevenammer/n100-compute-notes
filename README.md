@@ -4,6 +4,7 @@ Small, honest experiments on a 4-core, 16 GB laptop. Mostly CPU. Negative result
 
 | Question | Result | Limit |
 |---|---|---|
+| Can that kernel go further? (`q4-dot-kernel/faster/`) | One core: about 2.5x on small, 1.6 to 1.7x on large, exact-answer tests pass | Synthetic kernel, not a model |
 | Can the built-in graphics help? (`gpu-split/`) | Yes. Graphics reads the prompt, processor writes: reading 40 to 60% faster, writing unchanged | One model, speed only |
 | Faster 4-bit x 8-bit dot kernel? (`q4-dot-kernel/`) | AVX-VNNI with a precomputed correction beat the next best by about 1.25x (large) and 1.34x (small) in three pinned runs | Synthetic integer kernel, not a model. It doesn't mean any model got faster |
 | How many threads? (`kv-cache-and-threads/`) | 4 beat 3 by only 6% on prompt reading and 3% on writing (SmolLM3 3B) | One model, one build |
