@@ -22,3 +22,20 @@ Kaggle processor only, same script, unquantized weights.
 | 2B | 15/15 | 366 |
 
 Three to six minutes a tap is too slow to use. A quantized build (GGUF files exist) may be far faster; that was not tested.
+
+## Harder test: 40 plain-English clicks (December 26, 2026)
+
+Ten made-up pages (settings, files, calendar and so on), 1280 x 800, one click per task. Some tasks don't name the button, such as "Make the bedroom warmer." Colab T4, one run.
+
+| Model | Right clicks | Easy | Medium | Hard | Median seconds per click |
+|---|---|---|---|---|---|
+| Sico-GUI 4B (float16) | 35 of 40 | 13 of 15 | 15 of 15 | 7 of 10 | 7 |
+| UI-Venus-Ground 7B (4-bit) | 34 of 40 | 13 of 15 | 14 of 15 | 7 of 10 | 44 |
+
+- One click apart is a tie. Bigger didn't win here.
+- The speeds aren't a fair race: UI-Venus ran compressed and with the large image size its page recommends.
+- Both missed the same two "easy" tasks, where only the small text label counted. Clicking the photo above the label would have been scored wrong, so those two may be the test's fault. We didn't save where they clicked.
+- On 83 "tap this button" tasks from the children's app, on a Kaggle T4, Sico 0.8B got 47, 2B got 42 and 4B got 65. That's well below the 15-task test above, so don't trust the small one.
+- About one click in eight was wrong. That's too many for unattended use.
+
+Results per task: `click-test-rows.json`.
