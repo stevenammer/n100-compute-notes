@@ -27,3 +27,16 @@ Does the newer build with the graphics split slow down short chores? Same model 
 | old setup, last | 39/40 | 531 |
 
 No slowdown seen. The first run overlapped other work on the laptop, so compare against 531: about 14% faster. Two runs per setup, one model. The setups differ in program version as well as the graphics split, so this does not say which caused it. Raw lines: `short-task-check.txt`.
+
+## Model file format: Q4_0 against Q4_K_M (added later)
+
+Same program and graphics split, both orders.
+
+| | Q4_K_M | Q4_0 |
+|---|---|---|
+| Long document 1, total seconds | 86.3, 86.9 | 78.1, 78.9 |
+| Long document 2, total seconds | 135.8, 137.3 | 121.1, 121.7 |
+| 40 short chores, passed | 39 | 38 |
+| 40 short chores, total seconds | 434 | 483 |
+
+Q4_0 read long documents faster (about 9 to 12% less total time) but was slower and one task worse on short chores. The chores ran once each. Not switched. The verbose load log did not show which repacked CPU routines were used, so that question stays open.
