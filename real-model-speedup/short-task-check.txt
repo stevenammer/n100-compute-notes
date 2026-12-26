@@ -1,0 +1,4 @@
+short-old-1 39 / 40 sec 715 peakGB 2.68
+short-new-1 39 / 40 sec 451 peakGB 0.83
+short-new-2 39 / 40 sec 458 peakGB 0.83
+short-old-2 39 / 40 sec 531 peakGB 2.68

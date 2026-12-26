@@ -14,3 +14,16 @@ Setting: the llama.cpp Vulkan build with `--device Vulkan0 -ngl 0`. Savings were
 Short prompts gain nothing (see `../gpu-split/`).
 
 An independent read-only audit (Instinct) found no arithmetic counterexample and pushed back on the wording above, which is why it changed.
+
+## Short-task check (added later)
+
+Does the newer build with the graphics split slow down short chores? Same model (Granite 4.1 3B Q4_K_M), 40 chores, both setups, two orders.
+
+| Run | Passed | Total seconds |
+|---|---|---|
+| old setup, first | 39/40 | 715 |
+| new setup | 39/40 | 451 |
+| new setup | 39/40 | 458 |
+| old setup, last | 39/40 | 531 |
+
+No slowdown seen. The first run overlapped other work on the laptop, so compare against 531: about 14% faster. Two runs per setup, one model. The setups differ in program version as well as the graphics split, so this does not say which caused it. Raw lines: `short-task-check.txt`.
