@@ -4,6 +4,7 @@ Small, honest experiments on a 4-core, 16 GB laptop. Mostly CPU. Negative result
 
 | Question | Result | Limit |
 |---|---|---|
+| Is it real on an actual model? (`real-model-speedup/`) | Long documents: about 40% less time than the daily setup, 30% from graphics alone | Two documents. Small model's summaries are unreliable either way |
 | Are the fast kernels exactly right? (`q4-dot-kernel/proof/`) | Proven in Lean for a model of the code, then tested against the compiled C. Out-of-range sizes are not guarded | The model-to-compiled-code link is tested, not proven. `expand4` is tested only |
 | Can that kernel go further? (`q4-dot-kernel/faster/`) | One core: about 2.5x on small, 1.6 to 1.7x on large, exact-answer tests pass | Synthetic kernel, not a model |
 | Can the built-in graphics help? (`gpu-split/`) | Yes. Graphics reads the prompt, processor writes: reading 40 to 60% faster, writing unchanged | One model, speed only |
