@@ -1,9 +1,10 @@
 # What actually speeds things up on an Intel N100
 
-Small, honest experiments on a 4-core, 16 GB laptop. CPU only. Negative results stay in.
+Small, honest experiments on a 4-core, 16 GB laptop. Mostly CPU. Negative results stay in.
 
 | Question | Result | Limit |
 |---|---|---|
+| Can the built-in graphics help? (`gpu-split/`) | Yes. Graphics reads the prompt, processor writes: reading 40 to 60% faster, writing unchanged | One model, speed only |
 | Faster 4-bit x 8-bit dot kernel? (`q4-dot-kernel/`) | AVX-VNNI with a precomputed correction beat the next best by about 1.25x (large) and 1.34x (small) in three pinned runs | Synthetic integer kernel, not a model. It doesn't mean any model got faster |
 | How many threads? (`kv-cache-and-threads/`) | 4 beat 3 by only 6% on prompt reading and 3% on writing (SmolLM3 3B) | One model, one build |
 | 4-bit KV cache? (same folder) | Not faster. At 2048 tokens deep, f16 read the prompt fastest; q8_0 wrote about 11% faster than f16 | Speed only, answer quality not scored |
