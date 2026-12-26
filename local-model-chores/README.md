@@ -14,8 +14,8 @@
 | Qwen3.5 0.8B Q4_K_M | 21/40 | 3 | 7 | 0 | 3 | 8 | 2.5 | 2.4 |
 
 ## What I'd use
-- One model loaded: Granite.
-- Code: Granite. Sorting: Gemma E2B. Pulling facts and rewording: LFM3 Q4_K_M.
+- If you can keep only one model loaded, use Granite.
+- If you can swap models: Granite for code, Gemma E2B for sorting, LFM3 Q4_K_M for pulling facts and rewording.
 - Drafting (DFlash2, DSpark) on LFM3: slower than no drafting in both run orders. Skip it.
 
 ## Read before trusting

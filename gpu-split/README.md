@@ -21,4 +21,4 @@ Same 40 small tasks, processor only against split, one run each, while another j
 | Processor only | 38/40 | 594 s |
 | Split | 39/40 | 654 s |
 
-Answers were as good (34 of 40 word for word the same). **No time saved here**: these prompts are short, and the gain is only in reading long ones. The other job makes the timing unreliable either way. Long-prompt, whole-request timing is still to do.
+Answers were as good (34 of 40 word for word the same). **No time saved here**: these prompts are short, and the gain is only in reading long ones. The other job makes the timing unreliable either way. Whole-request timing on long documents came later: see `real-model-speedup/`.

@@ -5,6 +5,11 @@ cd "$(dirname "$0")"; B=build; mkdir -p $B
 LEAN=${LEAN:-$HOME/.elan/bin/lean}; CPU=${CPU:-3}
 run(){ nice -n19 taskset -c "$CPU" "$@"; }
 F="-O3 -std=gnu11 -march=x86-64 -mno-avx512f -Wall -Wextra -Wno-misleading-indentation"   # same flags as run.sh
+# A mutant counts as killed only when the check itself says no. Crashes and tool errors stop the run.
+kill_c(){ local out=$1 m=$2 rc=0; shift 2; "$@" > "$out" 2>&1 || rc=$?
+  if [ $rc = 0 ]; then echo "SURVIVED: $m"; exit 1; fi
+  if [ $rc != 1 ] || ! grep -q '^FAIL ' "$out"; then echo "INVALID (exit $rc, no oracle FAIL): $m"; tail -3 "$out"; exit 1; fi
+  echo "killed: $m -> $(grep -m1 '^FAIL ' "$out")"; }
 echo "== Lean"
 if grep -nE '\b(sorry|admit|native_decide|axiom|bv_decide)\b' proof/Q4Dot.lean proof/Astra.lean; then echo forbidden; exit 1; fi
 run "$LEAN" -j1 -o $B/Q4Dot.olean proof/Q4Dot.lean | tee $B/axioms.txt
@@ -39,7 +44,7 @@ for d in 8256; do if run $B/kernels_san $d 5 > $B/oob_$d.txt 2>&1; then echo "no
 echo "== mutants must fail"
 i=0; while IFS= read -r m; do i=$((i+1)); sed "$m" q4dot.c > $B/mut$i.c; cmp -s q4dot.c $B/mut$i.c && { echo "mutant $i no-op"; exit 1; }
   gcc $F -w -DSMALL -DSRC="\"../$B/mut$i.c\"" test/kernels.c -o $B/mut$i
-  if run $B/mut$i > $B/mut$i.txt; then echo "SURVIVED: $m"; exit 1; else echo "killed: $m -> $(grep -m1 FAIL $B/mut$i.txt)"; fi; done <<'M'
+  kill_c $B/mut$i.txt "$m" run $B/mut$i; done <<'M'
 s/dpbusd_avx_epi32(z,lo,x0),hi,x1/dpbusd_avx_epi32(z,hi,x0),lo,x1/
 s/_mm256_srli_epi16(wp,4),mask)/_mm256_srli_epi16(wp,4),_mm256_set1_epi8(31))/
 s/extracti128_si256(a,1)/extracti128_si256(a,0)/
@@ -61,7 +66,7 @@ run $B/astra_san
 echo "== astra mutants must fail"
 i=0; while IFS= read -r m; do i=$((i+1)); sed "$m" $B/astra_src.c > $B/amut.c; cmp -s $B/astra_src.c $B/amut.c && { echo "mutant $i no-op: $m"; exit 1; }
   abuild "$AF -w -DSMALL" $B/amut.c $B/amut
-  if run $B/amut > $B/amut.txt 2>&1; then echo "SURVIVED: $m"; exit 1; else echo "killed: $m -> $(grep -m1 FAIL $B/amut.txt || echo crash)"; fi; done <<'M'
+  kill_c $B/amut.txt "$m" run $B/amut; done <<'M'
 s/vpdpbusd %2, %1, %0/vpdpbusd %1, %2, %0/
 s/vpdpbusd %2/vpdpbusds %2/
 s/b\[r\] = _mm256_srai_epi32(b\[r\],4)/b[r] = _mm256_srli_epi32(b[r],4)/
@@ -78,11 +83,18 @@ s/begin = (rows\/4\*t\/n)\*4/begin = rows*t\/n/
 s/end = t+1 == n ? rows :/end = 0 ? rows :/
 M
 echo "== wrong Lean models must not prove"
-lm(){ sed "$1" proof/Astra.lean > $B/AstraMut.lean; cmp -s proof/Astra.lean $B/AstraMut.lean && { echo "no-op: $1"; exit 1; }
-  if LEAN_PATH=$B run "$LEAN" -j1 $B/AstraMut.lean > $B/AstraMut.txt 2>&1; then echo "SURVIVED: $1"; exit 1; else echo "rejected: $1"; fi; }
-lm 's/then srai_epi32 b 4 else b/then srai_epi32 b 3 else b/'
-lm 's/let t := hadd256 p q/let t := hadd256 q p/'
-lm 's/2\*j + r\*32 else/2*j + (3-r)*32 else/'
-lm 's/(set1_epi8 8#8) (loadu x (32\*h))) ((d+31)/(set1_epi8 7#8) (loadu x (32*h))) ((d+31)/'
+# usage: lm <sed> <expected proof error>. The error must be the expected one, sit outside the edited line, and be no tool error.
+lm(){ local m=$1 want=$2 rc=0 n; sed "$m" proof/Astra.lean > $B/AstraMut.lean; cmp -s proof/Astra.lean $B/AstraMut.lean && { echo "no-op: $m"; exit 1; }
+  LEAN_PATH=$B run "$LEAN" -j1 $B/AstraMut.lean > $B/AstraMut.txt 2>&1 || rc=$?
+  if [ $rc = 0 ]; then echo "SURVIVED: $m"; exit 1; fi
+  n=$(diff proof/Astra.lean $B/AstraMut.lean | sed -n '1s/^\([0-9]*\).*/\1/p' || true)
+  if [ $rc != 1 ] || ! grep -F 'error:' $B/AstraMut.txt | grep -qF "$want" || grep -q "AstraMut.lean:$n:.*error" $B/AstraMut.txt \
+    || grep -qiE 'unknown (identifier|constant|module|namespace)|unexpected (token|identifier|end of input)|maximum recursion|timeout|maxHeartbeats|out of memory|stack overflow|PANIC' $B/AstraMut.txt
+  then echo "INVALID (exit $rc, not the expected proof failure): $m"; head -5 $B/AstraMut.txt; exit 1; fi
+  echo "rejected: $m -> $want"; }
+lm 's/then srai_epi32 b 4 else b/then srai_epi32 b 3 else b/' 'Tactic `rewrite` failed'
+lm 's/let t := hadd256 p q/let t := hadd256 q p/' 'omega could not prove the goal'
+lm 's/2\*j + r\*32 else/2*j + (3-r)*32 else/' 'Tactic `rewrite` failed'
+lm 's/(set1_epi8 8#8) (loadu x (32\*h))) ((d+31)/(set1_epi8 7#8) (loadu x (32*h))) ((d+31)/' 'Type mismatch'
 rm -f $B/amut $B/astra_san $B/kernels_san $B/mut[0-9]
 echo "EVERYTHING PASSED"

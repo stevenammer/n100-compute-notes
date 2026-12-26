@@ -4,11 +4,11 @@ Small, honest experiments on a 4-core, 16 GB laptop. Mostly CPU. Negative result
 
 | Question | Result | Limit |
 |---|---|---|
-| Is it real on an actual model? (`real-model-speedup/`) | Speed bar passed, quality bar failed. Long documents: about 40% less time than the older daily build; about 30% against one later same-build pass with graphics off | Two documents. Small model's summaries are unreliable either way |
+| Do a newer build and letting the graphics chip read speed up a real model? (`real-model-speedup/`) | Speed bar passed, quality bar failed. Long documents: about 40% less time than the older daily build; about 30% against one later same-build pass with graphics off | Two documents. Small model's summaries are unreliable either way |
 | Are the fast kernels exactly right? (`q4-dot-kernel/proof/`) | Proven in Lean for a model of the code, then tested against the compiled C. Out-of-range sizes are not guarded | The model-to-compiled-code link is tested, not proven. `expand4` is tested only |
 | Can that kernel go further? (`q4-dot-kernel/faster/`) | One core: about 2.5x on small, 1.6 to 1.7x on large, exact-answer tests pass | Synthetic kernel, not a model |
 | Can the built-in graphics help? (`gpu-split/`) | With the Vulkan build, prompt reading was 40 to 60% faster and writing unchanged. Which chip ran which step isn't traced | One model, speed only |
-| Faster 4-bit x 8-bit dot kernel? (`q4-dot-kernel/`) | AVX-VNNI with a precomputed correction beat the next best by about 1.25x (large) and 1.34x (small) in three pinned runs | Synthetic integer kernel, not a model. It doesn't mean any model got faster |
+| Faster 4-bit x 8-bit dot kernel? (`q4-dot-kernel/`) | On processors with AVX-VNNI (on Linux, `grep avx_vnni /proc/cpuinfo`), one method was about 1.25 to 1.34 times faster than the next best in a small math test, three pinned runs | It did not make any AI model faster |
 | How many threads? (`kv-cache-and-threads/`) | 4 beat 3 by only 6% on prompt reading and 3% on writing (SmolLM3 3B) | One model, one build |
 | 4-bit KV cache? (same folder) | Not faster. At 2048 tokens deep, f16 read the prompt fastest; q8_0 wrote about 11% faster than f16 | Speed only, answer quality not scored |
 | N-gram speculative drafting? (`ngram-drafting/`) | Slower on copy-heavy jobs: about 393 s against 228 s for four jobs | One order only. The reversed round never finished |
@@ -17,6 +17,6 @@ Small, honest experiments on a 4-core, 16 GB laptop. Mostly CPU. Negative result
 
 `q4-dot-kernel/DOTS_...CHECKPOINT_01.md` is the earlier cloud-agent write-up this work re-tested.
 
-Scripts expect llama.cpp and GGUF models. Edit the paths at the top.
+To try one, you need [llama.cpp](https://github.com/ggml-org/llama.cpp) (most runs used b13712) and a model file such as Granite 4.1 3B Q4_K_M. Change the file paths at the top of the script, then run it. `gpu-split/` is the easiest place to start.
 
 Code: MIT. Written with AI agents (Claude, and ChatGPT for the first kernel checkpoint).
