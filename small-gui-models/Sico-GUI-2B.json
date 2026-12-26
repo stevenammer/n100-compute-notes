@@ -1,0 +1,182 @@
+[
+ {
+  "image": "typing.png",
+  "task": "Tap the \"Grown-ups\" button.",
+  "box": [
+   344,
+   584,
+   656,
+   647
+  ],
+  "ok": true,
+  "seconds": 17.18
+ },
+ {
+  "image": "study.png",
+  "task": "Tap the \"Grown-ups\" button.",
+  "box": [
+   344,
+   584,
+   656,
+   647
+  ],
+  "ok": true,
+  "seconds": 17.19
+ },
+ {
+  "image": "slime-maker.png",
+  "task": "Tap the \"Grown-ups\" button.",
+  "box": [
+   344,
+   584,
+   656,
+   647
+  ],
+  "ok": true,
+  "seconds": 17.3
+ },
+ {
+  "image": "shop.png",
+  "task": "Tap the \"Grown-ups\" button.",
+  "box": [
+   344,
+   584,
+   656,
+   647
+  ],
+  "ok": true,
+  "seconds": 17.13
+ },
+ {
+  "image": "room.png",
+  "task": "Tap the \"Grown-ups\" button.",
+  "box": [
+   344,
+   584,
+   656,
+   647
+  ],
+  "ok": true,
+  "seconds": 17.16
+ },
+ {
+  "image": "parent.png",
+  "task": "Tap the \"\u2190 Home\" button.",
+  "box": [
+   49,
+   13,
+   252,
+   67
+  ],
+  "ok": true,
+  "seconds": 17.78
+ },
+ {
+  "image": "parent.png",
+  "task": "Tap the \"Continue\" button.",
+  "box": [
+   95,
+   277,
+   905,
+   335
+  ],
+  "ok": true,
+  "seconds": 17.99
+ },
+ {
+  "image": "schedule.png",
+  "task": "Tap the \"Grown-ups\" button.",
+  "box": [
+   344,
+   584,
+   656,
+   647
+  ],
+  "ok": true,
+  "seconds": 17.16
+ },
+ {
+  "image": "dress-to-impress.png",
+  "task": "Tap the \"Grown-ups\" button.",
+  "box": [
+   344,
+   584,
+   656,
+   647
+  ],
+  "ok": true,
+  "seconds": 17.14
+ },
+ {
+  "image": "fidget-trade.png",
+  "task": "Tap the \"Grown-ups\" button.",
+  "box": [
+   344,
+   584,
+   656,
+   647
+  ],
+  "ok": true,
+  "seconds": 17.24
+ },
+ {
+  "image": "coloring.png",
+  "task": "Tap the \"Grown-ups\" button.",
+  "box": [
+   344,
+   584,
+   656,
+   647
+  ],
+  "ok": true,
+  "seconds": 17.16
+ },
+ {
+  "image": "how-spell.png",
+  "task": "Tap the \"Grown-ups\" button.",
+  "box": [
+   344,
+   584,
+   656,
+   647
+  ],
+  "ok": true,
+  "seconds": 17.24
+ },
+ {
+  "image": "nova.png",
+  "task": "Tap the \"Grown-ups\" button.",
+  "box": [
+   344,
+   584,
+   656,
+   647
+  ],
+  "ok": true,
+  "seconds": 17.24
+ },
+ {
+  "image": "talk-practice.png",
+  "task": "Tap the \"Grown-ups\" button.",
+  "box": [
+   344,
+   584,
+   656,
+   647
+  ],
+  "ok": true,
+  "seconds": 17.22
+ },
+ {
+  "image": "hide-and-seek.png",
+  "task": "Tap the \"Grown-ups\" button.",
+  "box": [
+   344,
+   584,
+   656,
+   647
+  ],
+  "ok": true,
+  "seconds": 17.23
+ }
+]
