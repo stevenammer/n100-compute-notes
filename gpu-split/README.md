@@ -11,3 +11,14 @@ llama.cpp b13712 (official Vulkan build), Granite 4.1 3B Q4_K_M, Intel N100, `ll
 The split setup keeps the model on the processor and lets the graphics chip handle large prompt batches. Reading got about 40 to 60% faster and writing didn't slow down.
 
 Limits: one model, one build, a synthetic speed test, one evening, a warm machine. Answer quality on the graphics path wasn't scored.
+
+## Follow-up: real chores
+
+Same 40 small tasks, processor only against split, one run each, while another job was using one core.
+
+| | Passed | Total time |
+|---|---|---|
+| Processor only | 38/40 | 594 s |
+| Split | 39/40 | 654 s |
+
+Answers were as good (34 of 40 word for word the same). **No time saved here**: these prompts are short, and the gain is only in reading long ones. The other job makes the timing unreliable either way. Long-prompt, whole-request timing is still to do.
