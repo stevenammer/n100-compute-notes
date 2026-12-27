@@ -1,0 +1,1413 @@
+[
+ {
+  "image": "phone-home.png",
+  "task": "Tap the \"Skip\" button.",
+  "box": [
+   791,
+   928,
+   966,
+   984
+  ],
+  "ok": true,
+  "point": [
+   877.5510204081633,
+   958.0952380952381
+  ],
+  "seconds": 75.02,
+  "out": "[820,1994,900,2030]"
+ },
+ {
+  "image": "phone-book-maker.png",
+  "task": "Tap the \"\ud83d\udcda Stories\" button.",
+  "box": [
+   470,
+   47,
+   743,
+   110
+  ],
+  "ok": true,
+  "point": [
+   604.5918367346939,
+   78.09523809523809
+  ],
+  "seconds": 64.07,
+  "out": "[460,98,725,230]"
+ },
+ {
+  "image": "phone-book-maker.png",
+  "task": "Tap the \"\ud83c\udfe0 Home\" button.",
+  "box": [
+   24,
+   47,
+   271,
+   110
+  ],
+  "ok": true,
+  "point": [
+   146.9387755102041,
+   80.0
+  ],
+  "seconds": 63.72,
+  "out": "[23,104,265,232]"
+ },
+ {
+  "image": "phone-chores.png",
+  "task": "Tap the \"grown-up: edit the list\" button.",
+  "box": [
+   335,
+   695,
+   665,
+   749
+  ],
+  "ok": true,
+  "point": [
+   498.46938775510205,
+   723.3333333333334
+  ],
+  "seconds": 75.1,
+  "out": "[340,1506,637,1532]"
+ },
+ {
+  "image": "phone-chores.png",
+  "task": "Tap the \"\ud83c\udfe0\" button.",
+  "box": [
+   112,
+   63,
+   257,
+   130
+  ],
+  "ok": true,
+  "point": [
+   184.18367346938774,
+   102.38095238095238
+  ],
+  "seconds": 67.41,
+  "out": "[108,154,253,276]"
+ },
+ {
+  "image": "phone-coloring.png",
+  "task": "Tap the \"mint\" button.",
+  "box": [
+   422,
+   666,
+   539,
+   720
+  ],
+  "ok": true,
+  "point": [
+   471.42857142857144,
+   689.7619047619048
+  ],
+  "seconds": 74.62,
+  "out": "[408,1397,516,1500]"
+ },
+ {
+  "image": "phone-coloring.png",
+  "task": "Tap the \"Small\" button.",
+  "box": [
+   180,
+   731,
+   306,
+   789
+  ],
+  "ok": false,
+  "point": [
+   110.71428571428571,
+   759.7619047619047
+  ],
+  "seconds": 70.98,
+  "out": "[60,1548,157,1643]"
+ },
+ {
+  "image": "phone-decorate.png",
+  "task": "Tap the \"Tidy up\" button.",
+  "box": [
+   10,
+   908,
+   333,
+   991
+  ],
+  "ok": true,
+  "point": [
+   169.8979591836735,
+   945.4761904761905
+  ],
+  "seconds": 70.7,
+  "out": "[98,1904,235,2067]"
+ },
+ {
+  "image": "phone-decorate.png",
+  "task": "Tap the \"Wall\" button.",
+  "box": [
+   425,
+   676,
+   593,
+   732
+  ],
+  "ok": true,
+  "point": [
+   518.8775510204081,
+   708.8095238095237
+  ],
+  "seconds": 74.75,
+  "out": "[450,1438,567,1539]"
+ },
+ {
+  "image": "phone-dress-to-impress.png",
+  "task": "Tap the \"\u2728 Sparkles\" button.",
+  "box": [
+   49,
+   150,
+   342,
+   209
+  ],
+  "ok": true,
+  "point": [
+   221.93877551020407,
+   180.47619047619048
+  ],
+  "seconds": 67.44,
+  "out": "[140,360,295,398]"
+ },
+ {
+  "image": "phone-dress-to-impress.png",
+  "task": "Tap the \"\ud83d\udc5a Top\" button.",
+  "box": [
+   186,
+   480,
+   330,
+   549
+  ],
+  "ok": true,
+  "point": [
+   257.1428571428571,
+   512.6190476190476
+  ],
+  "seconds": 71.12,
+  "out": "[180,997,324,1156]"
+ },
+ {
+  "image": "phone-fidget-trade.png",
+  "task": "Tap the \"Swap\" button.",
+  "box": [
+   256,
+   908,
+   374,
+   991
+  ],
+  "ok": true,
+  "point": [
+   315.3061224489796,
+   952.3809523809523
+  ],
+  "seconds": 74.68,
+  "out": "[273,1940,345,2060]"
+ },
+ {
+  "image": "phone-fidget-trade.png",
+  "task": "Tap the \"Drawers\" button.",
+  "box": [
+   626,
+   908,
+   744,
+   991
+  ],
+  "ok": true,
+  "point": [
+   686.2244897959183,
+   951.9047619047619
+  ],
+  "seconds": 74.81,
+  "out": "[615,1940,730,2058]"
+ },
+ {
+  "image": "phone-hide-and-seek.png",
+  "task": "Tap the \"\ud83d\udd08 Sound off\" button.",
+  "box": [
+   761,
+   26,
+   981,
+   80
+  ],
+  "ok": true,
+  "point": [
+   870.4081632653061,
+   52.61904761904762
+  ],
+  "seconds": 64.12,
+  "out": "[746,58,960,163]"
+ },
+ {
+  "image": "phone-hide-and-seek.png",
+  "task": "Tap the \"Fern green\" button.",
+  "box": [
+   107,
+   497,
+   489,
+   552
+  ],
+  "ok": true,
+  "point": [
+   300.51020408163265,
+   528.0952380952381
+  ],
+  "seconds": 75.0,
+  "out": "[103,1058,486,1160]"
+ },
+ {
+  "image": "phone-hide3d.png",
+  "task": "Tap the \"2 players Hide, then pass it over\" button.",
+  "box": [
+   510,
+   761,
+   973,
+   840
+  ],
+  "ok": true,
+  "point": [
+   740.3061224489796,
+   799.2857142857142
+  ],
+  "seconds": 74.49,
+  "out": "[498,1597,953,1760]"
+ },
+ {
+  "image": "phone-hide3d.png",
+  "task": "Tap the \"Art Studio Round 2 Hide \u2606\u2606\u2606 Seek \u2606\u2606\u2606\" button.",
+  "box": [
+   268,
+   365,
+   490,
+   511
+  ],
+  "ok": true,
+  "point": [
+   380.10204081632656,
+   445.9523809523809
+  ],
+  "seconds": 70.99,
+  "out": "[260,783,485,1090]"
+ },
+ {
+  "image": "phone-how-spell.png",
+  "task": "Tap the \"Find it\" button.",
+  "box": [
+   26,
+   482,
+   974,
+   568
+  ],
+  "ok": true,
+  "point": [
+   499.48979591836735,
+   524.5238095238095
+  ],
+  "seconds": 74.39,
+  "out": "[403,1080,576,1123]"
+ },
+ {
+  "image": "phone-how-spell.png",
+  "task": "Tap the \"Start over\" button.",
+  "box": [
+   710,
+   408,
+   974,
+   467
+  ],
+  "ok": true,
+  "point": [
+   841.3265306122449,
+   437.14285714285717
+  ],
+  "seconds": 67.21,
+  "out": "[734,896,915,940]"
+ },
+ {
+  "image": "phone-journal.png",
+  "task": "Tap the \"Home\" button.",
+  "box": [
+   24,
+   9,
+   160,
+   72
+  ],
+  "ok": true,
+  "point": [
+   91.83673469387756,
+   42.857142857142854
+  ],
+  "seconds": 59.74,
+  "out": "[23,20,157,160]"
+ },
+ {
+  "image": "phone-my-channel.png",
+  "task": "Tap the \"\ud83c\udfe0 Home\" button.",
+  "box": [
+   29,
+   13,
+   282,
+   76
+  ],
+  "ok": true,
+  "point": [
+   155.6122448979592,
+   46.19047619047619
+  ],
+  "seconds": 60.28,
+  "out": "[30,34,275,160]"
+ },
+ {
+  "image": "phone-nova.png",
+  "task": "Tap the \"Love\" button.",
+  "box": [
+   10,
+   902,
+   169,
+   985
+  ],
+  "ok": true,
+  "point": [
+   90.3061224489796,
+   950.4761904761905
+  ],
+  "seconds": 71.16,
+  "out": "[10,1908,167,2084]"
+ },
+ {
+  "image": "phone-nova.png",
+  "task": "Tap the \"Book\" button.",
+  "box": [
+   831,
+   908,
+   990,
+   991
+  ],
+  "ok": true,
+  "point": [
+   911.734693877551,
+   951.4285714285714
+  ],
+  "seconds": 75.02,
+  "out": "[857,1940,930,2056]"
+ },
+ {
+  "image": "phone-parent.png",
+  "task": "Tap the \"\u2190 Home\" button.",
+  "box": [
+   49,
+   13,
+   252,
+   67
+  ],
+  "ok": true,
+  "point": [
+   152.0408163265306,
+   40.23809523809524
+  ],
+  "seconds": 56.59,
+  "out": "[68,74,230,95]"
+ },
+ {
+  "image": "phone-parent.png",
+  "task": "Tap the \"Continue\" button.",
+  "box": [
+   95,
+   277,
+   905,
+   335
+  ],
+  "ok": true,
+  "point": [
+   500.5102040816326,
+   304.7619047619048
+  ],
+  "seconds": 67.08,
+  "out": "[387,620,594,660]"
+ },
+ {
+  "image": "phone-reading.png",
+  "task": "Tap the \"My books\" button.",
+  "box": [
+   24,
+   343,
+   289,
+   401
+  ],
+  "ok": true,
+  "point": [
+   147.44897959183672,
+   373.57142857142856
+  ],
+  "seconds": 59.99,
+  "out": "[5,730,284,839]"
+ },
+ {
+  "image": "phone-reading.png",
+  "task": "Tap the \"The Slime Cats\u2019 Color Quest\" button.",
+  "box": [
+   672,
+   761,
+   966,
+   942
+  ],
+  "ok": true,
+  "point": [
+   821.9387755102041,
+   848.5714285714286
+  ],
+  "seconds": 75.0,
+  "out": "[658,1574,953,1990]"
+ },
+ {
+  "image": "phone-room.png",
+  "task": "Tap the \"Decorate\" button.",
+  "box": [
+   338,
+   908,
+   662,
+   991
+  ],
+  "ok": true,
+  "point": [
+   497.95918367346934,
+   951.4285714285714
+  ],
+  "seconds": 74.87,
+  "out": "[406,1938,570,2058]"
+ },
+ {
+  "image": "phone-room.png",
+  "task": "Tap the \"Bed\" button.",
+  "box": [
+   600,
+   723,
+   774,
+   807
+  ],
+  "ok": true,
+  "point": [
+   682.6530612244898,
+   766.4285714285714
+  ],
+  "seconds": 74.61,
+  "out": "[608,1549,730,1670]"
+ },
+ {
+  "image": "phone-schedule.png",
+  "task": "Tap the \"\ud83d\udda8\ufe0f Big view / Print\" button.",
+  "box": [
+   34,
+   306,
+   505,
+   368
+  ],
+  "ok": true,
+  "point": [
+   267.85714285714283,
+   337.1428571428571
+  ],
+  "seconds": 63.62,
+  "out": "[30,648,495,768]"
+ },
+ {
+  "image": "phone-schedule.png",
+  "task": "Tap the \"\ud83c\udf33 Potty break\" button.",
+  "box": [
+   34,
+   749,
+   328,
+   858
+  ],
+  "ok": true,
+  "point": [
+   178.57142857142858,
+   804.7619047619048
+  ],
+  "seconds": 70.9,
+  "out": "[30,1584,320,1796]"
+ },
+ {
+  "image": "phone-shop.png",
+  "task": "Tap the \"Home\" button.",
+  "box": [
+   39,
+   13,
+   184,
+   81
+  ],
+  "ok": true,
+  "point": [
+   110.71428571428571,
+   38.57142857142857
+  ],
+  "seconds": 60.11,
+  "out": "[60,34,157,128]"
+ },
+ {
+  "image": "phone-shop.png",
+  "task": "Tap the \"My things\" button.",
+  "box": [
+   512,
+   296,
+   961,
+   361
+  ],
+  "ok": true,
+  "point": [
+   737.2448979591837,
+   330.0
+  ],
+  "seconds": 67.3,
+  "out": "[503,628,942,758]"
+ },
+ {
+  "image": "phone-slime-maker.png",
+  "task": "Tap the \"Glue\" button.",
+  "box": [
+   10,
+   902,
+   146,
+   985
+  ],
+  "ok": true,
+  "point": [
+   78.06122448979592,
+   945.952380952381
+  ],
+  "seconds": 71.45,
+  "out": "[10,1908,143,2065]"
+ },
+ {
+  "image": "phone-slime-maker.png",
+  "task": "Tap the \"Stir\" button.",
+  "box": [
+   291,
+   908,
+   427,
+   991
+  ],
+  "ok": true,
+  "point": [
+   358.6734693877551,
+   952.3809523809523
+  ],
+  "seconds": 74.8,
+  "out": "[325,1940,378,2060]"
+ },
+ {
+  "image": "phone-study.png",
+  "task": "Tap the \"Home\" button.",
+  "box": [
+   29,
+   17,
+   184,
+   88
+  ],
+  "ok": true,
+  "point": [
+   116.83673469387755,
+   50.23809523809524
+  ],
+  "seconds": 60.25,
+  "out": "[50,48,179,163]"
+ },
+ {
+  "image": "phone-study.png",
+  "task": "Tap the \"\ud83e\ude99 30\" button.",
+  "box": [
+   808,
+   9,
+   981,
+   63
+  ],
+  "ok": true,
+  "point": [
+   898.9795918367347,
+   39.523809523809526
+  ],
+  "seconds": 63.87,
+  "out": "[798,16,964,150]"
+ },
+ {
+  "image": "phone-talk-practice.png",
+  "task": "Tap the \"Home\" button.",
+  "box": [
+   24,
+   9,
+   160,
+   72
+  ],
+  "ok": true,
+  "point": [
+   89.79591836734693,
+   33.80952380952381
+  ],
+  "seconds": 60.24,
+  "out": "[50,34,126,108]"
+ },
+ {
+  "image": "phone-talk-practice.png",
+  "task": "Tap the \"Ask to join a game\" button.",
+  "box": [
+   513,
+   78,
+   976,
+   305
+  ],
+  "ok": true,
+  "point": [
+   745.4081632653061,
+   190.71428571428572
+  ],
+  "seconds": 67.35,
+  "out": "[504,163,957,638]"
+ },
+ {
+  "image": "phone-typing.png",
+  "task": "Tap the \"S and L\" button.",
+  "box": [
+   629,
+   311,
+   837,
+   369
+  ],
+  "ok": true,
+  "point": [
+   725.0,
+   345.4761904761905
+  ],
+  "seconds": 67.16,
+  "out": "[618,697,803,754]"
+ },
+ {
+  "image": "phone-typing.png",
+  "task": "Tap the \"\ud83c\udfce\ufe0f Floofers Race\" button.",
+  "box": [
+   671,
+   157,
+   974,
+   265
+  ],
+  "ok": true,
+  "point": [
+   822.4489795918367,
+   214.28571428571428
+  ],
+  "seconds": 67.48,
+  "out": "[658,330,954,570]"
+ },
+ {
+  "image": "wide-home.png",
+  "task": "Tap the \"Skip\" button.",
+  "box": [
+   933,
+   920,
+   989,
+   983
+  ],
+  "ok": true,
+  "point": [
+   962.0535714285714,
+   953.125
+  ],
+  "seconds": 79.73,
+  "out": "[1700,1056,1748,1079]"
+ },
+ {
+  "image": "wide-blocks.png",
+  "task": "Tap the \"Start this place over\" button.",
+  "box": [
+   319,
+   779,
+   521,
+   854
+  ],
+  "ok": true,
+  "point": [
+   421.875,
+   807.5892857142857
+  ],
+  "seconds": 65.67,
+  "out": "[578,869,934,940]"
+ },
+ {
+  "image": "wide-book-maker.png",
+  "task": "Tap the \"\u270e Make a new book\" button.",
+  "box": [
+   21,
+   116,
+   326,
+   226
+  ],
+  "ok": true,
+  "point": [
+   172.71205357142858,
+   174.10714285714286
+  ],
+  "seconds": 62.03,
+  "out": "[35,130,584,260]"
+ },
+ {
+  "image": "wide-book-maker.png",
+  "task": "Tap the \"\ud83c\udfe0 Home\" button.",
+  "box": [
+   15,
+   20,
+   105,
+   90
+  ],
+  "ok": true,
+  "point": [
+   59.70982142857143,
+   53.57142857142857
+  ],
+  "seconds": 54.7,
+  "out": "[25,24,189,96]"
+ },
+ {
+  "image": "wide-chores.png",
+  "task": "Tap the \"\ud83e\ude99 30\" button.",
+  "box": [
+   939,
+   10,
+   994,
+   70
+  ],
+  "ok": true,
+  "point": [
+   966.5178571428571,
+   37.5
+  ],
+  "seconds": 65.58,
+  "out": "[1684,15,1780,69]"
+ },
+ {
+  "image": "wide-chores.png",
+  "task": "Tap the \"\ud83c\udfe0\" button.",
+  "box": [
+   294,
+   86,
+   357,
+   187
+  ],
+  "ok": true,
+  "point": [
+   326.45089285714283,
+   139.28571428571428
+  ],
+  "seconds": 65.43,
+  "out": "[530,104,640,208]"
+ },
+ {
+  "image": "wide-coloring.png",
+  "task": "Tap the \"gray\" button.",
+  "box": [
+   910,
+   255,
+   948,
+   315
+  ],
+  "ok": false,
+  "point": [
+   883.9285714285714,
+   299.10714285714283
+  ],
+  "seconds": 72.68,
+  "out": "[1548,300,1620,370]"
+ },
+ {
+  "image": "wide-coloring.png",
+  "task": "Tap the \"Marker\" button.",
+  "box": [
+   706,
+   410,
+   764,
+   663
+  ],
+  "ok": true,
+  "point": [
+   734.9330357142857,
+   649.5535714285714
+  ],
+  "seconds": 72.76,
+  "out": "[1284,719,1350,736]"
+ },
+ {
+  "image": "wide-decorate.png",
+  "task": "Tap the \"Sound\" button.",
+  "box": [
+   941,
+   10,
+   989,
+   88
+  ],
+  "ok": true,
+  "point": [
+   967.6339285714286,
+   43.30357142857143
+  ],
+  "seconds": 65.27,
+  "out": "[1698,14,1770,83]"
+ },
+ {
+  "image": "wide-decorate.png",
+  "task": "Tap the \"Undo\" button.",
+  "box": [
+   953,
+   120,
+   992,
+   183
+  ],
+  "ok": true,
+  "point": [
+   979.3526785714286,
+   156.25
+  ],
+  "seconds": 72.61,
+  "out": "[1730,154,1780,196]"
+ },
+ {
+  "image": "wide-dress-to-impress.png",
+  "task": "Tap the \"Color the Brown Bob\" button.",
+  "box": [
+   17,
+   185,
+   61,
+   255
+  ],
+  "ok": true,
+  "point": [
+   37.388392857142854,
+   220.08928571428572
+  ],
+  "seconds": 62.27,
+  "out": "[30,218,104,275]"
+ },
+ {
+  "image": "wide-dress-to-impress.png",
+  "task": "Tap the \"Sparkle\" button.",
+  "box": [
+   891,
+   834,
+   930,
+   896
+  ],
+  "ok": false,
+  "point": [
+   62.77901785714286,
+   138.39285714285714
+  ],
+  "seconds": 61.96,
+  "out": "[30,134,195,176]"
+ },
+ {
+  "image": "wide-fidget-trade.png",
+  "task": "Tap the \"Swap\" button.",
+  "box": [
+   5,
+   328,
+   80,
+   435
+  ],
+  "ok": true,
+  "point": [
+   41.85267857142857,
+   372.32142857142856
+  ],
+  "seconds": 61.7,
+  "out": "[50,394,100,440]"
+ },
+ {
+  "image": "wide-fidget-trade.png",
+  "task": "Tap the \"Drawers\" button.",
+  "box": [
+   5,
+   663,
+   80,
+   769
+  ],
+  "ok": true,
+  "point": [
+   40.17857142857143,
+   706.6964285714286
+  ],
+  "seconds": 61.86,
+  "out": "[30,768,114,815]"
+ },
+ {
+  "image": "wide-hide-and-seek.png",
+  "task": "Tap the \"\ud83d\udd08 Sound off\" button.",
+  "box": [
+   849,
+   25,
+   950,
+   85
+  ],
+  "ok": true,
+  "point": [
+   906.5290178571429,
+   51.78571428571429
+  ],
+  "seconds": 65.74,
+  "out": "[1549,30,1700,86]"
+ },
+ {
+  "image": "wide-hide-and-seek.png",
+  "task": "Tap the \"Rose petal\" button.",
+  "box": [
+   504,
+   412,
+   667,
+   481
+  ],
+  "ok": true,
+  "point": [
+   585.3794642857143,
+   452.67857142857144
+  ],
+  "seconds": 69.16,
+  "out": "[903,478,1195,536]"
+ },
+ {
+  "image": "wide-hide3d.png",
+  "task": "Tap the \"\ud83d\udc22 Easy\" button.",
+  "box": [
+   741,
+   851,
+   826,
+   911
+  ],
+  "ok": true,
+  "point": [
+   785.4352678571429,
+   887.5
+  ],
+  "seconds": 76.2,
+  "out": "[1340,968,1475,1020]"
+ },
+ {
+  "image": "wide-hide3d.png",
+  "task": "Tap the \"How to play\" button.",
+  "box": [
+   713,
+   782,
+   822,
+   842
+  ],
+  "ok": true,
+  "point": [
+   771.2053571428571,
+   814.2857142857143
+  ],
+  "seconds": 72.89,
+  "out": "[1308,894,1456,930]"
+ },
+ {
+  "image": "wide-how-spell.png",
+  "task": "Tap the \"Start over\" button.",
+  "box": [
+   633,
+   588,
+   797,
+   678
+  ],
+  "ok": true,
+  "point": [
+   714.2857142857143,
+   634.8214285714286
+  ],
+  "seconds": 73.14,
+  "out": "[1203,694,1357,728]"
+ },
+ {
+  "image": "wide-how-spell.png",
+  "task": "Tap the \"\ud83c\udfe0\" button.",
+  "box": [
+   250,
+   48,
+   297,
+   123
+  ],
+  "ok": true,
+  "point": [
+   272.8794642857143,
+   84.82142857142857
+  ],
+  "seconds": 62.2,
+  "out": "[450,63,528,127]"
+ },
+ {
+  "image": "wide-journal.png",
+  "task": "Tap the \"Home\" button.",
+  "box": [
+   15,
+   20,
+   61,
+   94
+  ],
+  "ok": true,
+  "point": [
+   38.504464285714285,
+   50.892857142857146
+  ],
+  "seconds": 55.0,
+  "out": "[30,24,108,90]"
+ },
+ {
+  "image": "wide-my-channel.png",
+  "task": "Tap the \"\ud83c\udfe0 Home\" button.",
+  "box": [
+   109,
+   23,
+   207,
+   93
+  ],
+  "ok": true,
+  "point": [
+   161.27232142857142,
+   55.357142857142854
+  ],
+  "seconds": 58.5,
+  "out": "[208,34,370,90]"
+ },
+ {
+  "image": "wide-nova.png",
+  "task": "Tap the \"Book\" button.",
+  "box": [
+   669,
+   850,
+   741,
+   993
+  ],
+  "ok": true,
+  "point": [
+   705.3571428571429,
+   920.5357142857142
+  ],
+  "seconds": 76.41,
+  "out": "[1238,997,1290,1065]"
+ },
+ {
+  "image": "wide-nova.png",
+  "task": "Tap the \"Fetch\" button.",
+  "box": [
+   669,
+   409,
+   741,
+   551
+  ],
+  "ok": true,
+  "point": [
+   708.7053571428571,
+   485.26785714285717
+  ],
+  "seconds": 72.85,
+  "out": "[1240,508,1300,579]"
+ },
+ {
+  "image": "wide-parent.png",
+  "task": "Tap the \"Continue\" button.",
+  "box": [
+   296,
+   309,
+   704,
+   374
+  ],
+  "ok": true,
+  "point": [
+   499.72098214285717,
+   339.7321428571429
+  ],
+  "seconds": 65.44,
+  "out": "[835,367,956,394]"
+ },
+ {
+  "image": "wide-parent.png",
+  "task": "Tap the \"\u2190 Home\" button.",
+  "box": [
+   281,
+   15,
+   347,
+   75
+  ],
+  "ok": true,
+  "point": [
+   313.61607142857144,
+   45.535714285714285
+  ],
+  "seconds": 58.39,
+  "out": "[514,39,610,63]"
+ },
+ {
+  "image": "wide-reading.png",
+  "task": "Tap the \"Sounds are on\" button.",
+  "box": [
+   67,
+   20,
+   114,
+   94
+  ],
+  "ok": true,
+  "point": [
+   91.23883928571429,
+   50.44642857142857
+  ],
+  "seconds": 58.28,
+  "out": "[123,28,204,85]"
+ },
+ {
+  "image": "wide-reading.png",
+  "task": "Tap the \"Grown-ups\" button.",
+  "box": [
+   874,
+   435,
+   985,
+   500
+  ],
+  "ok": true,
+  "point": [
+   929.1294642857143,
+   466.9642857142857
+  ],
+  "seconds": 72.69,
+  "out": "[1596,508,1734,538]"
+ },
+ {
+  "image": "wide-room.png",
+  "task": "Tap the \"Sound\" button.",
+  "box": [
+   941,
+   10,
+   989,
+   88
+  ],
+  "ok": true,
+  "point": [
+   967.6339285714286,
+   43.30357142857143
+  ],
+  "seconds": 65.56,
+  "out": "[1698,14,1770,83]"
+ },
+ {
+  "image": "wide-room.png",
+  "task": "Tap the \"Tidy up\" button.",
+  "box": [
+   665,
+   115,
+   727,
+   404
+  ],
+  "ok": true,
+  "point": [
+   697.8236607142857,
+   262.94642857142856
+  ],
+  "seconds": 72.73,
+  "out": "[1203,124,1298,465]"
+ },
+ {
+  "image": "wide-schedule.png",
+  "task": "Tap the \"\ud83d\udda8\ufe0f Big view / Print\" button.",
+  "box": [
+   261,
+   463,
+   466,
+   556
+  ],
+  "ok": true,
+  "point": [
+   363.28125,
+   508.9285714285714
+  ],
+  "seconds": 65.55,
+  "out": "[465,520,837,620]"
+ },
+ {
+  "image": "wide-schedule.png",
+  "task": "Tap the \"Copy\" button.",
+  "box": [
+   474,
+   463,
+   562,
+   556
+  ],
+  "ok": true,
+  "point": [
+   517.578125,
+   507.5892857142857
+  ],
+  "seconds": 68.95,
+  "out": "[849,520,1006,617]"
+ },
+ {
+  "image": "wide-shop.png",
+  "task": "Tap the \"Squishies\" button.",
+  "box": [
+   13,
+   245,
+   251,
+   318
+  ],
+  "ok": true,
+  "point": [
+   131.13839285714286,
+   284.82142857142856
+  ],
+  "seconds": 62.01,
+  "out": "[20,278,450,360]"
+ },
+ {
+  "image": "wide-shop.png",
+  "task": "Tap the \"My things\" button.",
+  "box": [
+   745,
+   245,
+   988,
+   318
+  ],
+  "ok": true,
+  "point": [
+   850.4464285714286,
+   280.80357142857144
+  ],
+  "seconds": 72.82,
+  "out": "[1398,274,1650,355]"
+ },
+ {
+  "image": "wide-slime-maker.png",
+  "task": "Tap the \"Recipes\" button.",
+  "box": [
+   5,
+   743,
+   80,
+   865
+  ],
+  "ok": true,
+  "point": [
+   43.80580357142857,
+   807.1428571428571
+  ],
+  "seconds": 62.16,
+  "out": "[40,865,117,943]"
+ },
+ {
+  "image": "wide-slime-maker.png",
+  "task": "Tap the \"Yellow glue\" button.",
+  "box": [
+   845,
+   238,
+   914,
+   383
+  ],
+  "ok": true,
+  "point": [
+   881.4174107142857,
+   310.26785714285717
+  ],
+  "seconds": 72.8,
+  "out": "[1530,268,1629,427]"
+ },
+ {
+  "image": "wide-study.png",
+  "task": "Tap the \"\ud83e\ude99 30\" button.",
+  "box": [
+   938,
+   10,
+   994,
+   70
+  ],
+  "ok": true,
+  "point": [
+   966.2388392857143,
+   41.07142857142857
+  ],
+  "seconds": 65.68,
+  "out": "[1684,17,1779,75]"
+ },
+ {
+  "image": "wide-study.png",
+  "task": "Tap the \"Trade tens Trade ten ones for one ten.\" button.",
+  "box": [
+   78,
+   229,
+   351,
+   649
+  ],
+  "ok": true,
+  "point": [
+   213.44866071428572,
+   438.8392857142857
+  ],
+  "seconds": 65.89,
+  "out": "[140,263,625,720]"
+ },
+ {
+  "image": "wide-talk-practice.png",
+  "task": "Tap the \"Home\" button.",
+  "box": [
+   15,
+   20,
+   61,
+   94
+  ],
+  "ok": true,
+  "point": [
+   44.08482142857143,
+   55.357142857142854
+  ],
+  "seconds": 55.07,
+  "out": "[50,34,108,90]"
+ },
+ {
+  "image": "wide-talk-practice.png",
+  "task": "Tap the \"Say hello to someone new\" button.",
+  "box": [
+   31,
+   108,
+   253,
+   458
+  ],
+  "ok": true,
+  "point": [
+   141.46205357142858,
+   283.92857142857144
+  ],
+  "seconds": 62.25,
+  "out": "[54,120,453,516]"
+ },
+ {
+  "image": "wide-typing.png",
+  "task": "Tap the \"\u2328\ufe0f Lessons\" button.",
+  "box": [
+   164,
+   175,
+   382,
+   325
+  ],
+  "ok": true,
+  "point": [
+   272.60044642857144,
+   247.76785714285714
+  ],
+  "seconds": 65.63,
+  "out": "[284,190,693,365]"
+ },
+ {
+  "image": "wide-typing.png",
+  "task": "Tap the \"\ud83c\udfe0\" button.",
+  "box": [
+   250,
+   48,
+   297,
+   123
+  ],
+  "ok": true,
+  "point": [
+   270.36830357142856,
+   88.39285714285715
+  ],
+  "seconds": 62.13,
+  "out": "[450,68,519,130]"
+ }
+]

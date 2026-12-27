@@ -15,6 +15,8 @@ Small, honest experiments on a 4-core, 16 GB laptop. Mostly CPU. Negative result
 | Cache validation results by content hash? (`validation-cache/`) | Saved about 34% at 40 repeats in 132, nothing at zero repeats, no wrong answers. Keying by filename gave 12 wrong answers | Made-up workload. The real repeat rate is unmeasured |
 | Which local model for which chore? (`local-model-chores/`) | Granite 4.1 3B passed 38 of 40, more than any other. Drafting models made LFM3 slower | 8 tasks per chore, one run each |
 | Can small models pull the right number from a messy report? (`local-model-chores/HARD_NUMBERS.md`) | Qwen3.5 4B and SmolLM3 3B got 144 of 144. Asking for a quote first made every model that answered worse | 24 made-up reports, one run, Kaggle processor |
+| What does polling cost an AI agent? (`wake-on-change/`) | 938 checks in a month re-read about 224 million cached tokens; 92% used two tool calls or fewer. A small script now waits instead | One person's logs. Savings after the switch aren't measured yet |
+| Can small models click the right button? (`small-gui-models/`) | UI-Venus 7B hit 80 of 83 in one app. On 40 general tasks it tied with Sico 4B at 35 | One run each, free Kaggle graphics card |
 
 `q4-dot-kernel/DOTS_...CHECKPOINT_01.md` is the earlier cloud-agent write-up this work re-tested.
 

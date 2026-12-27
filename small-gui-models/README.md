@@ -39,3 +39,18 @@ Ten made-up pages (settings, files, calendar and so on), 1280 x 800, one click p
 - About one click in eight was wrong. That's too many for unattended use.
 
 Results per task: `click-test-rows.json`.
+
+## Second run: the bigger model wins on the app, ties on the pages (December 26, 2026)
+
+Free Kaggle graphics card, one run each.
+
+| Model | Children's app, "tap this button" | 40 plain-English clicks | Median seconds |
+|---|---|---|---|
+| UI-Venus-Ground 7B (4-bit) | **80 of 83** | 35 of 40 | 67 |
+| Sico-GUI 4B | 65 of 83 (earlier run) | 35 of 40 | 9 |
+
+- On the 40 pages they still tie. On the app the bigger model was far better, and about seven times slower.
+- We then corrected the two unfair "easy" tasks (t17 and t26) so the photo counts as well as its label. On that version Sico 4B got **38 of 40**. Don't compare that with the 35s above: the test changed. UI-Venus hasn't been run on it.
+- Sico's two misses there: it ticked a box instead of pressing Save, and it unticked an item when asked to tidy ticked ones away.
+
+Results: `app-ui-venus-7b.json`, `pages-v2-sico-4b.json`.
