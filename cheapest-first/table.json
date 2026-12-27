@@ -1,0 +1,101 @@
+{
+ "grader_ok": true,
+ "tasks": {
+  "effort-demo-0cdc22cdd0": "T1",
+  "interview-coach-0b01ebc784": "T2",
+  "oss-sss-0c4babf04e": "T3",
+  "oss-sss-116df760af": "T4",
+  "oss-sss-25798b80c0": "T5",
+  "oss-sss-5af4e86a83": "T6"
+ },
+ "rows": {
+  "(control) the real fix": {
+   "effort-demo-0cdc22cdd0": "PASS",
+   "interview-coach-0b01ebc784": "PASS",
+   "oss-sss-0c4babf04e": "PASS",
+   "oss-sss-116df760af": "PASS",
+   "oss-sss-25798b80c0": "PASS",
+   "oss-sss-5af4e86a83": "PASS"
+  },
+  "(control) an unrelated change": {
+   "effort-demo-0cdc22cdd0": "fail",
+   "interview-coach-0b01ebc784": "fail",
+   "oss-sss-0c4babf04e": "fail",
+   "oss-sss-116df760af": "fail",
+   "oss-sss-25798b80c0": "fail",
+   "oss-sss-5af4e86a83": "fail"
+  },
+  "claude-code-haiku, one try": {
+   "effort-demo-0cdc22cdd0": "PASS",
+   "interview-coach-0b01ebc784": "fail",
+   "oss-sss-0c4babf04e": "fail",
+   "oss-sss-116df760af": "fail",
+   "oss-sss-25798b80c0": "PASS",
+   "oss-sss-5af4e86a83": "PASS"
+  },
+  "claude-code-opus, one try": {
+   "effort-demo-0cdc22cdd0": "PASS",
+   "interview-coach-0b01ebc784": "fail",
+   "oss-sss-0c4babf04e": "fail",
+   "oss-sss-116df760af": "fail",
+   "oss-sss-25798b80c0": "PASS",
+   "oss-sss-5af4e86a83": "PASS"
+  },
+  "claude-code-sonnet, one try": {
+   "effort-demo-0cdc22cdd0": "PASS",
+   "interview-coach-0b01ebc784": "fail",
+   "oss-sss-0c4babf04e": "fail",
+   "oss-sss-116df760af": "fail",
+   "oss-sss-25798b80c0": "PASS",
+   "oss-sss-5af4e86a83": "PASS"
+  },
+  "cohere-command-a, one try": {
+   "effort-demo-0cdc22cdd0": "fail",
+   "interview-coach-0b01ebc784": "fail",
+   "oss-sss-0c4babf04e": "fail",
+   "oss-sss-116df760af": "fail",
+   "oss-sss-25798b80c0": "fail",
+   "oss-sss-5af4e86a83": "fail"
+  },
+  "gemini-2.5-flash, one try": {
+   "effort-demo-0cdc22cdd0": "fail",
+   "interview-coach-0b01ebc784": "PASS",
+   "oss-sss-0c4babf04e": "fail",
+   "oss-sss-116df760af": "fail",
+   "oss-sss-25798b80c0": "fail",
+   "oss-sss-5af4e86a83": "PASS"
+  },
+  "gemini-3.8-flash, one try": {
+   "effort-demo-0cdc22cdd0": "PASS"
+  },
+  "Claude Sonnet as an agent, Dec 14": {
+   "effort-demo-0cdc22cdd0": "PASS",
+   "interview-coach-0b01ebc784": "PASS",
+   "oss-sss-5af4e86a83": "PASS"
+  },
+  "free Qwen3.6-35B agent on Kaggle": {
+   "effort-demo-0cdc22cdd0": "PASS",
+   "interview-coach-0b01ebc784": "none",
+   "oss-sss-0c4babf04e": "none",
+   "oss-sss-116df760af": "fail",
+   "oss-sss-25798b80c0": "PASS",
+   "oss-sss-5af4e86a83": "PASS"
+  },
+  "free Qwen4-35B-A3B agent on Kaggle, run 1": {
+   "effort-demo-0cdc22cdd0": "PASS",
+   "interview-coach-0b01ebc784": "PASS",
+   "oss-sss-0c4babf04e": "fail",
+   "oss-sss-116df760af": "fail",
+   "oss-sss-25798b80c0": "PASS",
+   "oss-sss-5af4e86a83": "PASS"
+  },
+  "free Qwen4-35B-A3B agent on Kaggle, run 2": {
+   "effort-demo-0cdc22cdd0": "PASS",
+   "interview-coach-0b01ebc784": "fail",
+   "oss-sss-0c4babf04e": "fail",
+   "oss-sss-116df760af": "fail",
+   "oss-sss-25798b80c0": "PASS",
+   "oss-sss-5af4e86a83": "PASS"
+  }
+ }
+}
