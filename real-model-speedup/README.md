@@ -40,3 +40,24 @@ Same program and graphics split, both orders.
 | 40 short chores, total seconds | 434 | 483 |
 
 Q4_0 read long documents faster (about 9 to 12% less total time) but was slower and one task worse on short chores. The chores ran once each. Not switched. The verbose load log did not show which repacked CPU routines were used, so that question stays open.
+
+## Four more models, both ways (December 27, 2026)
+
+Same laptop (Intel N100, 16 GB, 4 threads). Usual build: llama.cpp b9940, processor only. Graphics build: b13712 with Vulkan, where the graphics chip reads the prompt and the processor writes (`-dev Vulkan0 -ngl 0`). Order: usual, graphics, usual, graphics. The chip was hot the whole time (93 to 96 C), which is how it runs in real use here, so a cool laptop will beat both columns.
+
+| Model | Reading ~800 tokens, usual engine | Graphics engine | Faster | Writing, tokens a second, usual | Graphics | It wins until the answer is this many times the length of the text |
+|---|---|---|---|---|---|---|
+| LFM2.5-2.6B | 47.4 s | 16.7 s | 2.8 times | 7.0 | 6.1 | 1.9 |
+| SmolLM3-3B | 61.3 s | 22.1 s | 2.8 times | 6.1 | 4.9 | 1.3 |
+| VibeThinker-3B | 65.7 s | 25.0 s | 2.6 times | 5.8 | 4.8 | 1.2 |
+| Qwen3.5-9B | 174.9 s | 58.2 s | 3.0 times | 2.9 | 2.0 | 0.9 |
+
+- **Reading was 2.6 to 3 times faster. Writing was 13 to 28% slower.** An earlier cool-laptop test showed writing unchanged, so don't assume that.
+- **It wins unless the answer is about as long as the text you put in.** The last column is where they tie.
+- I played back 26 real past requests from these models' logs at the measured speeds. All 26 would finish sooner: 379 minutes becomes 222. That's a calculation, not a re-run.
+- The two setups differ in program version as well as the graphics chip, so this doesn't say which part did the work.
+- Two rounds per setup. One writing speed for VibeThinker was far off (1.4 tokens a second, against 4.1 to 5.6). It's in the data.
+
+Two traps if you try it: the newer build has no `--no-mmap` and exits at once if you pass it (use `--load-mode none`). And it keeps old prompts in memory until the machine is full unless you cap it (`--cache-ram 256 --ctx-checkpoints 3`).
+
+Data: `four-models.jsonl`. Script: `four_models.py`.

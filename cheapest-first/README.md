@@ -15,6 +15,7 @@
 
 - **Paying more didn't help here.** All three Claude models solved the same three tasks.
 - **Two tasks beat everyone,** including two free 35B models working as agents on Kaggle for an hour. Both change two files and about 22 lines, but so does T5, which all three Claude models solved. I don't know why these two are harder.
+- **KAT-Coder V2.5** (a coding model, 21 GB as I ran it, working as an agent on Kaggle's free graphics cards) solved 2 (T1, T6) in one run on December 27. Two of its tasks hit the 25-minute limit. The free Qwen models, run the same way, solved 3 and 4.
 - **Cohere Command A** solved none. **Gemini 3.8 Flash** solved the one task it answered before its free limit ran out, so it isn't in the table.
 
 ## How it was done
