@@ -1,0 +1,21 @@
+main: laptop model writes
+  A laptop model every time                      same     right 415/480 86.5% | by code 0 (0%), wrong 0 | 110 min
+  A laptop model every time                      changed  right 197/240 82.1% | by code 0 (0%), wrong 0 | 39 min
+  B code + freshness check + every-tenth check   same     right 415/480 86.5% | by code 78 (16%), wrong 0 | 100 min
+  B code + freshness check + every-tenth check   changed  right 197/240 82.1% | by code 0 (0%), wrong 0 | 39 min
+  C code + every-tenth check, no freshness check same     right 415/480 86.5% | by code 80 (17%), wrong 0 | 100 min
+  C code + every-tenth check, no freshness check changed  right 188/240 78.3% | by code 10 (4%), wrong 9 | 38 min
+run 1: free model writes, laptop examples
+  A laptop model every time                      same     right 415/480 86.5% | by code 0 (0%), wrong 0 | 110 min
+  A laptop model every time                      changed  right 197/240 82.1% | by code 0 (0%), wrong 0 | 39 min
+  B code + freshness check + every-tenth check   same     right 419/480 87.3% | by code 212 (44%), wrong 3 | 57 min
+  B code + freshness check + every-tenth check   changed  right 197/240 82.1% | by code 0 (0%), wrong 0 | 39 min
+  C code + every-tenth check, no freshness check same     right 419/480 87.3% | by code 244 (51%), wrong 3 | 53 min
+  C code + every-tenth check, no freshness check changed  right 156/240 65.0% | by code 50 (21%), wrong 42 | 32 min
+run 2: free model writes and gives examples
+  A laptop model every time                      same     right 415/480 86.5% | by code 0 (0%), wrong 0 | 110 min
+  A laptop model every time                      changed  right 197/240 82.1% | by code 0 (0%), wrong 0 | 39 min
+  B code + freshness check + every-tenth check   same     right 426/480 88.8% | by code 163 (34%), wrong 0 | 64 min
+  B code + freshness check + every-tenth check   changed  right 197/240 82.1% | by code 0 (0%), wrong 0 | 39 min
+  C code + every-tenth check, no freshness check same     right 428/480 89.2% | by code 214 (45%), wrong 0 | 57 min
+  C code + every-tenth check, no freshness check changed  right 172/240 71.7% | by code 30 (12%), wrong 25 | 35 min

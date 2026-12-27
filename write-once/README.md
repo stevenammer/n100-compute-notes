@@ -1,44 +1,49 @@
-# Write the code once with a free cloud model: two runs (December 27, 2026)
+# Write the code once, then stop asking the model
 
-12 made-up office chores, 80 messages each: 20 seen, 40 in the same format, 20 in a changed format. A free model (Gemini 2.5 Flash) wrote a small program for each chore. A program is used only if it agrees on 10 examples it wasn't shown. A freshness check then hands back any message that doesn't look like the first 20.
+Can a small model on a cheap laptop solve a repeated chore once, write code for it, and step aside? And how would you know when that code has gone stale?
 
-Rules for each run were written and hashed before it ran (REGISTERED.md at 12:56 AM, REGISTERED-2.md at 1:00 AM). One run each. Nothing changed after scoring.
+**Short answer**
+- **The laptop's own 4B model couldn't do it.** It wrote usable code for 2 of 12 chores. That's a loss by the rule I set in advance.
+- **A free cloud model could, once.** It wrote code for 7 of 12 chores. In the better run, code then answered 44% of everyday messages, and the whole system was as accurate as asking the laptop's model every time (87.3% against 86.5%).
+- **Stale code is the real danger.** When the messages changed format and nothing checked for it, accuracy fell from 82% to 65%.
 
-| | Run 1: the laptop's 4B model answered the examples | Run 2: the free cloud model answered them too |
-|---|---|---|
-| Chores turned into code | 7 of 12 | 7 of 12 |
-| Same format: answered by code | 242 of 480 (50%) | 241 of 480 (50%) |
-| Same format: wrong | 3 (1.2%; true rate 0.3% to 3.6%) | **0** (true rate could be up to 1.5%) |
-| Changed format: answered by code | 0 of 240 | 9 of 240, **6 of them wrong** |
-| The same with no freshness check | 60 answered, 51 wrong | 60 answered, 51 wrong |
-| Cost to write | 24 free calls, 66 seconds | 34 free calls, 76 seconds |
+## Results
+12 made-up office chores, 80 messages each: 20 to learn from, 40 in the same format, 20 in a changed format. Every rule was fixed and hashed before its run.
 
-The bar was at least 40% by code and under 2% wrong. Both runs met it. The third part, overall accuracy against asking the laptop's model every time, waits for the main run.
+| | Laptop model answers everything | Main run: laptop model writes the code | Run 1: free model writes the code | Run 2: free model also answers the 20 examples |
+|---|---|---|---|---|
+| Chores turned into code | | 2 of 12 | 7 of 12 | 7 of 12 |
+| Everyday messages answered by code | 0% | 16% | **44%** | 34% |
+| Wrong answers by that code | | 0 of 78 | 3 of 212 | 0 of 163 |
+| Everyday messages right overall | 86.5% | 86.5% | 87.3% | **88.8%** |
+| Changed messages right overall | 82.1% | 82.1% | 82.1% | 82.1% |
+| The same, with no freshness check | | 78.3% | 65.0% | 71.7% |
+| Fewer calls to the laptop model | | 10% | 27% | 21% |
+| **Passed the bar?** | | **No** | **Yes** | **No** |
 
-## What it shows
-1. **Thinking once is cheap.** Half the everyday messages needed no AI afterward. The code takes under a thousandth of a second per message. The laptop's model takes about 8.4 seconds.
-2. **Knowing when the code is stale is the hard part.** With no check, it answered 60 changed messages and got 51 wrong, without any warning. A plain comparison with the first 20 messages stopped all of that in run 1 and most of it in run 2. Not all.
-3. **Code copies its teacher's mistakes.** All 3 errors in run 1 were the laptop model's own error: when a bill said "pending", it gave a different number. The held-back check can't see that, because it compares the code with the same teacher. A better teacher removed them.
-4. **Judgment didn't turn into code.** The 4 chores that need it (is this a promise, does this time work, is this a complaint, does this alternative fit) failed in both runs, even with 74 of 80 examples right.
+The bar: code answers at least 40% of everyday messages, under 2% of its answers are wrong, and overall accuracy is no more than 2 points worse.
+
+Run 2 fails on the first part. An earlier version of this page showed both runs near 50%. That was before the every-tenth check was switched on, which needed the main run to finish.
+
+## What I learned
+1. **Don't let a weak model check good code.** Every tenth code answer was compared with the laptop's model, and one disagreement retired the code. On everyday messages that happened 4 times. All 4 times the code was right and the model was wrong. That's what sank run 2.
+2. **Checking every tenth answer is too slow to catch stale code.** With no freshness check, 25 to 42 wrong answers got out in runs 1 and 2 before the code was retired.
+3. **A plain freshness check did most of the work.** It compares each message with the first 20: new number shapes, or too many new words, and the message goes back to the model. No AI involved. It costs some good messages too.
+4. **Code copies its teacher's mistakes.** The 3 wrong answers in run 1 were the laptop model's own error. When a bill said "pending", it gave a different number.
+5. **Judgment didn't turn into code.** Is this a promise, does this time work, is this a complaint, does this alternative fit: all four failed in every run.
 
 ## Limits
-- Made-up messages and made-up format changes. Real ones may be harder.
-- One run each, 12 chores, one cloud model. One chore was accepted in run 1 and rejected in run 2, so expect some luck either way.
-- The freshness check also hands back about 32 good messages out of 274.
-- Checking every tenth answer against a model is part of the full design and isn't in these numbers.
-- Others have already published versions of turning repeated AI work into code. I haven't done a full search, so I'm not calling any of this new.
-
-## The laptop's own 4B model writing the code
-Still running. 2 of its first 7 chores were accepted, against 7 of the same 7 in run 1.
+- The messages and the format changes are made up. Real ones may be harder.
+- One run each. One cloud model (Gemini 2.5 Flash) and one laptop model (Qwen3.5 4B).
+- 3 wrong of 212 is a small count. The true rate could be anywhere from 0.3% to 4%.
+- The laptop was busy and hot for part of this, so I compare calls, not minutes.
+- Others have already published versions of turning repeated AI work into code. I haven't finished a proper search, so I'm not calling any of this new.
 
 ## Next
-1. Finish and score the main run, win or lose.
-2. Use the hand-back rate as an alarm: when a chore starts handing back more than usual, its code is out of date and should be rewritten.
-3. Try it on real repeat work.
+Use the stronger model as the checker, rewrite the code when messages start coming back, and test all of that on new messages that nobody has tuned against.
 
 ## Files
-- `DESIGN.md`, `run.py`: the main experiment, fixed before any result. Still running.
-- `REGISTERED.md`, `REGISTERED-2.md`, with hashes: the rules for runs 1 and 2, written before each.
-- `follow.py`, `follow2.py`: the two runs. They expect `chores.jsonl` in a `data-maker/` folder.
-- `run1/`, `run2/`: the code the model wrote, the calls, and the scores.
-- `make_data.py`, `score.py`, `chores.jsonl`, `truth.jsonl`: made-up data and the scorer.
+- `DESIGN.md`, `run.py`: the main experiment, fixed before any result. `main/` has its code and answers.
+- `REGISTERED.md`, `REGISTERED-2.md` and their hashes: the rules for runs 1 and 2. `run1/` and `run2/` have the code, calls and scores before the every-tenth check.
+- `overall.py`, `overall/table.txt`: the whole-system numbers in the table above.
+- `make_data.py`, `score.py`, `chores.jsonl`, `truth.jsonl`: the made-up data and the scorer.
