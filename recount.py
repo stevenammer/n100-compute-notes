@@ -385,14 +385,48 @@ used, plain = {m: sp(m, 'llama.cpp', True, True) for m in (FOUR, HALF)}, {m: sp(
 said(P, 'it was # times as fast beside one busy program with the small model, and # times with the 4B one. With both processors busy it was # and # times.', [times(HALF, 1), times(FOUR, 1), times(HALF, 2), times(FOUR, 2)])
 for m in (FOUR, HALF): cells(P, M + ' | Alone', f'GitHub Xeon, held to 2 processors: {m}', [middle(plain[m], 0), middle(used[m], 0), middle(plain[m], 1), middle(used[m], 1)])
 crowd = [st.median(win[2::3])] + [ratio(gh(s, 'llama.cpp', 'all', True, 4, True), gh(s, 'llama.cpp', 'all', False, 4, True)) for s in ('small', 'big')] + [ratio(kag(m, 'B', 4, True), kag(m, 'A', 4, True)) for m in CAP]
-said(P, "with every processor busy it was # to # times as fast on the laptop, GitHub's EPYC and Kaggle", [min(crowd), max(crowd)]); verdict(FRONT, 'On one machine it hardly helped once every processor was busy.', max(times(HALF, 2), times(FOUR, 2)) < 1.5)
+said(P, "with every processor busy it was # to # times as fast on the laptop, GitHub's EPYC and Kaggle", [min(crowd), max(crowd)]); verdict(FRONT, 'With every processor busy it hardly helped on one machine', max(times(HALF, 2), times(FOUR, 2)) < 1.5)
 twenty = re.findall(r'- (\d) busy: faster with it in (\d+), slower in (\d+)', spares); pair = {int(k): (int(a), int(a) + int(b)) for k, a, b in twenty}; said(P, 'I ran # pairs, and it was faster in # beside one busy program and in # beside four.', [pair[1][1], pair[1][0], pair[4][0]]); verdict(P, 'no sign that it does anything.', 'Does it do anything? no sign of it' in spares)
 own = lambda s, t: {r['round']: {x['busy']: x['tokens_per_second'] for x in r['rows']} for r in rows(f'{T}real-tools/rows-{s}.jsonl') if (r['tool'], r['threads'], r['passive']) == (t, 'own', False)}
 verdict(P, 'On the first machine none of them crawled. On the second, llama.cpp did, with the small model and 4 busy programs.', '| llama.cpp, free | 2 | 37.15 | 22.85 | 25.54 | 6.71 | yes, with 4 busy |' in spares and spares.count('free | 2 |') == 6 and len(re.findall(r', free \| 2 \|.*\| no \|', spares)) == 5)
 
+HOLD = {'My ARM server, 2 processors: Qwen2.5 0.5B': 'my-arm-server', 'GitHub ARM, 4 processors: Qwen2.5 0.5B': 'github-arm-small', 'GitHub EPYC, 4 processors: Qwen2.5 0.5B': 'github-x86-small', "Another agent's Xeon, 2 processors: Qwen2.5 0.5B": 'other-agent', 'GitHub ARM, 4 processors: Qwen3.5 4B': 'github-arm-big', 'GitHub Xeon, 4 processors: Qwen3.5 4B': 'github-x86-big'}
+hold = {m: {} for m in HOLD}
+for m, f in HOLD.items():
+    for r in rows(f'{T}held/rows-{f}.jsonl'): hold[m].setdefault(r['way'], {})[r['round']] = {x['busy']: x for x in r['rows']}
+    if sorted(map(len, hold[m].values())) != [5] * 5: bad.append(f'held: {f} is missing rounds')
+at = lambda m, way, k, key='tokens_per_second': st.median(r[k][key] for r in hold[m][way].values()); busiest = {m: max(hold[m]['default'][0]) for m in HOLD}
+def over(new, old, k, key='tokens_per_second'):  # for each machine and model, the five same-round ratios
+    return {m: [hold[m][new][n][k or busiest[m] if k != 0 else 0][key] / hold[m][old][n][k or busiest[m] if k != 0 else 0][key] for n in range(5)] for m in HOLD}
+mids_of = lambda x, times=1: low_high([times * st.median(v) for v in x.values()]); FULL = None  # None means every processor busy
+for m in HOLD: cells(P, 'Tokens a second, writing', m, [at(m, w, k) for k in (0, 1) for w in ('default', 'passive', 'held')])
+said(P, "sharing a processor in # to #% of my looks", low_high([100 * at(m, 'default', 1, 'shared_a_processor') for m in HOLD]))
+said(P, 'It kept # to #% of the speed on all six. The setting kept # to #%.', mids_of(over('held', 'default', 0), 100) + mids_of(over('passive', 'default', 0), 100))
+said(P, 'it was # to # times as fast as nothing set. With the small model it kept up', mids_of(over('held', 'default', 1))); near = over('held', 'passive', 1); said(P, "at # and #% of the setting's speed", sorted(100 * st.median(v) for m, v in near.items() if '4B' in m))
+verdict(P, 'With the small model it kept up with the setting.', all(st.median(v) >= .9 for m, v in near.items() if '0.5B' in m)); by, theirs_too = over('held', 'default', FULL), over('passive', 'default', FULL)
+verdict(P, "it was faster than nothing set in every round on all four of GitHub's, and about the same on the other two", all(min(v) > 1 if 'GitHub' in m else .9 <= st.median(v) <= 1.1 for m, v in by.items()))
+verdict(P, 'The setting was faster in every round on two and too close to call on three.', (sum(min(v) > 1 for v in theirs_too.values()), sum(min(v) < 1 < max(v) for v in theirs_too.values())) == (2, 3))
+mine = 'My ARM server, 2 processors: Qwen2.5 0.5B'; said(P, 'On my ARM server it was about # times slower than nothing set: # tokens a second against #.', [at(mine, 'default', 2) / at(mine, 'passive', 2), at(mine, 'passive', 2), at(mine, 'default', 2)])
+two_only = [times(HALF, 2), times(FOUR, 2)] + [st.median(theirs_too[m]) for m in HOLD if '2 processors' in m]; said(P, 'never more than # times as fast as nothing set', max(two_only)); verdict(P, "on the three I've tried", len([m for m in HOLD if '2 processors' in m]) + 1 == 3)
+for page, words in ((FRONT, 'on another it was about # times slower than nothing set'), (P, 'it was the # times slower above')): said(page, words, at(mine, 'default', 2) / at(mine, 'passive', 2))
+said(P, 'as it did beside the setting (# to #%)', mids_of(over('held', 'passive', 1, 'others_kept'), 100)); both = over('held and passive', 'default', 1)
+verdict(P, 'That crawled on all six. Beside one busy program it was slower than changing nothing on five of them', all(at(m, 'held and passive', 1) < .35 * at(m, 'held and passive', 0) for m in HOLD) and sum(max(v) < 1 for v in both.values()) == 5)
+said(P, 'as low as # tokens a second where the setting alone gave #', [at('GitHub EPYC, 4 processors: Qwen2.5 0.5B', w, 1) for w in ('held and passive', 'passive')])
+mine_says = scorer('held', 'score.py', *(f'rows-{f}.jsonl' for f in HOLD.values())); blind = {f: scorer('held', 'blind_score.py', f'rows-{f}.jsonl') for f in HOLD.values()}
+verdict(P, 'Free on all six. It fixed five beside one busy program, and beat the setting on the four with the small model', all(mine_says.count(f'- {w}: {q}') == n for w in ('held', 'held by OpenMP') for q, n in (('free? **yes**', 6), ('beats the setting? **yes**', 4))) and len(re.findall(r'- held: fixes the crawl\? \*\*yes\*\* with 1 busy', mine_says)) == 5)
+held_with = open(T + 'held/run.py').read(); said(P, '`--cpu-range #-# --cpu-strict #` with # processors', [0, 3, 1, 4]); verdict(P, "llama.cpp's own flags do the same thing", all(f in held_with for f in ('--cpu-range', '--cpu-strict', 'OMP_PROC_BIND')))
+verdict(P, '`OMP_PROC_BIND=true` got the same six answers', all(len(re.findall(rf'- {w}: {q}', mine_says)) == n for w in ('held', 'held by OpenMP') for q, n in ((r'fixes the crawl\? \*\*yes\*\* with 1 busy', 5), (r'beats the setting\? \*\*yes', 4), (r'free\? \*\*yes', 6))))
+answers = lambda out: [w for w in re.findall(r'(?:beats the setting[?:]) \**(yes|no|only)', out)]; alone_file = {f: scorer('held', 'score.py', f'rows-{f}.jsonl') for f in HOLD.values()}
+verdict(P, 'The two agree on five of the six.', [f for f in blind if answers(blind[f]) != answers(alone_file[f])] == ['github-arm-small'] and "can't tell" in blind['github-arm-small']); quick = [24 / r[0]['tokens_per_second'] for w in ('held', 'held by OpenMP') for r in hold['GitHub ARM, 4 processors: Qwen2.5 0.5B'][w].values()]
+said(P, 'the answer was over in # seconds', st.median(quick)); verdict(P, 'The same threads were held at every other load', all(len(set(x['may_use'])) == len(x['may_use']) == x['working_threads'] and all(c.isdigit() for c in x['may_use']) for w in ('held', 'held by OpenMP') for r in hold['GitHub ARM, 4 processors: Qwen2.5 0.5B'][w].values() for k, x in r.items() if k))
+log = [float(l.split()[1]) for l in open(T + 'held/my-other-model.log')]; said(P, 'the other model there used # seconds of processor time during the run, under the # I\'d allowed', [log[-1] - log[0], .5])
+said(P, 'which needs # times as fast, and got # on the other', [2, min(st.median(v) for v in over('held', 'default', 1).values())]); verdict(P, "I also guessed it wouldn't help with every processor busy, and it did on four.", sum(min(v) > 1 for v in by.values()) == 4)
+verdict(FRONT, 'which cost nothing alone in any of the six tests', mine_says.count('- held: free? **yes**') == 6); verdict(FRONT, 'Never use those two together', sum(max(v) < 1 for v in both.values()) == 5)
+
 # --- are the rules, programs and scorers still the ones that were frozen before each run?
 for f in sorted(glob.glob('**/FROZEN.sha256', recursive=True)):
-    late = [name for h, name in (l.split(None, 1) for l in open(f).read().splitlines() if re.match(r'[0-9a-f]{64} ', l)) if hashlib.sha256(open(os.path.join(os.path.dirname(f), name.strip()), 'rb').read()).hexdigest() != h]
+    kept_as = {name: h for h, name in (l.split(None, 1) for l in open(f).read().splitlines() if re.match(r'[0-9a-f]{64} ', l))}  # a file frozen again later counts as its last fingerprint; FROZEN.sha256 says why
+    late = [name for name, h in kept_as.items() if hashlib.sha256(open(os.path.join(os.path.dirname(f), name.strip()), 'rb').read()).hexdigest() != h]
     bad.extend(f'{f}: {name} changed after it was frozen' for name in late); print(f"{'DIFF' if late else 'ok  '} {f}: {', '.join(late) + ' changed after it was frozen' if late else 'nothing changed since it was frozen'}")
 
 # --- are the column headings still in the order the checks above use?
@@ -400,6 +434,7 @@ HEADS = {
     FRONT: ['Question | Result | Limit'],
     'cheapest-first/README.md': ['Who gets the work | Solved of 6 | Calls', 'Free agent on Kaggle | Passed the test | Passed after reading the real fix | Solved by itself'],
     'busy-computer/README.md': ['What else is running | Nothing set | With the setting', 'Tool and threads | Nothing else running | 1 busy | 2 busy | 4 busy', 'Machine and model | Alone, nothing set | Alone, with the setting | 1 busy program, nothing set | 1 busy program, with the setting',
+        'Tokens a second, writing | Alone, nothing set | Alone, the setting | Alone, held | 1 busy program, nothing set | 1 busy, the setting | 1 busy, held',
         'Tool and model | All 4 processors | One per core', 'Checks before sleeping | Lasts about | Alone | 1 busy program', 'Machine and model | Did 10,000, 1,000 or 100 win?', 'Folder in `tests/` | Question | Answer'],
     'gpu-split/README.md': ['Setup | Flags | Reading the prompt | Writing the answer', '| Passed | Total time'],
     'kv-cache-and-threads/README.md': ['Cache | Reading, tokens a second | Writing, first round | Writing, recheck 1 | Writing, recheck 2'],

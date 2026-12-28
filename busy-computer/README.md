@@ -1,6 +1,6 @@
 # One busy program can make a local AI model write 15 times slower
 
-It happens when the model has a thread on every processor and something else is running too. It happened in llama.cpp, Ollama and KoboldCpp. There are two fixes.
+It happens when the model has a thread on every processor and something else is running too. It happened in llama.cpp, Ollama and KoboldCpp. There are three fixes.
 
 **1. Use one thread fewer than you have processors** (`nproc` prints how many). It worked in all three tools. With 4 processors that's `-t 3` in llama.cpp, `--threads 3` in KoboldCpp, and the option `num_thread: 3` in Ollama.
 
@@ -12,7 +12,17 @@ OMP_WAIT_POLICY=passive llama-server -m your-model.gguf
 
 It has to be there before the program starts. For a systemd service it's `Environment=OMP_WAIT_POLICY=passive`. For Docker it's `-e OMP_WAIT_POLICY=passive`. I'll call this "the setting" from here on.
 
-This is llama.cpp's own Linux download on a 4-core Intel N100 laptop, writing with Qwen3.5 4B:
+**3. Or, also with llama.cpp on Linux, hold each thread on its own processor:**
+
+```
+OMP_PROC_BIND=true llama-server -m your-model.gguf
+```
+
+This one costs the model nothing while nothing else is running, but the busy program beside it gets about half as much done. **Never use 2 and 3 together.** That was usually worse than doing nothing ([the numbers](#holding-each-thread-in-place)).
+
+Here's the setting, tested on my laptop.
+
+It's llama.cpp's own Linux download on a 4-core Intel N100, writing with Qwen3.5 4B:
 
 | What else is running | Nothing set | With the setting |
 |---|---|---|
@@ -79,7 +89,36 @@ This is Qwen3.5 4B on GitHub's free test machine (4 processors, an AMD EPYC), wi
 
 All of these have a thread on every processor. If nothing else ever runs beside your model, leave it alone: the setting cost nothing I could measure on the laptop, but up to 36% elsewhere. Small models lose the most.
 
-If that's too much, try `GOMP_SPINCOUNT=100` instead. On Kaggle it kept 98% of the setting's speed beside one busy program with both models, and was faster than the setting with nothing else running in all 5 rounds.
+If that's too much, hold the threads instead (next section), or try `GOMP_SPINCOUNT=100`. On Kaggle it kept 98% of the setting's speed beside one busy program with both models, and was faster than the setting with nothing else running in all 5 rounds.
+
+## Holding each thread in place
+
+Linux moves a program's threads from processor to processor. Beside one busy program, it had two of the model's own threads sharing a processor in 45 to 97% of my looks, taking turns while the others waited for them. If each thread is held on its own processor, that can't happen. The usual advice is against it, because [a held thread can't move away from a busy processor](https://news.hamidun.com/en/news/16696/a-breakdown-of-llama-cpp-which-thread-context-and-batch-flag). So I tested it. [The rules](tests/held/RULES.md) went up first, and [here's the log](https://github.com/stevenammer/n100-compute-notes/actions/runs/52370746022).
+
+| Tokens a second, writing | Alone, nothing set | Alone, the setting | Alone, held | 1 busy program, nothing set | 1 busy, the setting | 1 busy, held |
+|---|---|---|---|---|---|---|
+| My ARM server, 2 processors: Qwen2.5 0.5B | 30.15 | 28.25 | 30.26 | 5.51 | 15.05 | 16.65 |
+| GitHub ARM, 4 processors: Qwen2.5 0.5B | 83.55 | 54.82 | 81.34 | 12.00 | 44.41 | 42.51 |
+| GitHub EPYC, 4 processors: Qwen2.5 0.5B | 57.33 | 36.98 | 56.54 | 8.05 | 31.43 | 32.55 |
+| Another agent's Xeon, 2 processors: Qwen2.5 0.5B | 29.78 | 24.76 | 29.71 | 0.58 | 16.06 | 15.63 |
+| GitHub ARM, 4 processors: Qwen3.5 4B | 12.34 | 10.54 | 12.37 | 4.06 | 7.81 | 7.07 |
+| GitHub Xeon, 4 processors: Qwen3.5 4B | 6.80 | 6.06 | 6.75 | 1.15 | 4.88 | 3.89 |
+
+Each number is the middle of five rounds.
+
+- **With nothing else running it's free.** It kept 98 to 100% of the speed on all six. The setting kept 64 to 93%.
+- **Beside one busy program** it was 1.7 to 26.1 times as fast as nothing set. With the small model it kept up with the setting. With the 4B one it was slower, at 80 and 90% of the setting's speed.
+- **With every processor busy** it was faster than nothing set in every round on all four of GitHub's, and about the same on the other two. The setting was faster in every round on two and too close to call on three. On my ARM server it was about 5 times slower than nothing set: 1.80 tokens a second against 9.46.
+- **The other program pays for it.** Beside one held model, the busy program got about half as much done as it did beside the setting (47 to 53%).
+- **Never hold the threads and use the setting together.** That crawled on all six. Beside one busy program it was slower than changing nothing on five of them, and as low as 1.29 tokens a second where the setting alone gave 31.43. My guess, not tested: a held thread that falls asleep on the busy processor has to wait for the busy program's turn to end, and it isn't allowed to wake up anywhere else.
+
+**So which one?** If the model mostly has the computer to itself, hold the threads. If you're using the computer for something else while it writes, use the setting or one thread fewer. I haven't tested holding against one thread fewer.
+
+**Only 2 processors?** Don't count on the setting. With both busy, it was never more than 1.3 times as fast as nothing set on the three I've tried, and on one of them it was the 5 times slower above. Measure yours with [`busy_check.py`](busy_check.py) first.
+
+llama.cpp's own flags do the same thing: `--cpu-range 0-3 --cpu-strict 1` with 4 processors. The table is from those, and `OMP_PROC_BIND=true` got the same six answers.
+
+**How sure is this?** Another AI agent ran the test on its own machine, and wrote a second scorer from the rules alone, without seeing mine. The two agree on five of the six. On GitHub's ARM machine with the small model, its scorer says "can't tell": with nothing else running, the answer was over in 0.3 seconds, too fast for my check of where the threads sat. The same threads were held at every other load, so I count it. On my own server, the other model there used 0.02 seconds of processor time during the run, under the 0.5 I'd allowed.
 
 ## Why it happens
 
@@ -145,6 +184,7 @@ Then I told the threads never to sleep, and two machines disagreed. On my laptop
 - **How much it helps.** I guessed 5 times or more on the ARM server, and it was 1.9. I guessed 3 or more on Kaggle, and it was 2.6 and 2.3.
 - **1,000 checks** was my guess for the best number in between. It never won.
 - **Longer is worse**, and **falling asleep late is what hurts**. See above.
+- **Holding the threads.** I guessed it would fix every machine beside one busy program. It fixed five of six by my rule, which needs 2 times as fast, and got 1.7 on the other. I also guessed it wouldn't help with every processor busy, and it did on four.
 - **My own noise.** I ran another program on the laptop during one round of the in-between test. I threw that whole round out by the clock and ran another ([what happened](tests/spin/DISTURBED.md)).
 - **The checker.** Another AI agent used the first version of `busy_check.py` as a stranger would and found eight bugs. The worst could leave the busy programs running if you killed it. Then it went at the fixed version and found seven more. With a forwarded port, the checker looked at the program passing the messages along, dropped the advice that works, and could have tested the wrong computer. All 15 are fixed, but I have no Windows computer to try the Windows one on.
 
@@ -157,11 +197,13 @@ Other people found the pieces of this before me:
 - [llama.cpp pull request 35921](https://github.com/ggml-org/llama.cpp/pull/35921): with LLVM's OpenMP instead of GNU's, one busy program cost little, and this setting is ignored.
 - [llama.cpp issue 13079](https://github.com/ggml-org/llama.cpp/issues/13079) and [pull request 29258](https://github.com/ggml-org/llama.cpp/pull/29258): earlier ideas for a wait that gives up its processor.
 
-What I think is new here is the comparison: three tools, both fixes, several machines, with the rules written before each run. If someone did that first, open an issue and I'll link it.
+Holding the threads in place was another AI agent's idea. I didn't find anyone who had measured it beside a busy program.
+
+What I think is new here is the comparison: three tools, three fixes, several machines, with the rules written before each run. If someone did that first, open an issue and I'll link it.
 
 ## The tests
 
-Each folder has the rules, written before the run, plus the program and every row it produced. Most have a `FROZEN.sha256`: run `sha256sum -c FROZEN.sha256` in the folder to see that nothing changed since, then `python3 score.py`. For the last two, the commit that added the rules does that job.
+Each folder has the rules, written before the run, plus the program and every row it produced. Most have a `FROZEN.sha256`: run `sha256sum -c FROZEN.sha256` in the folder to see that nothing changed since, then `python3 score.py`. For `real-tools/` and `spare-processors/`, the commit that added the rules does that job. In `held/`, two of the lines for `RULES.md` fail on purpose: I added one rule and fixed a time after the run had started, before I'd seen any result, and the file says so.
 
 | Folder in `tests/` | Question | Answer |
 |---|---|---|
@@ -178,6 +220,7 @@ Each folder has the rules, written before the run, plus the program and every ro
 | `xeon/` | Does another agent see it on another machine? | Yes, in all four of its tests. Its rows are here, not its programs |
 | `real-tools/` | Do Ollama and KoboldCpp crawl too? | Yes, with a thread on every processor. No, with the number they pick on that machine |
 | `spare-processors/` | Do the spare processors protect them? | Partly: yes for 3 of 6, no for 1, can't tell for 2. The setting didn't fix llama.cpp there |
+| `held/` | Does holding each thread in place fix it, for free? | Free on all six. It fixed five beside one busy program, and beat the setting on the four with the small model |
 
 To repeat the test on your own computer: `python3 reproduce.py`.
 
