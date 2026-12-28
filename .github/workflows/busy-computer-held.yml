@@ -1,0 +1,27 @@
+# Does holding each of the model's threads on its own processor stop the crawl? Started by hand only.
+# The rules, written before the first run: busy-computer/tests/held/RULES.md
+name: busy computer test, threads held
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: busy-computer-held
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [ubuntu-24.04, ubuntu-24.04-arm]
+        model: [small, big]
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+      - run: lscpu; free -h; uname -r; ldd --version | head -1
+      - run: python3 -u busy-computer/tests/held/run.py --model ${{ matrix.model }} --out rows-${{ matrix.machine }}-${{ matrix.model }}.jsonl
+      - run: python3 busy-computer/tests/held/score.py rows-${{ matrix.machine }}-${{ matrix.model }}.jsonl
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: rows-${{ matrix.machine }}-${{ matrix.model }}
+          path: rows-${{ matrix.machine }}-${{ matrix.model }}.jsonl
