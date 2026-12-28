@@ -1,0 +1,434 @@
+[
+  {
+    "id": "G7-01",
+    "facts": {
+      "approved_shelving_linear_feet": 1284,
+      "completed_survey_responses": 614,
+      "official_children_monthly_checkouts": 7117,
+      "quarter_volunteer_hours": 342,
+      "days_until_inspection": 16,
+      "active_library_cards": 19450
+    },
+    "traps": [
+      "corrected figure: shelving 1280 revised to 1284",
+      "percentage next to count: 67 percent vs 614 responses, 92 percent vs 16 days",
+      "target next to result: 580 goal vs 614 responses, 3000 goal vs 2890 checkouts",
+      "last year next to this year: 541 vs 614, 319 vs 342, 18720 vs 19450",
+      "one digit apart: 7113 typo vs 7117 official ledger"
+    ]
+  },
+  {
+    "id": "G7-02",
+    "facts": {
+      "active_coaches": 84,
+      "confirmed_caliper_kits": 219,
+      "corrected_test_miles": 4838,
+      "tires_pulled_for_retreading": 37,
+      "average_bay_turnaround_minutes": 118,
+      "adjusted_weekend_driver_hours": 1628
+    },
+    "traps": [
+      "corrected figure: 214 recounted to 219 kits; 4832 corrected to 4838 miles; 1620 adjusted to 1628 hours",
+      "one digit apart: 4832 vs 4838",
+      "percentage next to count: 11 percent vs 9 coaches; 94 percent vs 37 tires",
+      "target next to result: 125 minute target vs 118 minutes actual",
+      "last year next to this year: 79 vs 84 coaches; 148 vs 165 filters; 52 vs 37 tires"
+    ]
+  },
+  {
+    "id": "G7-03",
+    "facts": {
+      "verified_starting_balance_dollars": 3409,
+      "active_renewed_plots": 156,
+      "final_hand_trowel_count": 48,
+      "irrigation_repair_cost_dollars": 612,
+      "rain_barrel_capacity_gallons": 1125,
+      "food_pantry_donated_pounds": 526
+    },
+    "traps": [
+      "corrected figure: 3405 verified at 3409; 43 revised to 48 trowels; 520 confirmed at 526 pounds",
+      "one digit apart: 3405 vs 3409",
+      "percentage next to count: 87 percent occupancy vs 156 active plots",
+      "target next to result: 172 target beds vs 156 active; 750 allowance vs 612 actual",
+      "last year next to this year: 141 vs 156 plots; 875 vs 1125 gallons; 19 vs 29 waitlist"
+    ]
+  },
+  {
+    "id": "G7-04",
+    "facts": {
+      "true_mailers_on_hand": 6428,
+      "kits_dispatched_so_far": 7894,
+      "crushed_boxes_this_year": 27,
+      "harbor_line_freight_quote_dollars": 1840,
+      "required_shrink_wrap_rolls": 318,
+      "pickup_pallet_count": 14
+    },
+    "traps": [
+      "corrected figure: 6420 corrected to 6428 mailers; 315 draft vs 318 required rolls",
+      "one digit apart: 6420 vs 6428; 315 vs 318",
+      "target next to result: 8500 target vs 7894 shipped; 1950 budget vs 1840 quote",
+      "percentage next to count: 93 percent vs 7894 kits; 8 percent surcharge vs 14 pallets",
+      "last year next to this year: 7310 vs 7894 kits; 41 vs 27 crushed boxes"
+    ]
+  },
+  {
+    "id": "G7-05",
+    "facts": {
+      "available_vaccine_doses": 1154,
+      "preregistered_patients": 386,
+      "visitors_to_verify_at_arrival": 101,
+      "rear_lot_parking_cap": 60,
+      "alcohol_swabs_delivery": 820,
+      "signage_vendor_billed_dollars": 284
+    },
+    "traps": [
+      "corrected figure: 1159 minus 5 expired -> 1154 doses; 289 quoted vs 284 billed",
+      "one digit apart: 1159 vs 1154; 289 vs 284",
+      "target next to result: 420 patient target vs 386 pre-registered",
+      "percentage next to count: 92 percent vs 386; 74 percent online vs 101 to verify",
+      "last year next to this year: 348 vs 386 patients; 55 vs 60 passes"
+    ]
+  },
+  {
+    "id": "G7-06",
+    "facts": {
+      "active_cafe_accounts": 32,
+      "delivered_sourdough_loaves": 5412,
+      "unsold_items_donated": 63,
+      "van_two_delivery_miles": 1294,
+      "spiral_mixer_invoice_dollars": 4725,
+      "same_afternoon_closed_questions": 17
+    },
+    "traps": [
+      "corrected figure: 5418 minus 6 test boules -> 5412 loaves; 4729 draft vs 4725 invoice",
+      "one digit apart: 5418 vs 5412; 4729 vs 4725",
+      "target next to result: 35 account target vs 32 actual; 1350 mile target vs 1294 actual",
+      "percentage next to count: 91 percent vs 32 accounts; 4 percent waste vs 63 items",
+      "last year next to this year: 27 vs 32 accounts; 4905 vs 5412 loaves; 98 vs 63 unsold"
+    ]
+  },
+  {
+    "id": "G7-07",
+    "facts": {
+      "total_duration_minutes": 88,
+      "distinct_failed_requests": 2318,
+      "affected_customer_accounts": 462,
+      "stalled_worker_queues_drained": 12,
+      "manual_invoice_checks": 138,
+      "peak_query_latency_ms": 5047
+    },
+    "traps": [
+      "corrected figure: 2314 deduplicated to 2318 requests; 5041 corrected to 5047 ms",
+      "one digit apart: 2314 vs 2318; 5041 vs 5047",
+      "target next to result: 60 min SLA target vs 88 min duration",
+      "percentage next to count: 17 percent error rate; 6 percent vs 462 accounts; 100 percent vs 8 shards",
+      "last year next to this year: 3190 last year vs 2318 this event"
+    ]
+  },
+  {
+    "id": "G7-08",
+    "facts": {
+      "calibrated_condensate_gallons": 816,
+      "backup_cooling_minutes": 53,
+      "batches_checked_by_qa": 9,
+      "peak_power_draw_kw": 624,
+      "procurement_actuator_units": 3875,
+      "followup_audit_days": 21
+    },
+    "traps": [
+      "corrected figure: 812 log vs 816 calibrated meter; 3871 typo vs 3875 procurement",
+      "one digit apart: 812 vs 816; 3871 vs 3875",
+      "target next to result: 44 target vs 49 actual; 590 kW target vs 624 kW spike",
+      "percentage next to count: 15 percent hold vs 9 batches",
+      "last year next to this year: 1045 gallons last year vs 816 this fault"
+    ]
+  },
+  {
+    "id": "G7-09",
+    "facts": {
+      "branches_with_packet_drops": 21,
+      "peak_minute_dropped_packets": 4097,
+      "fusion_sleeves_brought": 16,
+      "trunk_restoration_minutes": 146,
+      "final_repair_billing_dollars": 8438,
+      "secondary_path_latency_ms": 68
+    },
+    "traps": [
+      "corrected figure: 4092 bulletin vs 4097 router counter; 8430 estimate vs 8438 final billing",
+      "one digit apart: 4092 vs 4097; 8430 vs 8438",
+      "target next to result: 180 min target vs 146 min actual; 22 ms baseline vs 68 ms peak",
+      "percentage next to count: 89 percent online vs 21 dropped sites; 99 percent vs 1200 probes",
+      "last year next to this year: 34 branches last year vs 21 this incident"
+    ]
+  },
+  {
+    "id": "G7-10",
+    "facts": {
+      "district_north_this_year": 3588,
+      "district_north_writeoff_units": 72,
+      "district_south_corrected_units": 2249,
+      "district_east_damaged_cartons": 39,
+      "district_west_audited_units": 4215,
+      "reconciled_grand_total_units": 11856
+    },
+    "traps": [
+      "corrected figure: 2243 draft vs 2249 corrected; 11852 superseded vs 11856 reconciled",
+      "one digit apart: 2243 vs 2249; 11852 vs 11856",
+      "target next to result: 3500 vs 3588; 2340 vs 2249; 4300 vs 4215",
+      "percentage next to count: 2 percent vs 72 write-offs; 96 percent vs 2249; 98 percent vs 4215",
+      "last year next to this year: 3420 vs 3588; 2190 vs 2249; 3860 vs 4215"
+    ]
+  },
+  {
+    "id": "G7-11",
+    "facts": {
+      "electric_vans_trips_this_year": 468,
+      "hybrid_sedans_corrected_trips": 1287,
+      "compact_pickups_idle_alerts": 18,
+      "heavy_trucks_biodiesel_gallons": 4820,
+      "total_maintenance_hours": 312,
+      "verified_fleet_mileage": 51209
+    },
+    "traps": [
+      "corrected figure: 1281 export vs 1287 patch; 51203 listed vs 51209 verified",
+      "one digit apart: 1281 vs 1287; 51203 vs 51209",
+      "target next to result: 500 trip target vs 468 actual; 8900 budget vs 8460 actual",
+      "percentage next to count: 94 percent vs 468; 99 percent vs 26 plugs",
+      "last year next to this year: 410 vs 468; 1205 vs 1287; 347 vs 312 hours"
+    ]
+  },
+  {
+    "id": "G7-12",
+    "facts": {
+      "starter_tier_tickets_this_year": 1018,
+      "starter_followup_tickets": 163,
+      "enterprise_resolved_escalations": 611,
+      "median_first_response_minutes": 39,
+      "verified_defects_count": 47,
+      "finalized_combined_tickets": 4079
+    },
+    "traps": [
+      "corrected figure: 614 preview vs 611 deduplicated; 4082 drafted vs 4079 adjusted",
+      "one digit apart: 614 vs 611; 4082 vs 4079",
+      "target next to result: 2300 forecast vs 2450 actual; 45 min target vs 39 min actual",
+      "percentage next to count: 84 percent vs 163 follow-ups; 91 percent satisfaction",
+      "last year next to this year: 940 vs 1018; 589 vs 611; 52 vs 39 minutes"
+    ]
+  },
+  {
+    "id": "G7-13",
+    "facts": {
+      "closed_orders_this_month": 428,
+      "locked_revenue_dollars": 68416,
+      "tents_sold_count": 146,
+      "clearance_sleeping_bags": 64,
+      "qualified_demo_leads": 118,
+      "crm_loyalty_points": 1738
+    },
+    "traps": [
+      "corrected figure: 68410 ticker vs 68416 locked; 1732 slide vs 1738 CRM",
+      "one digit apart: 68410 vs 68416; 1732 vs 1738",
+      "target next to result: 400 target vs 428 closed; 230 forecast vs 215 sold; 3200 vs 2940",
+      "percentage next to count: 107 percent vs 428; 34 percent vs 146 tents; 5 percent vs 23 returns",
+      "last year next to this year: 382 vs 428 orders; 148 vs 159 AOV; 6 vs 9 dealers"
+    ]
+  },
+  {
+    "id": "G7-14",
+    "facts": {
+      "major_appliances_sold": 316,
+      "protection_plan_buyers": 129,
+      "rebate_form_dishwashers": 98,
+      "rescheduled_delivery_windows": 14,
+      "verified_installer_miles": 6309,
+      "old_refrigerators_recycled": 165
+    },
+    "traps": [
+      "corrected figure: 93 morning tally vs 98 final; 6304 roll-up vs 6309 GPS",
+      "one digit apart: 93 vs 98; 6304 vs 6309",
+      "target next to result: 330 target vs 316 sold; 7200 goal vs 7640 recovered",
+      "percentage next to count: 95 percent vs 316; 41 percent vs 129; 92 percent vs 176",
+      "last year next to this year: 291 vs 316 units; 2260 vs 1825 rebates"
+    ]
+  },
+  {
+    "id": "G7-15",
+    "facts": {
+      "online_shipments_this_year": 2640,
+      "holiday_planner_bundles": 824,
+      "audited_spiral_notebooks": 14326,
+      "new_wholesale_buyers": 28,
+      "cover_misprint_exchanges": 51,
+      "final_booth_rental_dollars": 2198
+    },
+    "traps": [
+      "corrected figure: 14320 sheet vs 14326 bill of lading; 2192 draft vs 2198 receipt",
+      "one digit apart: 14320 vs 14326; 2192 vs 2198",
+      "target next to result: 2750 target vs 2640 actual; 75 ceiling vs 51 exchanges",
+      "percentage next to count: 29 percent vs 824; 19 percent vs 28 buyers",
+      "last year next to this year: 2415 vs 2640; 54 vs 67 stores; 36900 vs 41850 profit"
+    ]
+  },
+  {
+    "id": "G7-16",
+    "facts": {
+      "coupons_passing_voltage_gate": 19,
+      "confirmed_soak_runtime_minutes": 1448,
+      "delamination_coupons_count": 5,
+      "peak_retention_force_newtons": 86,
+      "coupon_eleven_impedance_mohm": 3269,
+      "total_micro_scratches": 73
+    },
+    "traps": [
+      "corrected figure: 1442 whiteboard vs 1448 controller log; 3264 typed vs 3269 raw CSV",
+      "one digit apart: 1442 vs 1448; 3264 vs 3269",
+      "target next to result: 18 percent target vs 17 percent actual; 74 N min vs 86 N peak",
+      "percentage next to count: 21 percent vs 5 coupons",
+      "last year next to this year: 94 scratches last year vs 73 this year"
+    ]
+  },
+  {
+    "id": "G7-17",
+    "facts": {
+      "total_sensor_intervals": 360,
+      "run_four_yield_ml": 9046,
+      "cartridges_passed_leak_test": 14,
+      "outlet_dissolved_solids_ppm": 38,
+      "settled_dry_filter_grams": 613,
+      "pump_continuous_hours": 29
+    },
+    "traps": [
+      "corrected figure: 9042 entered vs 9046 scale printout; 617 drafted vs 613 settled",
+      "one digit apart: 9042 vs 9046; 617 vs 613",
+      "target next to result: 50 ppm purity target vs 38 ppm outlet",
+      "percentage next to count: 75 percent capacity; 98 percent vs 60 grab samples",
+      "last year next to this year: 8310 ml last year vs 9046 ml this run"
+    ]
+  },
+  {
+    "id": "G7-18",
+    "facts": {
+      "wall_panels_evaluated": 12,
+      "panel_g_decay_ms": 746,
+      "adhesive_tests_passed": 31,
+      "average_foam_density": 28,
+      "verified_total_sample_grams": 5369,
+      "spray_used_ml": 430
+    },
+    "traps": [
+      "corrected figure: 743 monitor vs 746 waveform; 5362 summed vs 5369 platform scale",
+      "one digit apart: 743 vs 746; 5362 vs 5369",
+      "target next to result: 82 percent target vs 86 percent composite; 30 spec vs 28 actual",
+      "percentage next to count: 46 percent humidity vs 3 sweeps",
+      "last year next to this year: 74 percent last year vs 86 percent this year"
+    ]
+  },
+  {
+    "id": "G7-19",
+    "facts": {
+      "verified_readathon_minutes": 4286,
+      "book_fair_dollars": 1560,
+      "families_signed_guestbook": 214,
+      "open_conference_slots": 31,
+      "lost_found_coats": 27,
+      "enrolled_students_count": 458
+    },
+    "traps": [
+      "corrected figure: 4281 Tuesday vs 4286 verified; 15 min draft vs 12 min final",
+      "one digit apart: 4281 vs 4286",
+      "target next to result: 4000 goal vs 4286 minutes; 40 volunteers vs 33 confirmed",
+      "percentage next to count: 62 percent vs 214 families; 95 percent vs 458 students",
+      "last year next to this year: 3790 vs 4286 minutes; 442 vs 458 students"
+    ]
+  },
+  {
+    "id": "G7-20",
+    "facts": {
+      "reserved_concert_tickets": 342,
+      "corrected_robotics_score": 1766,
+      "apple_cups_bought": 512,
+      "winter_jackets_donated": 84,
+      "yearbook_portal_photos": 1098,
+      "ceramic_bowls_fired": 96
+    },
+    "traps": [
+      "corrected figure: 1761 scoreboard vs 1766 corrected; 1094 newsletter vs 1098 portal",
+      "one digit apart: 1761 vs 1766; 1094 vs 1098",
+      "target next to result: 450 apple target vs 512 bought",
+      "percentage next to count: 90 percent capacity vs 342 reserved",
+      "last year next to this year: 315 vs 342 seats; 67 vs 84 jackets"
+    ]
+  },
+  {
+    "id": "G7-21",
+    "facts": {
+      "science_fair_projects": 124,
+      "engineering_builds_count": 37,
+      "play_ticket_presales": 476,
+      "confirmed_fundraiser_dollars": 2478,
+      "overdue_books_this_semester": 64,
+      "sports_forms_due_days": 19
+    },
+    "traps": [
+      "corrected figure: 2474 poster vs 2478 confirmed; 29 days draft vs 19 days corrected",
+      "one digit apart: 2474 vs 2478",
+      "target next to result: 110 target vs 124 projects",
+      "percentage next to count: 85 percent vs 476 seats; 18 percent drop vs 64 overdue",
+      "last year next to this year: 108 vs 124 projects; 92 vs 64 overdue"
+    ]
+  },
+  {
+    "id": "G7-22",
+    "facts": {
+      "final_authorized_total_dollars": 1148,
+      "system_pressure_psi": 132,
+      "total_labor_minutes": 380,
+      "daily_runtime_after_repair_hours": 9,
+      "diagnostic_lifetime_hours": 16427,
+      "followup_inspection_days": 30
+    },
+    "traps": [
+      "corrected figure: 1142 initial vs 1148 authorized; 16420 sticker vs 16427 diagnostic",
+      "one digit apart: 1142 vs 1148; 16420 vs 16427",
+      "target next to result: 71 target vs 78 actual",
+      "percentage next to count: 14 percent efficiency gain vs 9 hours runtime",
+      "last year next to this year: 125 psi last year vs 132 psi now"
+    ]
+  },
+  {
+    "id": "G7-23",
+    "facts": {
+      "banners_printed_in_week": 320,
+      "confirmed_linear_inches": 54918,
+      "tuned_line_alignment_microns": 14,
+      "final_repair_cost_dollars": 678,
+      "active_bench_work_minutes": 165,
+      "workmanship_guarantee_days": 60
+    },
+    "traps": [
+      "corrected figure: 54912 counter vs 54918 EEPROM; 672 draft vs 678 final",
+      "one digit apart: 54912 vs 54918; 672 vs 678",
+      "target next to result: 20 micron target vs 14 microns actual; 750 cap vs 678 cost",
+      "percentage next to count: 78 percent span; 96 percent vs 25 sheets",
+      "last year next to this year: 19 microns last year vs 14 microns now"
+    ]
+  },
+  {
+    "id": "G7-24",
+    "facts": {
+      "battery_load_test_amps": 340,
+      "finalized_ticket_dollars": 836,
+      "verified_odometer_miles": 74108,
+      "shop_labor_minutes": 210,
+      "warning_codes_at_arrival": 17,
+      "alternator_warranty_months": 12
+    },
+    "traps": [
+      "corrected figure: 831 initial quote vs 836 finalized; 74102 intake vs 74108 dash photo",
+      "one digit apart: 831 vs 836; 74102 vs 74108",
+      "target next to result: 650 amp target vs 340 measured",
+      "percentage next to count: 100 percent load vs 3 remaining codes",
+      "last year next to this year: 590 amps last year vs 340 amps now"
+    ]
+  }
+]

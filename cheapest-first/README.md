@@ -46,4 +46,4 @@ An agent with a shell needs a third: **cut it off from the answer, then read wha
 - A hidden test told us when to move up. Most real work doesn't come with one, and without a good check this doesn't work.
 - The tests stay private so I can keep using them. The scores, timings and the script that builds the table are here.
 
-Run it: `python3 ladder.py`
+Run it: `python3 ladder.py`. Every score on this page, task by task, is in `table.json`, including the agents.

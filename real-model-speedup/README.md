@@ -26,7 +26,7 @@ Does the newer build with the graphics split slow down short chores? Same model 
 | new setup | 39/40 | 458 |
 | old setup, last | 39/40 | 531 |
 
-No slowdown seen. The first run overlapped other work on the laptop, so compare against 531: about 14% faster. Two runs per setup, one model. The setups differ in program version as well as the graphics split, so this does not say which caused it. An earlier run on short chores (`gpu-split/`) saved no time, with another job using the processor. Raw lines: `short-task-check.txt`.
+No slowdown seen. The first run overlapped other work on the laptop, so compare against 531: about 14% faster. Two runs per setup, one model. The setups differ in program version as well as the graphics split, so this does not say which caused it. An earlier run on short chores (`gpu-split/`) saved no time, with another job using the processor. Raw lines: `short-task-check.txt`, and every chore in `short-chores/rows.jsonl`.
 
 ## Model file format: Q4_0 against Q4_K_M (added later)
 
@@ -39,7 +39,7 @@ Same program and graphics split, both orders.
 | 40 short chores, passed | 39 | 38 |
 | 40 short chores, total seconds | 434 | 483 |
 
-Q4_0 read long documents faster (about 9 to 12% less total time) but was slower and one task worse on short chores. The chores ran once each. Not switched. The verbose load log did not show which repacked CPU routines were used, so that question stays open.
+Q4_0 read long documents faster (about 9 to 12% less total time) but was slower and one task worse on short chores. The chores ran once each. Not switched. The verbose load log did not show which repacked CPU routines were used, so that question stays open. Raw: `short-chores/`.
 
 ## Four more models, both ways (December 27, 2026)
 
@@ -52,9 +52,10 @@ Same laptop (Intel N100, 16 GB, 4 threads). Usual build: llama.cpp b9940, proces
 | VibeThinker-3B | 65.7 s | 25.0 s | 2.6 times | 5.8 | 4.8 | 1.2 |
 | Qwen3.5-9B | 174.9 s | 58.2 s | 3.0 times | 2.9 | 2.0 | 0.9 |
 
-- **Reading was 2.6 to 3 times faster. Writing was 13 to 28% slower.** An earlier cool-laptop test showed writing unchanged, so don't assume that.
+- **Reading was 2.6 to 3 times faster. Writing was 13 to 31% slower.** An earlier cool-laptop test showed writing unchanged, so don't assume that.
+- **This is speed only.** Each text hid a door code and asked for it. Answers were capped at 40 tokens, and 15 of the 32 ended without the code: 14 were still thinking when the cap hit, and one said the code wasn't there. That's all 8 from VibeThinker, 6 from LFM2.5 and 1 from SmolLM3. It was 8 with the usual engine and 7 with the graphics one.
 - **It wins unless the answer is about as long as the text you put in.** The last column is where they tie.
-- I played back 26 real past requests from these models' logs at the measured speeds. All 26 would finish sooner: 379 minutes becomes 222. That's a calculation, not a re-run.
+- I played back 26 real past requests from these models' logs at the measured speeds. All 26 would finish sooner: 378 minutes becomes 221. That's a calculation, not a re-run. The lengths are in `playback-requests.jsonl`; the requests themselves are private.
 - The two setups differ in program version as well as the graphics chip, so this doesn't say which part did the work.
 - Two rounds per setup. One writing speed for VibeThinker was far off (1.4 tokens a second, against 4.1 to 5.6). It's in the data.
 

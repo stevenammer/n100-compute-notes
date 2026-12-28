@@ -23,6 +23,6 @@ I counted about a month of my own Claude Code logs, up to December 26, 2026:
 - A source that keeps failing wakes you with `BROKEN`, instead of looking like "nothing new".
 - One broken source doesn't hide news from another.
 
-Python standard library only. Tests: `python3 -m pytest test_wake.py` (8 pass).
+Python standard library only. Tests: `pip install pytest`, then `python3 -m pytest test_wake.py` (8 pass).
 
 **Limits.** One person's logs. "Two tool calls or fewer" is my stand-in for "found nothing"; I didn't read all 862. Cached tokens are much cheaper than fresh ones, so 224 million is not 224 million at full price. I haven't yet measured a month with the watcher on. The idea isn't new: it is a file watcher for agents.

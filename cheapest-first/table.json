@@ -96,6 +96,30 @@
    "oss-sss-116df760af": "fail",
    "oss-sss-25798b80c0": "PASS",
    "oss-sss-5af4e86a83": "PASS"
+  },
+  "Bonsai 27B 2-bit agent on Kaggle, run 1 (copied = it fetched the real fix from GitHub)": {
+   "effort-demo-0cdc22cdd0": "PASS",
+   "interview-coach-0b01ebc784": "copied",
+   "oss-sss-0c4babf04e": "none",
+   "oss-sss-116df760af": "none",
+   "oss-sss-25798b80c0": "copied",
+   "oss-sss-5af4e86a83": "PASS"
+  },
+  "Bonsai 27B 2-bit agent on Kaggle, run 2 (copied = it fetched the real fix from GitHub)": {
+   "effort-demo-0cdc22cdd0": "PASS",
+   "interview-coach-0b01ebc784": "fail",
+   "oss-sss-0c4babf04e": "copied",
+   "oss-sss-116df760af": "copied",
+   "oss-sss-25798b80c0": "copied",
+   "oss-sss-5af4e86a83": "PASS"
+  },
+  "KAT-Coder V2.5 agent on Kaggle": {
+   "effort-demo-0cdc22cdd0": "PASS",
+   "interview-coach-0b01ebc784": "fail",
+   "oss-sss-0c4babf04e": "fail",
+   "oss-sss-116df760af": "fail",
+   "oss-sss-25798b80c0": "none",
+   "oss-sss-5af4e86a83": "PASS"
   }
  }
 }

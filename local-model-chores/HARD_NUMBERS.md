@@ -16,3 +16,5 @@
 - LFM2.5 returned empty text and hit the length limit all 24 times when asked for all six. That's a limit of this setup, not a fair score.
 - Times are the middle value per report on Kaggle, not on a laptop.
 - One run each. The top models are too close to rank.
+
+Raw: `hard-numbers/` has the 24 made-up reports, the answer key, every reply and the script (`hard.py`, made for Kaggle).

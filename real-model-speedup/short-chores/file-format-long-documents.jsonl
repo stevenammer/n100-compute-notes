@@ -1,0 +1,8 @@
+{"format": "Q4_K_M", "order": "forward", "read_tokens": 1615, "read_s": 59.7, "write_tokens": 120, "write_s": 27.2, "total_s": 86.9}
+{"format": "Q4_K_M", "order": "forward", "read_tokens": 2499, "read_s": 102.7, "write_tokens": 120, "write_s": 34.5, "total_s": 137.2}
+{"format": "Q4_K_M", "order": "reverse", "read_tokens": 1615, "read_s": 59.6, "write_tokens": 120, "write_s": 26.7, "total_s": 86.3}
+{"format": "Q4_K_M", "order": "reverse", "read_tokens": 2499, "read_s": 102.3, "write_tokens": 120, "write_s": 33.5, "total_s": 135.7}
+{"format": "Q4_0", "order": "forward", "read_tokens": 1615, "read_s": 51.4, "write_tokens": 120, "write_s": 26.7, "total_s": 78.1}
+{"format": "Q4_0", "order": "forward", "read_tokens": 2499, "read_s": 89.7, "write_tokens": 120, "write_s": 31.3, "total_s": 121.0}
+{"format": "Q4_0", "order": "reverse", "read_tokens": 1615, "read_s": 51.7, "write_tokens": 120, "write_s": 27.2, "total_s": 78.9}
+{"format": "Q4_0", "order": "reverse", "read_tokens": 2499, "read_s": 89.6, "write_tokens": 120, "write_s": 32.0, "total_s": 121.6}

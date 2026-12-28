@@ -1,0 +1,314 @@
+[
+  {
+    "id": "G7-01",
+    "style": "meeting notes",
+    "text": "Cedar Ridge Library Expansion Committee, Weekly Meeting Notes, Thursday morning. Attendance was 14 voting members plus 3 guests from facilities; last year the same spring check-in drew 11 members. Chair opened with the shelving order. The vendor originally quoted 1280 linear feet of oak shelving, then issued a revised confirmation for 1284 linear feet after re-measuring the north alcove. Only that revised length is approved for fabrication, and installation is budgeted at 46 percent of the remaining contingency fund. Next came the patron survey summary. Out of 920 surveys distributed, staff logged 614 completed responses, which is 67 percent participation and beats the committee target of 580 responses. Last year's reading-room survey only reached 541 responses, so the outreach team credited the paper drop-box at the main desk. Circulation forecasts were compared carefully because a typo crept into Tuesday's packet. The packet printed 7113 monthly checkouts for the children's wing, while the reconciled ledger shows 7117 monthly checkouts; that reconciled figure is the official baseline going into summer planning. Adult nonfiction averaged 2890 checkouts against a goal of 3000. Volunteer hours stood at 342 hours this quarter, compared with 319 hours in the same quarter last year, and 18 new teen volunteers completed orientation. Facilities reported the exterior ramp project sits at 92 percent completion with 16 days remaining before inspection. Parking lot striping was deferred until October after the contractor pushed the estimate from 4200 dollars to 4280 dollars. Action items: Maya will confirm the shelving delivery window with the freight desk by Friday, Owen will upload the corrected circulation sheet to the shared binder, and Tessa will draft the open-house flyer. The committee voted 12 to 2 to hold the preview reception on the second Saturday. Total active library cards in the district reached 19450, up from 18720 last year. Meeting adjourned at 10:35 AM after confirming the next session in Room B.",
+    "questions": {
+      "approved_shelving_linear_feet": "How many linear feet of oak shelving are approved for fabrication?",
+      "completed_survey_responses": "How many completed patron survey responses did staff log?",
+      "official_children_monthly_checkouts": "What is the official monthly checkout baseline for the children's wing?",
+      "quarter_volunteer_hours": "How many volunteer hours were logged this quarter?",
+      "days_until_inspection": "How many days remain before the exterior ramp inspection?",
+      "active_library_cards": "How many total active library cards are in the district?"
+    }
+  },
+  {
+    "id": "G7-02",
+    "style": "meeting notes",
+    "text": "Harbor Transit Bus Maintenance Standup, Tuesday Shift Notes. Twelve mechanics attended the morning huddle with the depot supervisor and 2 parts clerks. The fleet currently lists 84 active coaches; last year at this date 79 coaches were active. Overnight inspections flagged brake wear on 9 coaches, which represents 11 percent of the fleet and exceeds our monthly target of no more than 6 coaches out of service. The parts runner initially reported 214 replacement caliper kits in the mezzanine bin, but a physical recount by Priya confirmed 219 kits on the shelf after finding an unlabeled pallet. Use that recounted figure as the live stock number before placing Friday's restock order. Oil filter usage hit 165 filters this month versus 148 filters during the same month last year. Fuel economy across the hybrid route averaged 6 mpg against a route target of 7 mpg; a separate diagnostic spreadsheet accidentally listed 4832 total test miles, whereas the corrected odometer export confirms 4838 total test miles. The depot agreed to lock that corrected mileage into the quarterly warranty packet. Two overhead bay doors remain sluggish, and the contractor scheduled servo replacements in 23 business days. Tire tread checks covered 336 wheels in total, passing 94 percent on first review. Only 37 tires were pulled for retreading, down from 52 last year. Average bay turnaround time dropped from 140 minutes to 118 minutes, beating the leadership target of 125 minutes. Safety notes highlighted zero slip incidents during the past 45 days. A draft roster showed 1620 scheduled driver hours for the weekend shuttle, later adjusted to 1628 hours after adding late-evening airport runs. Before wrapping up, the team agreed to check battery coolant levels on the electric demo buses and keep the west wash bay closed until drainage sensors dry.",
+    "questions": {
+      "active_coaches": "How many active coaches are currently listed in the fleet?",
+      "confirmed_caliper_kits": "How many replacement caliper kits were confirmed on the shelf after the physical recount?",
+      "corrected_test_miles": "How many total test miles were confirmed by the corrected odometer export?",
+      "tires_pulled_for_retreading": "How many tires were pulled for retreading?",
+      "average_bay_turnaround_minutes": "What is the new average bay turnaround time in minutes?",
+      "adjusted_weekend_driver_hours": "How many scheduled driver hours are on the adjusted weekend shuttle roster?"
+    }
+  },
+  {
+    "id": "G7-03",
+    "style": "meeting notes",
+    "text": "Alder Park Community Garden Board Minutes, March Review. Eleven plot captains attended in person and 4 joined by speakerphone. Our treasurer reconciled winter seed dues and corrected one bank entry: the opening balance was first typed as 3405 dollars, then verified against the statement at 3409 dollars. The board approved that verified figure as the official starting balance. Membership renewals sit at 156 active plots out of 180 total beds, equal to 87 percent occupancy; last year at the end of March we only had 141 active plots, and our annual target is 172 occupied beds. Waitlist applications climbed to 29 households, up from 19 last year. Compost bay temperatures were checked across 3 bins, holding steady near 135 degrees after adding dry leaves. The tool shed inventory counted 48 hand trowels, 22 pruning shears, and 17 wheelbarrows; one volunteer initially estimated 43 hand trowels before checking the back crate, so that back-crate count is the final tally. Irrigation repair costs came in at 612 dollars, well under the 750 dollar allowance, after fixing 6 leaking drip junctions along the south fence. Workshop planning covered soil testing and pollinator planting. The April seedling swap expects 95 attendees based on signup cards, compared with 78 attendees last year, and the outreach team printed 250 paper flyers at a cost of 34 dollars. Rain barrel capacity across all 5 roof downspouts totals 1125 gallons. Last year's cisterns held only 875 gallons before the east shed tanks were installed. A typo on the agenda listed 520 pounds of donated produce from last autumn; the food pantry receipt confirmed 526 pounds. Plot captains agreed to keep the north gate locked after dusk and schedule the mulch drop for the third Sunday.",
+    "questions": {
+      "verified_starting_balance_dollars": "What is the verified starting balance in dollars?",
+      "active_renewed_plots": "How many active plots have renewed memberships?",
+      "final_hand_trowel_count": "What is the final tally of hand trowels in the tool shed?",
+      "irrigation_repair_cost_dollars": "How much did irrigation repairs cost in dollars?",
+      "rain_barrel_capacity_gallons": "What is the total rain barrel capacity in gallons across all downspouts?",
+      "food_pantry_donated_pounds": "How many pounds of donated produce did the food pantry receipt confirm?"
+    }
+  },
+  {
+    "id": "G7-04",
+    "style": "email",
+    "text": "Subject: Updated Q3 Packaging Run and Freight Quote. Hi Nora, I wanted to share the final numbers before you sign the supplier purchase order tomorrow. Earlier this morning the warehouse lead emailed that we had 6420 flat cardboard mailers left on Pallet C, but he called back ten minutes ago to correct that count to 6428 mailers after scanning the inner carton. Please plan the print batch using the corrected count as the true on-hand figure. Our production target for the quarter is 8500 shipped kits, and as of Friday we have dispatched 7894 kits, which puts us at 93 percent of the quarterly target. Last year during the exact same week we had shipped only 7310 kits, so operations is running ahead of schedule despite the rain delays. Damage claims remain very low: out of all shipments, 27 boxes arrived crushed in transit, compared with 41 boxes last year. On the freight side, Harbor Line quoted 1840 dollars for two dedicated pallet trucks, while our budget target was 1950 dollars. The fuel surcharge dropped to 8 percent from 12 percent last quarter. Also, ignore the draft sheet that listed 315 shrink-wrap rolls needed; operations only requires 318 rolls to finish the season. We have 4 loading docks available on Wednesday, and carrier dispatch confirmed pickup for 14 pallets between noon and 3 PM. Average order weight rose slightly from 18 pounds to 21 pounds after adding the hardcover catalog. The label printer processed 9120 barcodes without a jam, though we replaced 2 thermal printheads. Let me know if you want the signed pallet manifest attached before the 5 PM cutoff. Best, Carlos, Regional Fulfillment Coordinator.",
+    "questions": {
+      "true_mailers_on_hand": "How many flat cardboard mailers are truly on hand?",
+      "kits_dispatched_so_far": "How many kits have been dispatched as of Friday?",
+      "crushed_boxes_this_year": "How many boxes arrived crushed in transit this year?",
+      "harbor_line_freight_quote_dollars": "How many dollars did Harbor Line quote for two dedicated pallet trucks?",
+      "required_shrink_wrap_rolls": "How many shrink-wrap rolls does operations require to finish the season?",
+      "pickup_pallet_count": "How many pallets did carrier dispatch confirm for pickup?"
+    }
+  },
+  {
+    "id": "G7-05",
+    "style": "email",
+    "text": "Subject: Clinic Flu Shot Inventory and Weekend Staffing. Hello Team, Quick update ahead of Saturday's walk-in clinic at Westside Annex. Pharmacy confirmed a total of 1154 vaccine doses stored across the two monitored refrigerators; an early spreadsheet accidentally entered 1159 doses before removing 5 expired sample vials from the count. Please do not promise more than that remaining total during phone scheduling. Our clinic target is 420 patients for the weekend, and pre-registration has already reached 386 patients, which is 92 percent of our goal. Last year's comparable Saturday brought in 348 patients total. We have 6 licensed nurses and 3 check-in clerks confirmed, plus 2 backup volunteers on call in case morning lines spill into the lobby. Cold-chain loggers recorded zero excursions over the past 18 days, holding steady at 39 degrees inside both units. For paperwork, print 500 consent forms and keep 45 extra multilingual packets at Desk A. The billing office noted that 74 percent of pre-registered visitors submitted insurance details online, leaving 101 visitors to verify at arrival. Parking passes are capped at 60 vehicles in the rear lot; last year we issued 55 passes and overflowed onto Oak Street. Supplies delivery from MedCore will arrive at 7 AM with 820 alcohol swabs and 140 adhesive bandages. One small correction on room setup: the signage vendor billed 284 dollars, not 289 dollars as quoted on the preliminary invoice. Please email me by Thursday evening if you need a keycard reset for the side entrance. Thanks, Dr. Hannah Cho.",
+    "questions": {
+      "available_vaccine_doses": "How many vaccine doses are confirmed available in the refrigerators?",
+      "preregistered_patients": "How many patients have pre-registered for the weekend clinic?",
+      "visitors_to_verify_at_arrival": "How many visitors still need insurance details verified at arrival?",
+      "rear_lot_parking_cap": "What is the parking pass cap for vehicles in the rear lot?",
+      "alcohol_swabs_delivery": "How many alcohol swabs are included in the MedCore supplies delivery?",
+      "signage_vendor_billed_dollars": "How many dollars did the signage vendor actually bill?"
+    }
+  },
+  {
+    "id": "G7-06",
+    "style": "email",
+    "text": "Subject: Re: Bakery Wholesale Accounts for May. Hi Sam, Here is the breakdown you requested before our meeting with the flour mill. We supplied 32 active cafe accounts this month, up from 27 active accounts last year. Our annual growth target was 35 accounts, so we are at 91 percent of that goal with four weeks left in spring. Total sourdough loaves baked reached 5412, though please note that the oven log first showed 5418 loaves before we subtracted 6 misshapen test boules that never went out for delivery. Use that net total for the wholesale revenue sheet. Last year in May we baked 4905 loaves. Organic rye flour inventory stands at 880 pounds, which covers roughly 14 baking days at current volume. Waste across all pastries dropped to 4 percent, representing 63 unsold items donated to the shelter, down sharply from 98 unsold items last year. Van 2 logged 1294 delivery miles before its scheduled brake service, compared with our efficiency target of 1350 miles or fewer. The new spiral mixer invoice arrived at 4725 dollars, matching the revised contract after an initial draft mistakenly listed 4729 dollars. Customer service handled 19 billing questions, closing 17 within the same afternoon. We also received 11 requests for gluten-free buns, which I parked for the summer menu review. Please bring the signed vendor sheet and the 3 sample spice blends to Tuesday's taste test. Warm regards, Elena Gomez. Morning route drivers reminded the kitchen that sturdy wax bags held up much better during humid coastal deliveries than plain kraft sleeves. Packaging will switch the weekend pastry line over to vented boxes once the existing carton stack clears out. Please keep notes on any recurring requests from downtown coffee shops so we can review crust texture, early drop windows, and seasonal loaf rotations together before summer ordering locks in.",
+    "questions": {
+      "active_cafe_accounts": "How many active cafe accounts were supplied this month?",
+      "delivered_sourdough_loaves": "How many sourdough loaves belong on the wholesale revenue sheet after removing test boules?",
+      "unsold_items_donated": "How many unsold pastry items were donated to the shelter this year?",
+      "van_two_delivery_miles": "How many delivery miles did Van 2 log before scheduled brake service?",
+      "spiral_mixer_invoice_dollars": "What is the invoice amount in dollars for the new spiral mixer?",
+      "same_afternoon_closed_questions": "How many billing questions were closed within the same afternoon?"
+    }
+  },
+  {
+    "id": "G7-07",
+    "style": "incident log",
+    "text": "Incident Log INC-4092, Regional Billing Portal Slowdown. Severity 2 event opened Friday morning at 08:14 UTC and closed at 09:42 UTC, total duration 88 minutes. The SLA target for Severity 2 recovery is 60 minutes, so this incident exceeded target by 28 minutes. Automated alerts first paged on-call for node worker-04 after error rates spiked to 17 percent. During triage, the dashboard initially reported 2314 failed checkout requests; post-incident log deduplication confirmed 2318 distinct failed requests, making that deduplicated value the authoritative impact count. For comparison, last year's worst billing outage affected 3190 requests. Affected customer accounts numbered 462, representing 6 percent of active subscribers on the morning shift. Database CPU hovered at 94 percent for 19 minutes before ops rolled back release tag 204 and drained 12 stalled worker queues. Support received 73 phone tickets and 149 chat inquiries during the window; only 18 escalations reached tier three. Retry logic successfully replayed 2180 of the failed requests once lock contention cleared, leaving 138 manual invoice checks for finance. A draft postmortem accidentally typed 5041 milliseconds as peak query latency, later corrected from raw telemetry to 5047 milliseconds. Engineering assigned 3 follow-up reliability tasks with due dates within 14 days. No payment data was corrupted, and checksum audits verified 100 percent parity across all 8 shard replicas. Incident commander signed off after confirming normal throughput for 45 consecutive minutes. Post-incident review confirmed that runbook instructions for draining stalled workers worked reliably once the on-call engineer located the correct dashboard tab. Follow-up documentation will clarify the escalation path between database operations and customer support so phone agents receive plain-language status notes sooner during partial degradations. Leadership thanked both teams for calm handoffs, thorough checksum verification, and transparent customer messaging throughout the recovery window without making premature promises before metrics stabilized.",
+    "questions": {
+      "total_duration_minutes": "What was the total duration of the incident in minutes?",
+      "distinct_failed_requests": "What is the authoritative count of distinct failed checkout requests?",
+      "affected_customer_accounts": "How many customer accounts were affected during the slowdown?",
+      "stalled_worker_queues_drained": "How many stalled worker queues were drained during recovery?",
+      "manual_invoice_checks": "How many manual invoice checks remained for finance after replays?",
+      "peak_query_latency_ms": "What was the corrected peak query latency in milliseconds from raw telemetry?"
+    }
+  },
+  {
+    "id": "G7-08",
+    "style": "incident log",
+    "text": "Incident Log INC-4105, North Plant Water Chiller Fault. Triggered at 13:20 local time when loop pressure fell below the minimum threshold of 38 psi. Backup pumps engaged automatically after 4 seconds, keeping line temperature near 48 degrees instead of the target 44 degrees. The shift log initially recorded 812 gallons of condensate diverted to the catch tank, but the calibrated flow meter readout showed 816 gallons. Engineering approved that calibrated volume for the environmental ledger. Last year's chiller seal failure diverted 1045 gallons before containment closed. Operations ran on backup cooling for 53 minutes while technicians replaced 2 cracked valve gaskets and inspected 7 pressure sensors. Sixty-four batches were active on the floor; 15 percent required temporary hold testing, which came out to 9 batches checked by QA. Every held batch passed inspection after a 35 minute delay, resulting in zero scrapped units. Power draw spiked temporarily to 624 kilowatts, above the plant target of 580 kilowatts, before settling back to 540 kilowatts. Maintenance flagged one typo in the parts ticket: the replacement actuator serial batch was noted as 3871 units ordered plant-wide this decade, whereas the procurement record lists 3875 units. Response staffing included 5 facility techs, 2 safety leads, and 1 external vendor engineer called on standby. The incident stayed contained to Wing C, and normal pressure resumed at 14:13 without customer shipping delays. Follow-up audit scheduled in 21 days. Shift supervisors noted that clear valve labeling inside Wing C shortened diagnosis time and prevented unnecessary shutdowns on adjacent production lines. Facilities will add laminated pressure-gauge reference cards next to the backup pump manifold and schedule routine gasket inspections ahead of warmer weather. Operators should continue logging minor vibration changes at shift handoff rather than waiting for an audible alarm, helping maintenance replace worn seals during planned weekend downtime instead of active runs.",
+    "questions": {
+      "calibrated_condensate_gallons": "How many gallons of condensate were diverted according to the calibrated flow meter?",
+      "backup_cooling_minutes": "How many minutes did operations run on backup cooling?",
+      "batches_checked_by_qa": "How many batches required temporary hold testing and were checked by QA?",
+      "peak_power_draw_kw": "What was the temporary peak power draw in kilowatts?",
+      "procurement_actuator_units": "How many units are listed on the procurement record for the actuator batch?",
+      "followup_audit_days": "In how many days is the follow-up audit scheduled?"
+    }
+  },
+  {
+    "id": "G7-09",
+    "style": "incident log",
+    "text": "Incident Log INC-4119, Fiber Cut Near East Depot. Network operations detected link loss on Trunk B at 04:07 local time after a utility crew struck an underground conduit. Automatic failover routed traffic to Trunk A inside 11 seconds, keeping 89 percent of branch offices online. Out of 190 total branch sites, 21 experienced intermittent packet drops during the morning surge. An early morning bulletin reported 4092 dropped voice packets during the peak minute, later corrected by core router counters to 4097 dropped voice packets. Use that router figure as the peak-minute packet loss count. Last year's winter fiber cut knocked 34 branches offline for over two hours, so failover tuning paid off. Splicing contractors arrived at 05:30 with 400 feet of armored replacement cable and 16 fusion sleeves. Service on Trunk B was fully restored after 146 minutes, beating the major-cut recovery target of 180 minutes. Emergency dispatch logged 28 caller alerts from regional managers, though only 4 required manual router resets. Repair billing was estimated initially at 8430 dollars before final crew hours came in at 8438 dollars. Latency across the secondary path averaged 68 milliseconds against a normal baseline of 22 milliseconds. Operations verified 99 percent packet delivery across 1200 synthetic ping probes before closing the ticket. Root cause confirmed as unmarked shallow trenching; permit review filed with the city utility office. Regional network leads praised the automated failover tuning completed earlier this season because essential dispatch terminals stayed reachable while contractors dug out the damaged conduit. Before closing the municipal utility ticket, field engineers requested updated underground locate markings along the entire east approach road and reminded local excavation vendors to confirm buried fiber depth prior to trenching. Dispatch will archive the core router packet traces inside the quarterly resilience binder for future training exercises with newer night-shift operators.",
+    "questions": {
+      "branches_with_packet_drops": "How many branch sites experienced intermittent packet drops?",
+      "peak_minute_dropped_packets": "What is the corrected peak-minute dropped voice packet count from core router counters?",
+      "fusion_sleeves_brought": "How many fusion sleeves did splicing contractors bring?",
+      "trunk_restoration_minutes": "How many minutes did it take to fully restore Trunk B?",
+      "final_repair_billing_dollars": "What was the final repair billing amount in dollars?",
+      "secondary_path_latency_ms": "What was the average latency in milliseconds across the secondary path?"
+    }
+  },
+  {
+    "id": "G7-10",
+    "style": "table turned into prose",
+    "text": "Summary of the Q2 Regional Warehouse Inventory Table, converted from the four-column audit sheet. For District North, SKU boxes totaled 3420 last year and reached 3588 this year, beating the target of 3500; shrinkage was 2 percent, meaning 72 units required write-off after moisture inspection. District South carried 2190 units last year; the draft table printed 2243 units for this year, but an updated cycle count corrected District South to 2249 units, which represents 96 percent of its 2340 target. District East held 1765 units last year and 1804 this year, with 39 damaged cartons logged by receiving. District West started the quarter at 4110 units; the final audited row confirms 4215 units on hand, well ahead of last year's 3860 units and meeting 98 percent of its 4300 goal. Across all four districts, pallet jack maintenance totaled 615 dollars compared with a quarterly allowance of 700 dollars. Cross-docking turnaround stood at 34 hours for expedited loads, slightly slower than the 30 hour target. The final footnote replaces a superseded value of 11852 grand total units with the reconciled grand total of 11856 units across the network. Inspectors completed 16 unannounced spot checks over 13 weeks, noting clean aisles and legible bin tags in every bay. No shipments missed carrier departure cutoffs during the audit period. Receiving clerks across all four districts reported that clearer staging lanes reduced forklift congestion during peak morning arrivals and helped auditors verify bin labels without halting outbound picking. District managers requested a brief refresher note on logging moisture-related damage separately from carrier handling scuffs so quarterly purchasing reviews reflect accurate root causes. Any remaining seasonal overflow pallets will rotate into the dry mezzanine rack once spring fixtures clear out ahead of the summer intake cycle, keeping dock doors uncluttered and easy to sweep each evening.",
+    "questions": {
+      "district_north_this_year": "How many SKU boxes did District North reach this year?",
+      "district_north_writeoff_units": "How many units required write-off in District North after moisture inspection?",
+      "district_south_corrected_units": "What is the corrected unit count for District South this year?",
+      "district_east_damaged_cartons": "How many damaged cartons were logged in District East?",
+      "district_west_audited_units": "What is the final audited unit count for District West?",
+      "reconciled_grand_total_units": "What is the reconciled grand total of units across the network?"
+    }
+  },
+  {
+    "id": "G7-11",
+    "style": "table turned into prose",
+    "text": "Narrative Export of the Municipal Fleet Energy Table covering four vehicle groups. Electric vans averaged 410 monthly trips last year and moved up to 468 monthly trips this year, which represents 94 percent of the city target of 500 trips. Hybrid sedans recorded 1205 trips last year; an initial export mistakenly printed 1281 trips for this year, then the telematics patch corrected Hybrid sedans to 1287 trips. Compact pickups totaled 734 trips this year versus 760 trips last year, with 18 idle-time alerts flagged by dispatch. Heavy service trucks ran 295 trips against a cap of 310 trips, consuming 4820 gallons of biodiesel during the reporting cycle. Maintenance hours across the table totaled 312 hours, down from 347 hours last year, while parts spending hit 8460 dollars compared with an 8900 dollar budget target. Charging station uptime reached 99 percent across 26 active plugs, leaving 2 stalls offline temporarily for cable replacement. Note from the fleet analyst: total fleet mileage in the bottom row was initially listed as 51203 miles, and later verified from fueling receipts as 51209 miles. Use that verified mileage for the annual sustainability summary. Driver safety coaching covered 44 operators over 6 weeks, with zero backing collisions recorded in the city yard. Fleet supervisors highlighted that consistent telematics check-ins eliminated manual clipboard mismatches between garage bays and city fuel receipts, saving hours of end-of-month reconciliation work. Garage leads asked drivers to report loose charging latch clips immediately so technicians can swap worn connectors during regular overnight parking instead of pulling buses mid-route. The sustainability office plans to pair this narrative summary with operator feedback on cabin heating range, regenerative braking comfort, and morning depot plug layout before finalizing next season's procurement brief for city council.",
+    "questions": {
+      "electric_vans_trips_this_year": "How many monthly trips did electric vans make this year?",
+      "hybrid_sedans_corrected_trips": "How many trips did hybrid sedans record after the telematics correction?",
+      "compact_pickups_idle_alerts": "How many idle-time alerts were flagged for compact pickups?",
+      "heavy_trucks_biodiesel_gallons": "How many gallons of biodiesel did heavy service trucks consume?",
+      "total_maintenance_hours": "What was the total number of maintenance hours across the table?",
+      "verified_fleet_mileage": "What is the verified total fleet mileage from fueling receipts?"
+    }
+  },
+  {
+    "id": "G7-12",
+    "style": "table turned into prose",
+    "text": "Prose Conversion of the Quarterly Support Desk Metrics Table across three product tiers. Starter tier received 940 tickets last year and 1018 tickets this year, with 84 percent resolved on the first reply; the remaining 163 tickets required follow-up emails from specialists. Standard tier handled 2450 tickets against a forecast target of 2300 tickets, and customer satisfaction averaged 91 percent. Enterprise tier originally showed 614 resolved escalations in the preview sheet, but removing duplicate merged tickets corrected the official Enterprise count to 611 resolved escalations. Last year Enterprise logged 589 escalations. Median first-response time across all tiers dropped from 52 minutes last year to 39 minutes this year, beating the target ceiling of 45 minutes. Total billable onboarding sessions reached 274 sessions, generating 38 percent of new-customer survey compliments. Training team headcount grew from 11 coaches to 14 coaches, while software bug filings decreased to 47 verified defects. One summary row requires careful attention: the combined annual ticket total was drafted as 4082 tickets, then adjusted after late night sync to 4079 tickets. Always cite that synced total as the finalized combined figure. Knowledge base authors published 23 updated troubleshooting articles and archived 9 obsolete guides before the quarter closed. Support leads emphasized that deduplicating merged escalations before locking quarterly totals prevented skewed staffing forecasts for the upcoming summer release. Onboarding coaches gathered strong feedback on the updated setup checklist, noting that shorter visual walkthroughs reduced repetitive follow-up questions during the first week after launch. Product managers will meet with technical writers next Tuesday to review common ticket themes, tighten unclear error messages, and refresh outdated screenshots across the public help center so newer customers resolve routine configuration hurdles independently.",
+    "questions": {
+      "starter_tier_tickets_this_year": "How many tickets did the Starter tier receive this year?",
+      "starter_followup_tickets": "How many Starter tier tickets required follow-up emails?",
+      "enterprise_resolved_escalations": "What is the official Enterprise count of resolved escalations after deduplication?",
+      "median_first_response_minutes": "What is the median first-response time in minutes this year?",
+      "verified_defects_count": "How many verified software defects were filed?",
+      "finalized_combined_tickets": "What is the finalized combined ticket total after the late-night sync?"
+    }
+  },
+  {
+    "id": "G7-13",
+    "style": "sales recap",
+    "text": "Midwest Outdoor Gear Monthly Sales Recap, October. Regional reps closed 428 orders this month, surpassing the monthly target of 400 orders and reaching 107 percent of goal. Last year in October the same territory closed 382 orders. Gross merchandise revenue was first flashed on Friday's ticker at 68410 dollars, then adjusted Monday morning after accounting posted a late return credit to 68416 dollars including backorder settlements; use that adjusted sum as the locked revenue figure. Average order value landed at 159 dollars, compared with 148 dollars last year. Insulated tents accounted for 34 percent of revenue, translating to 146 tents sold during the autumn camping rush. Sleeping bags moved 215 units against a forecast target of 230 units, leaving 64 bags on clearance racks. New wholesale dealers onboarded numbered 9 shops, up from 6 shops last year. Returns were recorded on 23 orders, equal to 5 percent of total volume, slightly higher than our 4 percent target cap. Demo-day events across 3 state parks drew 520 visitors, generating 118 qualified leads for the winter ski catalog. A typo on the cover slide printed 1732 loyalty points redeemed per top buyer; the CRM report confirms 1738 points. Sales team travel expenses totaled 2940 dollars, comfortably inside the 3200 dollar allowance. Rep calls averaged 27 contacts per day across the 8-person team before the month closed. Territory reps noted that hands-on tent setup demonstrations drew longer booth conversations than printed spec sheets alone, especially among families preparing for early autumn ridge trips. Store buyers praised the improved shipping cartons for arriving scuff-free despite wet loading docks across northern stops. Looking ahead to winter catalogs, marketing plans to spotlight cold-weather layering kits, waterproof boot care bundles, and clear warranty exchange cards inside every outgoing parcel so repeat shoppers remember seasonal tune-up services before the first heavy snowfall arrives.",
+    "questions": {
+      "closed_orders_this_month": "How many orders did regional reps close this month?",
+      "locked_revenue_dollars": "What is the locked gross merchandise revenue figure in dollars?",
+      "tents_sold_count": "How many insulated tents were sold during the autumn camping rush?",
+      "clearance_sleeping_bags": "How many sleeping bags are left on clearance racks?",
+      "qualified_demo_leads": "How many qualified leads were generated from demo-day events?",
+      "crm_loyalty_points": "How many loyalty points redeemed per top buyer did the CRM report confirm?"
+    }
+  },
+  {
+    "id": "G7-14",
+    "style": "sales recap",
+    "text": "Pinecrest Hardware Quarterly Sales Recap, Appliance Desk. Store associates sold 316 major appliances this quarter, falling just short of the 330 unit target at 95 percent attainment. During the same quarter last year, the department sold 291 units. Extended warranty attachment hit 41 percent, meaning 129 buyers opted into the five-year protection plan. Dishwasher sales led growth with 98 units delivered; the morning tally first read 93 units before counting 5 builder pickups loaded at dusk. Please record that final count in the manufacturer rebate form. Delivery scheduling completed 286 on-time drop-offs and logged 14 rescheduled windows caused by apartment elevator conflicts. Floor model markdowns cleared 22 display stoves, recovering 7640 dollars against a recovery goal of 7200 dollars. Credit card promotional rebates cost the store 1825 dollars, down from 2260 dollars last year. One clerical error appeared on the regional roll-up: total installer miles were entered as 6304 miles, whereas the dispatch GPS log confirmed 6309 miles. Use that GPS distance when reconciling driver fuel stipends. Customer satisfaction cards returned 176 positive ratings out of 192 submissions, giving the desk a 92 percent favorability score. Trade-in recycling hauled away 165 old refrigerators and 84 worn washers at zero landfill fee. Appliance desk staff credited clearer delivery-window confirmation calls for cutting down surprise elevator delays at older downtown apartment buildings. Installers recommended packing extra leveling shims and braided supply hoses on Friday morning trucks to avoid unnecessary return trips during tight weekend schedules. Store leadership plans to feature energy-efficient front-load units and quiet dishwasher models on the front endcap next month, paired with plain-language rebate sheets so homeowners understand warranty coverage, haul-away steps, and basic filter cleaning before leaving the showroom floor.",
+    "questions": {
+      "major_appliances_sold": "How many major appliances did store associates sell this quarter?",
+      "protection_plan_buyers": "How many buyers opted into the five-year protection plan?",
+      "rebate_form_dishwashers": "How many dishwashers should be recorded on the manufacturer rebate form?",
+      "rescheduled_delivery_windows": "How many delivery windows were rescheduled due to elevator conflicts?",
+      "verified_installer_miles": "How many installer miles were confirmed by the dispatch GPS log?",
+      "old_refrigerators_recycled": "How many old refrigerators were hauled away for recycling?"
+    }
+  },
+  {
+    "id": "G7-15",
+    "style": "sales recap",
+    "text": "Riverbend Stationery Annual Channel Sales Recap. Online storefront orders totaled 2640 shipments this year, compared with 2415 shipments last year and a target of 2750 shipments. Holiday planner bundles made up 29 percent of storefront sales, or 824 bundles shipped before December. Retail boutique partners carried our notebooks in 67 stores, up from 54 stores last year. An early distributor sheet reported 14320 spiral notebooks shipped to partner shelves; the audited bill of lading corrected that total to 14326 notebooks. Finance is locking that audited figure into the royalty workbook. Wholesale sample kits mailed to prospective shops numbered 145 packages, converting 28 new buyers at a 19 percent conversion rate. Customer service processed 51 exchanges for misprinted covers, well below the defect ceiling of 75 units. Gross margin improved by 3 percent, lifting net product profit to 41850 dollars. Last year net product profit was 36900 dollars. One invoice check flagged a tiny discrepancy: trade show booth rental was drafted as 2192 dollars, then confirmed on the final venue receipt as 2198 dollars. Remaining warehouse stock includes 390 desk calendars and 615 brass pens carried into January. Wholesale partners remarked that sturdy flat-pack display trays made seasonal restocking much faster inside compact neighborhood bookshops. Fulfillment crews appreciated having pre-printed return address labels tucked into wholesale sample mailers, cutting down back-and-forth emails when busy owners requested follow-up swatches. Moving into spring planning, the design studio is exploring recycled cotton cover stocks, lay-flat sewn bindings, and simpler color palettes that photograph cleanly under warm boutique lighting while keeping parcel weights low enough for affordable regional ground shipping across smaller retail accounts and independent gift shops.",
+    "questions": {
+      "online_shipments_this_year": "How many online storefront orders shipped this year?",
+      "holiday_planner_bundles": "How many holiday planner bundles shipped before December?",
+      "audited_spiral_notebooks": "What is the audited total of spiral notebooks shipped to partner shelves?",
+      "new_wholesale_buyers": "How many new wholesale buyers converted from sample kits?",
+      "cover_misprint_exchanges": "How many exchanges were processed for misprinted covers?",
+      "final_booth_rental_dollars": "What was the final venue receipt amount in dollars for trade show booth rental?"
+    }
+  },
+  {
+    "id": "G7-16",
+    "style": "lab notes",
+    "text": "Solar Cell Bench Test, Lab Notebook Entry 48. Tested 24 silicon test coupons under controlled halogen illumination at 23 degrees ambient temperature. Target conversion efficiency for the batch was 18 percent; Batch B measured an average of 17 percent, with 19 coupons passing the minimum voltage gate. Last year's reference batch achieved 16 percent efficiency across 20 coupons. During thermal soak, chamber runtime was initially scribbled as 1442 minutes on the whiteboard, then confirmed from the controller export log as 1448 minutes. Use that logged duration in the reliability appendix. 5 coupons showed minor edge delamination after humidity cycling, representing 21 percent of the sample group. Solder tab pull tests recorded a peak retention force of 86 newtons against a design minimum of 74 newtons. Bench calibration used reference diode #3, which logged 410 hours since its last NIST check. One transcription error was caught in the resistance column: sheet impedance for Coupon 11 was typed as 3264 milliohms, while the raw multimeter CSV shows 3269 milliohms. Optical inspection counted 73 micro-scratches across all glass covers combined, down from 94 scratches last year. Nitrogen purge flow held at 12 liters per minute for the final 42 minutes of cooling before sealing samples in anti-static bags. Lab reviewers noted that keeping the controller export log directly attached to the digital sample sheet eliminated guesswork when reconciling whiteboard tallies from overnight thermal runs. Future humidity cycles will add a brief optical photo step before sealing coupons so engineers can inspect early edge discoloration under uniform overhead light. Technicians should continue wiping probe tips with lint-free alcohol pads before sheet impedance measurements, store unused solder spools inside dry cabinets, and double-check calibration stickers on shared bench multimeters at the start of every testing week.",
+    "questions": {
+      "coupons_passing_voltage_gate": "How many silicon test coupons passed the minimum voltage gate?",
+      "confirmed_soak_runtime_minutes": "How many minutes of thermal soak runtime were confirmed by the controller log?",
+      "delamination_coupons_count": "How many coupons showed minor edge delamination after humidity cycling?",
+      "peak_retention_force_newtons": "What was the peak retention force in newtons during pull tests?",
+      "coupon_eleven_impedance_mohm": "What is the raw multimeter sheet impedance in milliohms for Coupon 11?",
+      "total_micro_scratches": "How many micro-scratches were counted across all glass covers combined?"
+    }
+  },
+  {
+    "id": "G7-17",
+    "style": "lab notes",
+    "text": "Water Filtration Membrane Trial, Lab Notes Entry 52. Ran 18 test cartridges through simulated hard-water cycles at a target flow rate of 4 liters per minute. Mean observed flow held at 3 liters per minute after fouling set in, representing 75 percent of initial capacity. Turbidity sensor readings were logged every 10 minutes across 360 total intervals. Technician initially entered 9042 milliliters of permeate collected during Run 4; the calibrated scale printout confirmed 9046 milliliters. Record that scale reading as the official Run 4 yield. Last year's polymer blend only yielded 8310 milliliters before requiring backflush. 14 cartridges passed the 24-hour leak test with zero pressure drop, leaving 4 units flagged for gasket replacement. Dissolved solids dropped from 412 ppm at the inlet to 38 ppm at the outlet, beating our purity target of 50 ppm or lower. Chlorine strip verification showed 98 percent removal across 60 grab samples. In the final mass balance, dry filter weight was drafted as 617 grams before the analytical balance settled at 613 grams. Always cite that settled balance reading for dry weight. Pump maintenance noted 29 hours of continuous operation and 2 bearing temperature checks near 112 degrees. Membrane engineers highlighted that gradual fouling followed a predictable pressure curve across the hard-water cycle, making scheduled backflush alerts easier to calibrate without sacrificing outlet clarity. Lab staff recommended rinsing the analytical balance draft shield between dry weight checks so stray mineral dust never nudges delicate readings downward or upward during late-afternoon runs. Before moving to pilot housing tests, the research team will compare gasket compression durability, noise levels near residential kitchen sinks, and quick-twist cartridge swaps suited for everyday maintenance by nontechnical homeowners and facility staff.",
+    "questions": {
+      "total_sensor_intervals": "How many total turbidity sensor intervals were logged?",
+      "run_four_yield_ml": "What is the official Run 4 permeate yield in milliliters?",
+      "cartridges_passed_leak_test": "How many cartridges passed the 24-hour leak test?",
+      "outlet_dissolved_solids_ppm": "What was the outlet dissolved solids reading in ppm?",
+      "settled_dry_filter_grams": "What is the settled dry filter weight in grams?",
+      "pump_continuous_hours": "How many hours of continuous pump operation were noted?"
+    }
+  },
+  {
+    "id": "G7-18",
+    "style": "lab notes",
+    "text": "Acoustic Foam Absorption Test, Lab Notes Entry 61. Evaluated 12 wall panels inside the semi-anechoic chamber using pink noise sweeps from 100 Hz to 4000 Hz. Target absorption coefficient at midrange was 82 percent; the composite foam reached 86 percent, outperforming last year's baseline panel score of 74 percent. Ambient humidity stayed at 46 percent during all 3 calibration sweeps. Reverberation decay time for Panel G was first read off the monitor as 743 milliseconds, then corrected from the exported waveform to 746 milliseconds. Use that waveform value in the spec table. Out of 36 mounting adhesive tests, 31 passed full 48-hour shear holding while 5 peeled slightly at the top corner. Foam sheet density averaged 28 kilograms per cubic meter against a procurement spec of 30. Total material sample weight across the full set was first summed as 5362 grams, later verified on the platform scale at 5369 grams. Record that platform reading for shipping prep. Operator safety logs noted zero dust-exposure alerts across 16 hours of cutting and trimming. Flame-retardant spray coverage used 430 milliliters from Bottle B, leaving 170 milliliters unused for the next cohort. Acoustic specialists observed that mounting brackets seated flush against painted drywall noticeably outperformed foam-edge strips near ceiling corners where warm airflow tends to weaken adhesive curing over time. Shop staff confirmed that clean carbide saw blades left crisp bevels without shedding loose crumbs across the cutting bench. Before publishing final architectural guidance, the team will gather feedback from music teachers, conference center managers, and small studio builders on surface fabric textures, stain wipeability, and lightweight hanging hardware suitable for rental rooms where permanent anchors cannot be drilled into masonry walls.",
+    "questions": {
+      "wall_panels_evaluated": "How many wall panels were evaluated in the semi-anechoic chamber?",
+      "panel_g_decay_ms": "What is the corrected reverberation decay time in milliseconds for Panel G?",
+      "adhesive_tests_passed": "How many mounting adhesive tests passed full 48-hour shear holding?",
+      "average_foam_density": "What was the average foam sheet density in kilograms per cubic meter?",
+      "verified_total_sample_grams": "What is the verified total sample weight in grams for shipping prep?",
+      "spray_used_ml": "How many milliliters of flame-retardant spray were used from Bottle B?"
+    }
+  },
+  {
+    "id": "G7-19",
+    "style": "school newsletter",
+    "text": "Maple Grove Elementary Weekly Family Newsletter, Spring Issue. Happy Friday families! Our annual Read-a-Thon wrapped up yesterday with amazing energy across all 18 classrooms. Students logged a final verified total of 4286 reading minutes; an announcement on Tuesday mistakenly said 4281 minutes before the library added the fifth-grade binder slips. Way to go readers! Last year our school reached 3790 minutes, and this year's goal was 4000 minutes, so we hit 107 percent of target. Book fair sales brought in 1560 dollars for classroom shelves, and 62 percent of families stopped by during evening hours, meaning 214 families signed the guest book. Parent-teacher conference signups are now open for 320 slots; 289 slots are already booked, leaving 31 times still open. Field Day needs 40 parent volunteers, and so far 33 parents have confirmed shirts and shifts. Lost and found currently holds 27 coats, 14 water bottles, and 9 lunch boxes waiting to be claimed outside the office. A quick fix on bus route schedules: Morning Route C will now pick up at Oak Corner 12 minutes earlier, not 15 minutes earlier as printed in the draft flyer. Attendance for the month averaged 95 percent across 458 enrolled students, compared with 442 students last year. Please return signed aquarium trip slips by Wednesday with the 8 dollar admission fee. Cafeteria reminds everyone that pizza Friday serves 340 slices on average, and the garden club planted 45 sunflower cups this morning. Staff and teachers want to thank every family who volunteered shifts, donated gently used jackets, and cheered on young readers throughout a busy spring week. Please send students in sturdy sneakers for outdoor recess while the north lawn dries after morning rain, and check backpack folders nightly for upcoming library return slips. Reminders about summer enrichment workshops, neighborhood crosswalk safety, and updated morning car-line signs will go home inside next Friday's yellow folder alongside permission sheets for the neighborhood garden walk.",
+    "questions": {
+      "verified_readathon_minutes": "How many total verified reading minutes did students log in the Read-a-Thon?",
+      "book_fair_dollars": "How many dollars did book fair sales bring in for classroom shelves?",
+      "families_signed_guestbook": "How many families signed the book fair guest book?",
+      "open_conference_slots": "How many parent-teacher conference slots are still open?",
+      "lost_found_coats": "How many coats are currently waiting in lost and found?",
+      "enrolled_students_count": "How many students are enrolled at Maple Grove Elementary this year?"
+    }
+  },
+  {
+    "id": "G7-20",
+    "style": "school newsletter",
+    "text": "Oakwood Middle School Monthly Bulletin, Family Edition. Welcome to our October update! Band and choir concert seats are nearly full: out of 380 auditorium chairs, 342 tickets have been reserved, which is 90 percent capacity. Last year's autumn concert filled 315 seats. Our robotics club returned from the county qualifier with a corrected robot score of 1766 points; the scoreboard briefly flashed 1761 points before judges added a late bonus ring. Congratulations to all 16 club members who practiced twice a week! In the cafeteria, students bought 512 fresh apple cups this month, beating the wellness target of 450 cups. Coat drive donations reached 84 winter jackets, up from 67 jackets last year, and the counseling team sorted every piece by size. Math tutoring after school serves 58 students each Tuesday and Thursday in Room 204, supported by 7 high-school mentors. A note for families ordering yearbooks: the early-bird price is 26 dollars until November 15, rising to 32 dollars afterward. Last week's newsletter mistakenly listed 1094 photos submitted by parents; the actual yearbook portal count is 1098 photos. Track team sprinters completed 24 relay practice heats, while art classes fired 96 ceramic bowls for the charity dinner. Please check the gym calendar for 3 upcoming home volleyball games and pick up car-line tags from the front desk. Families are warmly invited to arrive early for the evening showcase so visitors have plenty of time to admire hallway ceramic displays and student science posters before auditorium lights dim. Music directors remind performers to bring clean concert shoes, spare reed packs, and labeled music folders inside zip-top pouches. Coaching staff also appreciate parents pulling completely forward along the curb lane during pickup, keeping crosswalk ramps clear for walkers and bikers heading toward the park path after afternoon clubs dismiss for the day.",
+    "questions": {
+      "reserved_concert_tickets": "How many auditorium concert tickets have been reserved?",
+      "corrected_robotics_score": "What was the robotics club's corrected score in points?",
+      "apple_cups_bought": "How many fresh apple cups did students buy this month?",
+      "winter_jackets_donated": "How many winter jackets were donated to the coat drive?",
+      "yearbook_portal_photos": "What is the actual photo count submitted on the yearbook portal?",
+      "ceramic_bowls_fired": "How many ceramic bowls did art classes fire for the charity dinner?"
+    }
+  },
+  {
+    "id": "G7-21",
+    "style": "school newsletter",
+    "text": "Brookside High Activities Digest, Winter Update. Hello parents and caregivers! Science fair registration closed with 124 student projects entered, beating our department target of 110 projects and topping last year's count of 108 projects. Judges will evaluate 48 physics boards, 39 biology displays, and 37 engineering builds during Friday's showcase. Drama club ticket presales for the winter play reached 476 seats, representing 85 percent of the 560 available seats. An earlier poster showed the fundraiser total at 2474 dollars; our treasurer confirmed the real deposit is 2478 dollars after counting cash envelopes. That entire confirmed deposit goes directly toward stage microphones and lighting gels. Library late notices dropped 18 percent this semester, leaving just 64 overdue books checked out to students, compared with 92 last year. Junior class food drive collected 1480 canned goods over 10 school days. Debate team traveled to 2 weekend tournaments with 22 speakers and brought home 14 ribbon awards. Watch out for one minor calendar correction: spring sports physical forms are due in 19 days, not 29 days as drafted on the autumn handbook page. Bus parking rules stay unchanged with 12 stalls reserved on the east curb, and senior portrait proofs arrive on Friday afternoon. Thank you for keeping our school community thriving! Counselors encourage seniors and juniors alike to drop by the media center during lunch for quiet scholarship essay proofreading, r\u00e9sum\u00e9 formatting tips, and mock interview practice ahead of spring deadlines. Activities coordinators also appreciate students returning club display easels and extension cords promptly after Friday events so weekend groups can share the commons without hunting for missing cables. Please check the main office bulletin board for lost eyeglasses, water bottles, and outerwear left behind near the gymnasium bleachers after evening games and dress rehearsals.",
+    "questions": {
+      "science_fair_projects": "How many student projects entered the science fair?",
+      "engineering_builds_count": "How many engineering builds will judges evaluate?",
+      "play_ticket_presales": "How many seats were sold in drama club ticket presales?",
+      "confirmed_fundraiser_dollars": "What is the confirmed fundraiser deposit amount in dollars?",
+      "overdue_books_this_semester": "How many overdue library books remain this semester?",
+      "sports_forms_due_days": "In how many days are spring sports physical forms due?"
+    }
+  },
+  {
+    "id": "G7-22",
+    "style": "repair ticket",
+    "text": "Repair Ticket RT-8841, Rooftop HVAC Unit 3 Compressor Service. Opened Monday after Building B reported supply air hitting 78 degrees against a cooling target of 71 degrees. Technician checked static pressure at 14 points along the main trunk and discovered a clogged filter bank plus a worn contactor. Initial estimate quoted 1142 dollars for parts and labor; once the cracked capacitor was added, the final authorized total became 1148 dollars. Charge that authorized total to maintenance account 402. Refrigerant top-off used 6 pounds of recovery-certified blend, bringing system pressure to 132 psi, compared with 125 psi during last year's tune-up. Total technician labor spanned 380 minutes across two visits, including 45 minutes of roof leak sealing near the curb. Energy efficiency after repair improved by 14 percent, dropping daily compressor runtime from 11 hours to 9 hours. Note on unit hours: the front panel sticker listed 16420 lifetime run hours, while the diagnostic board memory recorded 16427 lifetime run hours. Log that diagnostic memory value in the asset register. Fan belt replacement used 2 matched V-belts and 8 stainless bolts. Follow-up inspection scheduled in 30 days to verify drain pan clearance before peak summer load. Warranty coverage applies for 88 days on both the new contactor and capacitor. Technician recommends replacing the building intake filter bank on a tighter seasonal schedule during heavy pollen months so static pressure across the main trunk stays evenly balanced and compressor coils remain clean. Building operations confirmed cool, steady airflow returned across second-floor conference rooms shortly after the breaker closed, with zero unusual vibration heard from the rooftop curb panel. Photos of the worn contactor points and newly sealed roof flashing were attached inside the facilities archive for review before next summer's preventative maintenance walk-through with regional mechanical contractors.",
+    "questions": {
+      "final_authorized_total_dollars": "What is the final authorized repair total in dollars?",
+      "system_pressure_psi": "What psi did system pressure reach after the refrigerant top-off?",
+      "total_labor_minutes": "How many minutes did total technician labor span across two visits?",
+      "daily_runtime_after_repair_hours": "How many hours of daily compressor runtime remained after the repair?",
+      "diagnostic_lifetime_hours": "How many lifetime run hours were recorded in the diagnostic board memory?",
+      "followup_inspection_days": "In how many days is the follow-up inspection scheduled?"
+    }
+  },
+  {
+    "id": "G7-23",
+    "style": "repair ticket",
+    "text": "Repair Ticket RT-8894, Wide-Format Plotter Carriage Jam. Customer reported streaking and paper skew after printing 320 architectural banners in one week. Diagnostic log showed the encoder strip had ink buildup across 78 percent of its travel span. Service counter first displayed 54912 total linear inches fed; after resetting the sensor and pulling the raw EEPROM, the technician confirmed 54918 total linear inches fed. Use that EEPROM reading on the warranty claim. Replaced 1 frayed carriage belt, 4 pinch rollers, and 2 ink dampers. Calibration target for line alignment is under 20 microns; after tuning, the test print hit 14 microns, beating last year's calibration result of 19 microns. Total repair cost came to 678 dollars, under the pre-approved budget cap of 750 dollars. Wait time for parts was 3 business days, and active bench work took 165 minutes. A preliminary invoice draft listed 672 dollars before tax adjustments finalized the invoice total cleanly. Shop completed 25 verification sheets across bond paper and glossy vinyl, achieving 96 percent color accuracy. Customer picked up the unit at 16:40 with a 60 day workmanship guarantee noted on the receipt. Operator advised the print room staff to wipe dust away from the optical encoder window gently with a dry microfiber cloth each Monday morning and park ink carriages fully inside the cap station whenever long vinyl runs finish late. Customer reviewed both glossy vinyl and matte bond calibration sheets under bright overhead lamps and confirmed sharp horizontal lines with smooth color blends across wide borders. The shop kept spare pinch rollers labeled cleanly inside the back cabinet so future routine swaps require minimal machine downtime during peak architectural deadline weeks and client presentation turnarounds.",
+    "questions": {
+      "banners_printed_in_week": "How many architectural banners were printed in one week before the jam?",
+      "confirmed_linear_inches": "How many total linear inches fed were confirmed from the raw EEPROM?",
+      "tuned_line_alignment_microns": "What was the line alignment test result in microns after tuning?",
+      "final_repair_cost_dollars": "What was the final repair cost in dollars after tax adjustments?",
+      "active_bench_work_minutes": "How many minutes did active bench work take?",
+      "workmanship_guarantee_days": "How many days is the workmanship guarantee noted on the receipt?"
+    }
+  },
+  {
+    "id": "G7-24",
+    "style": "repair ticket",
+    "text": "Repair Ticket RT-8920, Delivery Van Alternator and Battery Swap. Towed in Tuesday morning after roadside voltage dropped below 11 volts during a cold start. Shop load-tested the battery at 340 cold cranking amps against a healthy rating target of 650 amps. Last year's winter battery check recorded 590 amps on the exact same pack. Replaced alternator assembly, serpentine belt, and 2 corroded terminal clamps. Initial desk quote was 831 dollars; after swapping a damaged bracket bolt, the finalized ticket closed at 836 dollars. Billed that finalized total to fleet card 77. Odometer intake sheet mistakenly wrote 74102 miles; the dash photo verified 74108 miles. Enter that photo-verified mileage in the vehicle history folder. Shop spent 210 minutes completing diagnostics, swap, and road test over 14 highway miles. Charging output stabilized at 14 volts with headlights and heater fan running at 100 percent load. Only 3 warning codes remained in memory before clearing, down from 17 codes at arrival. Vehicle returned to route service Wednesday with a 12 month replacement warranty on the alternator. Lead mechanic advised route drivers to watch for slow cranking on chilly dawn departures and avoid running cab heaters or cargo work lights with the engine shut off during prolonged dock stops. Road testing confirmed smooth acceleration, steady dashboard illumination, and quiet belt tracking across highway merges and neighborhood curb turns. Terminal clamps received a fresh coat of anti-corrosion grease before hood latch inspection, and the old alternator core was tagged cleanly for standard recycling pickup at the service bay loading rack later this week alongside worn serpentine belts and discarded plastic trays.",
+    "questions": {
+      "battery_load_test_amps": "How many cold cranking amps did the battery measure during the load test?",
+      "finalized_ticket_dollars": "What was the finalized repair ticket total in dollars?",
+      "verified_odometer_miles": "How many odometer miles were verified by the dash photo?",
+      "shop_labor_minutes": "How many minutes did the shop spend on diagnostics, swap, and road test?",
+      "warning_codes_at_arrival": "How many warning codes were logged at arrival?",
+      "alternator_warranty_months": "How many months is the replacement warranty on the alternator?"
+    }
+  }
+]

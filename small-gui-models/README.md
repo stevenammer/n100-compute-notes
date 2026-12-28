@@ -44,13 +44,13 @@ Results per task: `click-test-rows.json`.
 
 Free Kaggle graphics card, one run each.
 
-| Model | Children's app, "tap this button" | 40 plain-English clicks | Median seconds |
-|---|---|---|---|
-| UI-Venus-Ground 7B (4-bit) | **80 of 83** | 35 of 40 | 67 |
-| Sico-GUI 4B | 65 of 83 (earlier run) | 35 of 40 | 9 |
+| Model | Children's app, "tap this button" | Median seconds | 40 plain-English clicks | Median seconds |
+|---|---|---|---|---|
+| UI-Venus-Ground 7B (4-bit) | **80 of 83** | 67 | 35 of 40 | 66 |
+| Sico-GUI 4B | 65 of 83 (earlier run) | 47 | 35 of 40 | 9 |
 
-- On the 40 pages they still tie. On the app the bigger model was far better, and about seven times slower.
+- On the 40 pages they still tie, and UI-Venus is about seven times slower there (66 seconds a click against 9). On the app the bigger model was far better, at 67 seconds a tap against Sico's 47. (An earlier version of this page mixed the two tests and said seven times slower on the app.)
 - We then corrected the two unfair "easy" tasks (t17 and t26) so the photo counts as well as its label. On that version Sico 4B got **38 of 40**. Don't compare that with the 35s above: the test changed. UI-Venus hasn't been run on it.
 - Sico's two misses there: it ticked a box instead of pressing Save, and it unticked an item when asked to tidy ticked ones away.
 
-Results: `app-ui-venus-7b.json`, `pages-v2-sico-4b.json`.
+Results: `app-ui-venus-7b.json`, `pages-v2-sico-4b.json`. Every other run on this page, task by task: `more-runs/rows.jsonl`.

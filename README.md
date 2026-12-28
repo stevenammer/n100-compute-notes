@@ -2,19 +2,21 @@
 
 Small, honest experiments on a 4-core, 16 GB laptop. Mostly CPU. Negative results stay in.
 
+`python3 recount.py` recomputes 57 of the numbers below from the raw files here, and fails if one doesn't match.
+
 | Question | Result | Limit |
 |---|---|---|
 | Do a newer build and letting the graphics chip read speed up a real model? (`real-model-speedup/`) | Speed bar passed, quality bar failed. Long documents: about 40% less time than the older daily build; about 30% against one later same-build pass with graphics off | Two documents. Small model's summaries are unreliable either way |
 | Are the fast kernels exactly right? (`q4-dot-kernel/proof/`) | Proven in Lean for a model of the code, then tested against the compiled C. Out-of-range sizes are not guarded | The model-to-compiled-code link is tested, not proven. `expand4` is tested only |
-| Can that kernel go further? (`q4-dot-kernel/faster/`) | One core: about 2.5x on small, 1.6 to 1.7x on large, exact-answer tests pass | Synthetic kernel, not a model |
-| Can a model write code once and stop being needed? (`write-once/`) | Not the laptop's own 4B model (2 of 12 chores). With a free cloud model writing the code once: 44% of everyday messages answered by code, 87.3% right against 86.5%. A second run missed the bar at 34% | Made-up messages, one run each. Stale code took accuracy from 82% to 65% when nothing checked for it |
-| Does that hold for other models? (`real-model-speedup/`, last section) | Yes for four more models: reading 2.6 to 3 times faster, writing 13 to 28% slower | Two rounds each on a hot laptop; two program versions |
-| Can the built-in graphics help? (`gpu-split/`) | With the Vulkan build, prompt reading was 40 to 60% faster and writing unchanged. Which chip ran which step isn't traced | One model, speed only |
-| Faster 4-bit x 8-bit dot kernel? (`q4-dot-kernel/`) | On processors with AVX-VNNI (on Linux, `grep avx_vnni /proc/cpuinfo`), one method was about 1.25 to 1.34 times faster than the next best in a small math test, three pinned runs | It did not make any AI model faster |
+| Can that kernel go further? (`q4-dot-kernel/faster/`) | One core: 2.3 to 2.7x on small, 1.7 to 1.8x on large, exact-answer tests pass | Synthetic kernel, not a model |
+| Can a model write code once and stop being needed? (`write-once/`) | Not the laptop's own 4B model (2 of 12 chores). With a free cloud model writing the code once: 44% of everyday messages answered by code, 87.3% right against 86.5%. A second run missed the bar at 34% | Made-up messages, one run each. When the message format changed, accuracy fell from 82% to between 65% and 78%, even with every tenth answer checked |
+| Does that hold for other models? (`real-model-speedup/`, last section) | Yes for four more models: reading 2.6 to 3 times faster, writing 13 to 31% slower | Speed only: answers were cut at 40 tokens, and 15 of 32 ended without the fact asked for. Two rounds each on a hot laptop; two program versions |
+| Can the built-in graphics help? (`gpu-split/`) | With the Vulkan build, prompt reading was 37 to 67% faster, depending on which runs you pair, and writing was no slower. Which chip ran which step isn't traced | One model, speed only |
+| Faster 4-bit x 8-bit dot kernel? (`q4-dot-kernel/`) | On processors with AVX-VNNI (on Linux, `grep avx_vnni /proc/cpuinfo`), one method was 1.23 to 1.34 times faster than the next best in a small math test, three pinned runs at each of two sizes | It did not make any AI model faster |
 | How many threads? (`kv-cache-and-threads/`) | 4 beat 3 by only 6% on prompt reading and 3% on writing (SmolLM3 3B) | One model, one build |
-| 4-bit KV cache? (same folder) | Not faster. At 2048 tokens deep, f16 read the prompt fastest; q8_0 wrote about 11% faster than f16 | Speed only, answer quality not scored |
-| N-gram speculative drafting? (`ngram-drafting/`) | Slower on copy-heavy jobs: about 393 s against 228 s for four jobs | One order only. The reversed round never finished |
-| Cache validation results by content hash? (`validation-cache/`) | Saved about 34% at 40 repeats in 132, nothing at zero repeats, no wrong answers. Keying by filename gave 12 wrong answers | Made-up workload. The real repeat rate is unmeasured |
+| 4-bit KV cache? (same folder) | Not faster. At 2048 tokens deep, f16 read the prompt fastest; q8_0 wrote 12 to 14% faster than f16 in two rounds and 4% slower in one | Speed only, answer quality not scored |
+| N-gram speculative drafting? (`ngram-drafting/`) | Slower on copy-heavy jobs: about 393 s against 228 s for four jobs | One order only; the reversed round never finished. Jobs with nothing to draft were 11 to 12% slower too, so a little of the gap may be the laptop |
+| Cache validation results by content hash? (`validation-cache/`) | Saved about 34% at 40 repeats in 132 (30% if every check starts a new process), nothing at zero repeats, no wrong answers. Keying by filename got all 12 of the files I changed wrong | Made-up workload. The real repeat rate is unmeasured |
 | Which local model for which chore? (`local-model-chores/`) | Granite 4.1 3B passed 38 of 40, more than any other. Drafting models made LFM3 slower | 8 tasks per chore, one run each |
 | Can small models pull the right number from a messy report? (`local-model-chores/HARD_NUMBERS.md`) | Qwen3.5 4B and SmolLM3 3B got 144 of 144. Asking for a quote first made every model that answered worse | 24 made-up reports, one run, Kaggle processor |
 | What does polling cost an AI agent? (`wake-on-change/`) | 938 checks in a month re-read about 224 million cached tokens; 92% used two tool calls or fewer. A small script now waits instead | One person's logs. Savings after the switch aren't measured yet |
