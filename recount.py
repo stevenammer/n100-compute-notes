@@ -8,8 +8,10 @@ unless the change is too small to move the rounded number (most timings here are
 Every number in the front page's table is either checked or listed under "can't be checked from here". A new number that is neither is an error.
 Column headings have to stay in the order the checks use. Verdicts ("slower", "too close to call") are worked out from the files where they can be.
 Where they can't, only the wording is checked, and the script lists them at the end.
+Every page is also fingerprinted in pages.sha256, so any edit at all fails until someone reads it again and runs `python3 recount.py --lock`.
+That part only shows that a page changed, not that it's wrong.
 It checks arithmetic, not whether the experiments were good. Re-running the timings needs the laptop. Standard library only."""
-import collections, csv, glob, itertools, json, math, os, re, statistics as st, sys
+import collections, csv, glob, hashlib, itertools, json, math, os, re, statistics as st, subprocess, sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 FRONT = 'README.md'
 NUM = r'-?\d[\d,]*(?:\.\d+)?'
@@ -44,7 +46,9 @@ def table(page, first):
     out = {}
     for l in lines[at + 2:] if at is not None else []:
         if not l.startswith('|'): break
-        c = [x.strip().replace('**', '').replace('`', '') for x in l.strip().strip('|').split('|')]; out.setdefault(c[0], c[1:])
+        c = [x.strip().replace('**', '').replace('`', '') for x in l.strip().strip('|').split('|')]
+        if c[0] and c[0] in out: bad.append(f'{page}: two rows called {c[0]}'); print(f'DIFF {page}: two table rows are called {c[0]}, so one of them isn\'t checked')
+        out.setdefault(c[0], c[1:])
     return out
 
 
@@ -85,14 +89,13 @@ C = {r['doc']: r['wall'] for r in rows('real-model-speedup/control.jsonl')}
 again = st.mean(less(R['split', 'fwd', d], C[d]) for d in C)
 said(FRONT, 'about #% against one later same-build pass', again); said(P, '| about #% against one later pass', again)
 bar = int(re.search(r'at least (\d+)% less total time', open('real-model-speedup/PREREGISTRATION.md').read())[1]); off = {r['cfg'] for r in rows('real-model-speedup/control.jsonl')} == {'newcpu'}
-verdict(FRONT, 'Speed bar passed', saved[0] >= bar); verdict(FRONT, 'quality bar failed'); verdict(P, 'The quality bar failed.')
+verdict(P, '# Long documents took about 40% less time. The quality bar failed.', 37.5 <= saved[0] and saved[1] <= 45); verdict(FRONT, 'Speed bar passed', saved[0] >= bar); verdict(FRONT, 'quality bar failed'); verdict(P, 'The quality bar failed.')
 verdict(FRONT, 'one later same-build pass with graphics off', off); verdict(P, '| The same new build with graphics off |', off); verdict(FRONT, "Two documents. Small model's summaries are unreliable either way")
 D2 = collections.Counter(); [D2.update({(r['cfg'], k): r[k] for k in ('in_s', 'wall')}) for r in rows('real-model-speedup/results.jsonl')]
 verdict(P, 'Savings were concentrated in prompt processing.', D2['daily', 'in_s'] - D2['split', 'in_s'] > .8 * (D2['daily', 'wall'] - D2['split', 'wall']))
 S = collections.defaultdict(list); [S[r['run']].append(r) for r in rows('real-model-speedup/short-chores/rows.jsonl')]
 total = {k: sum(r['seconds'] for r in v) for k, v in S.items()}; passed = {k: sum(r['ok'] for r in v) for k, v in S.items()}
-for row, k in (('old setup, first', 'short-old-1'), ('old setup, last', 'short-old-2'), ('new setup', 'short-new-1')): cells(P, 'Run', row, [passed[k], total[k]], len(S[k]))
-report(P, 'the second new setup row', re.findall(r'\| new setup \| (\d+)/40 \| (\d+) \|', text(P))[-1], [passed['short-new-2'], total['short-new-2']])
+for row, k in (('old setup, first', 'short-old-1'), ('old setup, last', 'short-old-2'), ('new setup, first', 'short-new-1'), ('new setup, second', 'short-new-2')): cells(P, 'Run', row, [passed[k], total[k]], len(S[k]))
 said(P, 'so compare against #: about #% faster', [total['short-old-2'], less(st.mean([total['short-new-1'], total['short-new-2']]), total['short-old-2'])])
 verdict(P, 'No slowdown seen.', max(total['short-new-1'], total['short-new-2']) < min(total['short-old-1'], total['short-old-2']))
 Q = {(r['format'], r['order'], r['read_tokens']): r['total_s'] for r in rows('real-model-speedup/short-chores/file-format-long-documents.jsonl')}
@@ -148,7 +151,7 @@ def lead(path):
 best = {n: [lead(f'q4-dot-kernel/output/pin_{n}_{i}.csv') for i in (1, 2, 3)] for n in ('large', 'small')}; pins = {n: [x for x, _ in v] for n, v in best.items()}
 if {k for v in best.values() for _, k in v} != {'vnni_precomputed'}: bad.append('q4-dot-kernel: vnni_precomputed was not fastest in every pinned run')
 said(FRONT, 'one method was # to # times faster than the next best', low_high(pins['large'] + pins['small']))
-said(P, '# to # times faster than the next best on a large matrix and # to # times on a small one', low_high(pins['large']) + low_high(pins['small']))
+said(P, '`vnni_precomputed` was # to # times faster than the next best on a large matrix and # to # times on a small one', low_high(pins['large']) + low_high(pins['small']))
 cloud = [lead(f'q4-dot-kernel/output_dots_cloud/{n}.csv') for n in ('small', 'large')]
 if {k for _, k in cloud} != {'avx_vnni'}: bad.append('q4-dot-kernel: avx_vnni was not fastest in the cloud run')
 said(FRONT, 'another method came out ahead, by # on small and # on large', [x for x, _ in cloud]); said(P, '`avx_vnni` came out ahead, by # times on the small matrix and # on the large one', [x for x, _ in cloud])
@@ -244,7 +247,7 @@ said(P, 'Sico 0.8B got #, 2B got # and 4B got #', [tally(H[f'sico-{k}-app-83'])[
 said(FRONT, 'UI-Venus 7B hit # of # in one app', [tally(app)[0], len(app)])
 said(FRONT, 'On # general tasks it tied with Sico 4B: # each, after # and # the first time', [len(second['sico-4b']), tally(second['venus-7b'])[0], sum(x[1] for x in click['Venus']), sum(x[1] for x in click['Sico'])])
 even = tally(second['venus-7b'])[0] == tally(second['sico-4b'])[0]; verdict(FRONT, 'it tied with Sico 4B', even); verdict(P, 'On the 40 pages they still tie', even)
-verdict(P, "One click apart is a tie. Bigger didn't win here.", 0 <= sum(x[1] for x in click['Sico']) - sum(x[1] for x in click['Venus']) <= 1); verdict(P, 'On the app the bigger model was far better', tally(app)[0] - tally(H['sico-4b-app-83'])[0] >= 10)
+verdict(P, "One click apart is a tie. Bigger didn't win here.", 0 <= sum(x[1] for x in click['Sico']) - sum(x[1] for x in click['Venus']) <= 1); far = tally(app)[0] - tally(H['sico-4b-app-83'])[0] >= 10; verdict(P, 'On the app the bigger model was far better', far); verdict(P, '## Second run: the bigger model wins on the app, ties on the pages', far and even)
 
 # --- write-once (its own overall.py rebuilds this table from the answers)
 P = 'write-once/README.md'; O, asked, run = {}, {}, None
@@ -299,7 +302,7 @@ open_door = {k: v for k, v in agents.items() if 'cut off' not in k}; read = sum(
 web = sum(x == 'copied' for v in open_door.values() for x in v.values())
 said(FRONT, 'In six runs, # of # passes came after the agent had read the real fix: # from GitHub, # in another task\'s folder', [read, every, web, read - web])
 said(P, 'On # of their # passes the agent had already read the real fix', [read, every])
-said(P, '**GitHub, # times.**', web); said(P, "**Another task's folder, # times.**", read - web); clean = wins('Bonsai 27B 2-bit agent on Kaggle, run 3, cut off'); said(P, 'It scored #, T# and T#,', [len(clean)] + [int(t[1:]) for t in sorted(clean)])
+said(P, '**GitHub, # times.**', web); said(P, "**Another task's folder, # times.**", read - web); clean = wins('Bonsai 27B 2-bit agent on Kaggle, run 3, cut off'); verdict(P, "**Bonsai's run 3 is the clean one.**", [k[-14:] for k, v in agents.items() if 'Bonsai' in k and not peeked(v)] == ['run 3, cut off']); said(P, 'It scored #, T# and T#,', [len(clean)] + [int(t[1:]) for t in sorted(clean)])
 RUNS = {'qwen4-run-1': 'Qwen4-35B-A3B agent on Kaggle, run 1', 'qwen4-run-2': 'Qwen4-35B-A3B agent on Kaggle, run 2', 'qwen3.6': 'Qwen3.6-35B agent on Kaggle', 'bonsai-run-1': 'Bonsai 27B 2-bit agent on Kaggle, run 1',
         'bonsai-run-2': 'Bonsai 27B 2-bit agent on Kaggle, run 2', 'bonsai-run-3-cut-off': 'Bonsai 27B 2-bit agent on Kaggle, run 3, cut off', 'kat-coder': 'KAT-Coder V2.5 agent on Kaggle'}
 shown = {(RUNS[m[1]], m[2]): (int(m[3]), m[4]) for m in re.finditer(r'^(\S+) +(\S+) +(\d+) of +\d+ fix lines[^\n]*((?:\n  [^\n]*)*)', open('cheapest-first/saw_first.txt').read(), re.M)}
@@ -308,10 +311,96 @@ verdict(P, 'Every time, it was before the agent had edited anything.', len(shown
 part = sorted({tasks[t] for (k, t), (n, _) in shown.items() if n and (k, t) not in passing}); runs3 = sum(n > 0 for (k, t), (n, _) in shown.items() if (k, t) not in passing); said(P, 'Three more runs saw part of the fix for T# and still failed it', [int(x[1:]) for x in part]); verdict(P, 'Three more runs saw part of the fix', runs3 == 3)
 verdict(P, 'a 7.7 GB file. KAT-Coder is 21 GB as I ran it'); verdict(FRONT, "Not until you've read what it saw"); verdict(FRONT, "Having seen the fix doesn't prove the agent needed it")
 
+# --- busy-computer
+P, T = 'busy-computer/README.md', 'busy-computer/tests/'
+def speed(path, key='write', middle=False, **want):
+    x = [r[key] for r in rows(T + path) if all(r[k] == v for k, v in want.items())]; return st.median(x) if middle else st.mean(x)
+def pairs(path, new, old, loads):
+    """The new setting's writing over the old one's, for each round and load."""
+    at = {(r['round'], r['setting'], r['busy']): r['write'] for r in rows(T + path)}; return [at[r, new, k] / at[r, old, k] for r in sorted({r for r, _, _ in at}) for k in loads]
+def scorer(folder, *args):
+    """What the folder's own scorer says when it reads the raw rows again."""
+    r = subprocess.run([sys.executable, '-B', *args], cwd=T + folder, capture_output=True, text=True); return r.stdout + r.stderr
+lap = lambda s, k, key='write': speed('as-downloaded/runs.jsonl', key, setting=s, busy=k); arm = lambda s, k: speed('arm/rows.jsonl', setting=s, busy=k); xeon = lambda s, k: speed('xeon/first-run.jsonl', middle=True, setting=s, busy=k); full = lambda s, k: 300 / lap(s, k, 'read') + 100 / lap(s, k)
+CAP = {'qwen3.5-4b': 300, 'qwen2.5-0.5b': 120}; LARGE, SMALL = CAP
+def kag(model, way, k, each=False):  # a test stopped while it was still writing counts as 24 tokens over the whole limit
+    x = {r['round']: r['write'] or 24 / CAP[model] for r in rows(T + 'kaggle/rows.jsonl') if (r['model'], r['arm'], r['busy']) == (model, way, k)}; return x if each else st.median(x.values())
+def gh(size, tool, threads, passive, k, each=False):
+    x = {r['round']: next(q['tokens_per_second'] for q in r['rows'] if q['busy'] == k) for r in rows(f'{T}real-tools/rows-{size}.jsonl') if (r['tool'], r['threads'], r['passive']) == (tool, threads, passive)}; return x if each else st.median(x.values())
+def between(model, s, k):  # each round's average first, because each round ran three times with nothing else running
+    x = [r for r in rows(T + 'kaggle-middle/rows.jsonl') if (r['model'], r['setting'], r['busy']) == (model, s, k)]; return st.mean(st.mean(r['write'] for r in x if r['round'] == n) for n in {r['round'] for r in x})
+ratio = lambda new, old: st.median(new[r] / old[r] for r in old)
+A, B = 'four-equal', 'four-passive'; win = pairs('as-downloaded/runs.jsonl', B, A, (1, 2, 4)); idle = pairs('as-downloaded/runs.jsonl', B, A, (0,))
+said(P, 'can make a local AI model write # times slower', lap(A, 0) / lap(A, 1))
+for name, k in (('Nothing', 0), ('1 busy program', 1), ('2 busy programs', 2), ('4 busy programs', 4)): cells(P, 'What else is running', name, [lap(A, k), lap(B, k)])
+said(P, 'Tokens a second, the average of # rounds.', len(idle)); said(P, 'the setting won all # pairs', len(win)); verdict(P, 'the setting won all 9 pairs', min(win) > 1); verdict(P, 'With nothing else running, the two are too close to call.', min(idle) < 1 < max(idle))
+said(P, "takes about # seconds with nothing else running. Add one busy program and it's about # seconds, or # with the setting", [full(A, 0), full(A, 1), full(B, 1)])
+tools, public = ('llama.cpp', 'ollama', 'koboldcpp'), {s: scorer('real-tools', '../../reproduce.py', '--score', f'rows-{s}.jsonl') for s in ('small', 'big')}
+for name, t in (('llama.cpp', 'llama.cpp'), ('Ollama', 'ollama'), ('KoboldCpp', 'koboldcpp')):
+    for words, way in (('4 threads', ('all', False)), ('4 threads and the setting', ('all', True)), ('3 threads', ('one fewer', False))):
+        if way != ('all', True) or t == 'llama.cpp': cells(P, 'Tool and threads', f'{name}, {words}', [gh('big', t, *way, k) for k in (0, 1, 2, 4)])
+verdict(P, 'It happened in llama.cpp, Ollama and KoboldCpp.', all(gh(s, t, 'all', False, 1) < .35 * gh(s, t, 'all', False, 0) for s in public for t in tools)); verdict(P, 'It worked in all three tools.', all(f'- {t}: does one thread fewer fix it? **yes**' in out for out in public.values() for t in tools))
+verdict(P, 'It holds up well beside one busy program, less well beside two or more.', all(gh('big', t, 'one fewer', False, 1) > .9 * gh('big', t, 'one fewer', False, 0) and gh('big', t, 'one fewer', False, 2) < .5 * gh('big', t, 'one fewer', False, 0) for t in tools))
+verdict(P, '- **The setting** held up better on this machine when a lot was running. It cost more when nothing was.', all(gh('big', 'llama.cpp', 'all', True, k) > gh('big', 'llama.cpp', 'one fewer', False, k) for k in (2, 4)) and gh('big', 'llama.cpp', 'all', True, 0) < gh('big', 'llama.cpp', 'one fewer', False, 0))
+third = scorer('kaggle', 'score.py', 'rows.jsonl'); verdict(P, "**Both together** was the best all-round choice for a small model on Kaggle's free machine, and tied with the setting alone for the 4B one.", '-> tie between D and B' in third.split('=== qwen2.5')[0] and '-> D (lead' in third.split('=== qwen2.5')[1])
+four = lambda f, a, b: [f(a, 0), f(b, 0), f(a, 1), f(b, 1)]; M = 'Machine and model'; web = lambda size: lambda s, k: gh(size, 'llama.cpp', 'all', s, k); on = lambda model: lambda s, k: kag(model, s, k)
+for name, x in (('N100 laptop, 4 cores: Qwen3.5 4B', four(lap, A, B)), ('ARM cloud server, 2 cores: Qwen3.5 2B', four(arm, 'default', 'passive')), ('Kaggle Xeon, 2 cores: Qwen3.5 4B', four(on(LARGE), 'A', 'B')), ('Kaggle Xeon, 2 cores: Qwen2.5 0.5B', four(on(SMALL), 'A', 'B')),
+                ('GitHub EPYC, 4 processors: Qwen3.5 4B', four(web('big'), False, True)), ('GitHub EPYC, 4 processors: Qwen2.5 0.5B', four(web('small'), False, True)), ("Another agent's Xeon, 1 core: Qwen2.5 0.5B", four(xeon, 'default', 'passive'))): cells(P, M + ' | Alone', name, x)
+cost = {**{s: 100 * (1 - ratio(gh(s, 'llama.cpp', 'all', True, 0, True), gh(s, 'llama.cpp', 'all', False, 0, True))) for s in ('small', 'big')}, **{m: 100 * (1 - ratio(kag(m, 'B', 0, True), kag(m, 'A', 0, True))) for m in CAP}, 'xeon': 100 * (1 - xeon('passive', 0) / xeon('default', 0)), 'arm': 100 * (1 - arm('passive', 0) / arm('default', 0))}
+said(P, 'the setting cost nothing I could measure on the laptop, but up to #% elsewhere', max(cost.values())); verdict(P, 'Small models lose the most.', min(cost['small'], cost[SMALL], cost['xeon']) > max(cost['big'], cost[LARGE], cost['arm']))
+half = {m: between(m, '100', 1) / between(m, 'passive', 1) for m in CAP}; said(P, "it kept #% of the setting's speed beside one busy program with both models", 100 * min(half.values())); report(P, 'the same for the other model', ['98'], 100 * max(half.values()))
+lone = lambda m, s, n: st.mean(r['write'] for r in rows(T + 'kaggle-middle/rows.jsonl') if (r['model'], r['setting'], r['busy'], r['round']) == (m, s, 0, n)); verdict(P, 'was faster than the setting with nothing else running in all 5 rounds', all(lone(m, '100', n) > lone(m, 'passive', n) for m in CAP for n in range(5)))
+two = lambda s: speed('xeon/with-and-without-openmp.jsonl', 'cpu_seconds', True, setting=s, busy=1); said(P, 'used # seconds of processor time with nothing set, and # with the setting', [two('OpenMP default'), two('OpenMP passive')])
+mids = scorer('kaggle-middle', 'score.py', 'rows.jsonl'); said(P, "crawled just as badly on Kaggle's machine: # alone, # beside one busy program", [between(LARGE, 'own', 0), between(LARGE, 'own', 1)]); verdict(P, "llama.cpp built without OpenMP crawled just as badly on Kaggle's machine", mids.count('IT COLLAPSES') == 2)
+lasts = {m: float(re.search(r'300000 checks: +([\d.]+) microseconds', open(f'busy-computer/how-long/{m}.txt').read())[1]) / 1000 for m in ('arm', 'xeon', 'laptop')}; said(P, "**How long is # checks?** # milliseconds on the ARM server, # on the other agent's Xeon and # on my laptop", [300000, *lasts.values()])
+dose = lambda s, k: speed('dose/rows.jsonl', middle=True, setting=s, busy=k)
+for name, s, x in (('0 (the setting)', 'passive', 0), ('300,000 (nothing set)', 'default', 1), ('1,500,000', 'x5', 5), ('7,500,000', 'x25', 25), ('30,000,000', 'x100', 100)): cells(P, 'Checks before sleeping', name, [lasts['arm'] * x, dose(s, 0), dose(s, 1)])
+verdict(P, "I thought a longer wait would do more harm. On the ARM server it didn't:", dose('x100', 1) > dose('x25', 1) > dose('default', 1) > dose('x5', 1))
+never = lambda s: speed('never-sleep/runs.jsonl', setting=s, busy=1); theirs = lambda s: speed('xeon/never-sleep.jsonl', middle=True, setting=s, busy=1); said(P, "On my laptop that was as bad as changing nothing: # against # beside one busy program. On the other agent's Xeon it was much better: # against #.", [never('active'), never('default'), theirs('active'), theirs('default')])
+verdict(P, "| N100 laptop: Qwen3.5 4B | No need. The setting cost under 2% alone |", 'no need on this laptop' in scorer('spin', 'score.py')); verdict(P, '| Kaggle Xeon: Qwen3.5 4B | None |', 'no middle setting wins' in mids.split('== qwen2.5')[0]); verdict(P, '| Kaggle Xeon: Qwen2.5 0.5B | 100 |', re.findall(r'^ +(\d+): .*-> WINS', mids.split('== qwen2.5')[1], re.M) == ['100'])
+mix = lambda s, k, n: [r['write'] for r in rows(T + 'xeon/middle-settings.jsonl') if (r['setting'], r['busy'], r['round']) == (s, k, n)]; rounds = sorted({r['round'] for r in rows(T + 'xeon/middle-settings.jsonl')})
+wins_there = lambda s: sum(st.median(mix(s, 1, n)) >= .9 * st.median(mix('passive', 1, n)) for n in rounds) >= 4 and sum(st.median(mix(s, 0, n)) - st.median(mix('passive', 0, n)) >= .5 * (st.median(mix('default', 0, n)) - st.median(mix('passive', 0, n))) > 0 for n in rounds) >= 4
+verdict(P, "| Another agent's Xeon: Qwen2.5 0.5B | None |", not any(map(wins_there, ('10000', '1000', '100')))); verdict(P, 'It never won.', not wins_there('1000') and '1000: ' in mids and not re.search(r' 1000: .*WINS', mids))
+said(P, "On Kaggle's machine low priority made it far worse, though: # tokens a second instead of #.", [kag(LARGE, 'E', 1), kag(LARGE, 'A', 1)])
+gain = st.median(speed('arm/rows.jsonl', setting='passive', busy=1, round=r) / speed('arm/rows.jsonl', setting='default', busy=1, round=r) for r in sorted({r['round'] for r in rows(T + 'arm/rows.jsonl')})); better = [ratio(kag(m, 'B', 1, True), kag(m, 'A', 1, True)) for m in CAP]
+said(P, 'I guessed # times or more on the ARM server, and it was #. I guessed # or more on Kaggle, and it was # and #.', [int(re.search(r'My guess:\*\* (\d+) times', open(T + 'arm/RULES.md').read())[1]), gain, int(re.search(r'B/A is (\d+) or more', open(T + 'kaggle/RULES.md').read())[1]), *better])
+F = 'Folder in `tests/`'; three = pairs('wait-policy/runs.jsonl', 'four-passive', 'three-equal', (1, 2, 4)); conf = pairs('confirm/runs.jsonl', 'live-passive', 'live', (1, 2, 4)); means = lambda path, a, b, k: speed(path, setting=a, busy=k) / speed(path, setting=b, busy=k)
+cells(P, F, 'wait-policy/', [len(three), sum(x > 1 for x in three), 2, means('wait-policy/runs.jsonl', 'four-passive', 'three-equal', 2)]); cells(P, F, 'confirm/', [len(conf), means('confirm/runs.jsonl', 'live-passive', 'live', 1), 1]); cells(P, F, 'as-downloaded/', [len(win), means('as-downloaded/runs.jsonl', B, A, 1), 1]); cells(P, F, 'arm/', gain); cells(P, F, 'kaggle/', [better[0], 4, better[1]])
+verdict(P, 'Yes: faster in all 9 pairs, 11.3 times', min(conf) > 1); verdict(P, 'Yes: faster in all 9 pairs, 12.3 times', min(win) > 1); verdict(P, '| Is a longer wait worse? | No |', dose('x25', 1) >= .8 * dose('default', 1)); verdict(P, "| Yes: 2.6 times with the 4B model, 2.3 with the small one |", third.count('-> IT MATTERS') == 2)
+verdict(P, '| Yes, in all four of its tests.', all(speed(f'xeon/{f}.jsonl', middle=True, setting=o + 'passive', busy=1) >= 1.2 * speed(f'xeon/{f}.jsonl', middle=True, setting=o + 'default', busy=1) for f, o in (('first-run', ''), ('with-and-without-openmp', 'OpenMP '), ('middle-settings', ''), ('never-sleep', '')))); verdict(P, '| The waiting, on my laptop |', "ANSWER: it's the waiting itself" in scorer('never-sleep', 'score.py'))
+verdict(P, '| Yes, with a thread on every processor. No, with the number they pick on that machine |', all(gh(s, t, 'own', False, 1) >= .35 * gh(s, t, 'own', False, 0) and gh(s, t, 'own', False, 4) >= .2 * gh(s, t, 'own', False, 0) for s in public for t in tools)); verdict(P, '| 100, for the small model only. No, it crawls too |', mids.count('WINS') == 1)
+said(FRONT, 'One busy program cut llama.cpp from # to # tokens a second on the laptop.', [lap(A, 0), lap(A, 1)]); said(FRONT, 'Ollama went from # to #.', [gh('big', 'ollama', 'all', False, 1), gh('big', 'ollama', 'one fewer', False, 1)]); said(FRONT, '`OMP_WAIT_POLICY=passive` works as well (# to # on the laptop)', [lap(A, 1), lap(B, 1)])
+said(FRONT, 'that setting cost nothing on the laptop but up to #% elsewhere', max(cost.values())); verdict(FRONT, 'Ollama and KoboldCpp crawled too, and one thread fewer fixed all three', all(f'- {t}: does one thread fewer fix it? **yes**' in out for out in public.values() for t in tools) and all(gh(s, t, 'all', False, 1) < .35 * gh(s, t, 'all', False, 0) for s in public for t in tools)); verdict(FRONT, 'The busy programs are small loops, not real apps.')
+said(FRONT, 'Every machine had # processors or fewer', max(4, *(json.load(open(f'{T}{d}/machine.json'))['cpu'].split('CPU(s):')[1].split()[0] == '4' and 4 for d in ('kaggle', 'kaggle-middle'))))
+def sp(model, tool, held, passive, each=True):
+    """The spare-processor test: {round: {busy programs: tokens a second}}."""
+    return {r['round']: {x['busy']: x['tokens_per_second'] for x in r['rows']} for s in ('small', 'big') for r in rows(f'{T}spare-processors/rows-{s}.jsonl') if (r['test'], r['model'], r['tool'], r['one_per_core'], r['passive']) == ('spare', model, tool, held, passive)}
+FOUR, HALF = 'Qwen3.5 4B', 'Qwen2.5 0.5B'; spares = scorer('spare-processors', 'score.py', 'rows-small.jsonl', 'rows-big.jsonl'); kept = lambda x: [v[1] / v[0] for v in x.values()]; middle = lambda x, k: st.median(v[k] for v in x.values()); lost = []
+for name, t in (('llama.cpp', 'llama.cpp'), ('Ollama', 'ollama'), ('KoboldCpp', 'koboldcpp')):
+    for m in (FOUR, HALF):
+        free, held = sp(m, t, False, False), sp(m, t, True, False); cells(P, 'Tool and model', f'{name}, {m}', [100 * st.median(kept(free)), 100 * st.median(kept(held))]); lost += [held[n][1] / held[n][0] < free[n][1] / free[n][0] for n in free]
+said(P, 'Losing the spares cost speed in all # rounds.', len(lost)); verdict(P, 'Losing the spares cost speed in all 30 rounds.', all(lost)); verdict(P, "Three did, one didn't, and two I can't tell.", (spares.count('protect it? **yes**'), spares.count('protect it? **no**'), spares.count("protect it? **can't tell")) == (3, 1, 2))
+verdict(P, "| Partly: yes for 3 of 6, no for 1, can't tell for 2. The setting didn't fix llama.cpp there |", '3 of 6 say yes' in spares and spares.count('does the setting fix it? no') == 2); verdict(P, 'By my rule it fixed neither.', spares.count('does the setting fix it? no') == 2)
+used, plain = {m: sp(m, 'llama.cpp', True, True) for m in (FOUR, HALF)}, {m: sp(m, 'llama.cpp', True, False) for m in (FOUR, HALF)}; times = lambda m, k: st.median(used[m][n][k] / plain[m][n][k] for n in plain[m])
+said(P, 'it was # times as fast beside one busy program with the small model, and # times with the 4B one. With both processors busy it was # and # times.', [times(HALF, 1), times(FOUR, 1), times(HALF, 2), times(FOUR, 2)])
+for m in (FOUR, HALF): cells(P, M + ' | Alone', f'GitHub Xeon, held to 2 processors: {m}', [middle(plain[m], 0), middle(used[m], 0), middle(plain[m], 1), middle(used[m], 1)])
+crowd = [st.median(win[2::3])] + [ratio(gh(s, 'llama.cpp', 'all', True, 4, True), gh(s, 'llama.cpp', 'all', False, 4, True)) for s in ('small', 'big')] + [ratio(kag(m, 'B', 4, True), kag(m, 'A', 4, True)) for m in CAP]
+said(P, "with every processor busy it was # to # times as fast on the laptop, GitHub's EPYC and Kaggle", [min(crowd), max(crowd)]); verdict(FRONT, 'On one machine it hardly helped once every processor was busy.', max(times(HALF, 2), times(FOUR, 2)) < 1.5)
+twenty = re.findall(r'- (\d) busy: faster with it in (\d+), slower in (\d+)', spares); pair = {int(k): (int(a), int(a) + int(b)) for k, a, b in twenty}; said(P, 'I ran # pairs, and it was faster in # beside one busy program and in # beside four.', [pair[1][1], pair[1][0], pair[4][0]]); verdict(P, 'no sign that it does anything.', 'Does it do anything? no sign of it' in spares)
+own = lambda s, t: {r['round']: {x['busy']: x['tokens_per_second'] for x in r['rows']} for r in rows(f'{T}real-tools/rows-{s}.jsonl') if (r['tool'], r['threads'], r['passive']) == (t, 'own', False)}
+verdict(P, 'On the first machine none of them crawled. On the second, llama.cpp did, with the small model and 4 busy programs.', '| llama.cpp, free | 2 | 37.15 | 22.85 | 25.54 | 6.71 | yes, with 4 busy |' in spares and spares.count('free | 2 |') == 6 and len(re.findall(r', free \| 2 \|.*\| no \|', spares)) == 5)
+
+# --- are the rules, programs and scorers still the ones that were frozen before each run?
+for f in sorted(glob.glob('**/FROZEN.sha256', recursive=True)):
+    late = [name for h, name in (l.split(None, 1) for l in open(f).read().splitlines() if re.match(r'[0-9a-f]{64} ', l)) if hashlib.sha256(open(os.path.join(os.path.dirname(f), name.strip()), 'rb').read()).hexdigest() != h]
+    bad.extend(f'{f}: {name} changed after it was frozen' for name in late); print(f"{'DIFF' if late else 'ok  '} {f}: {', '.join(late) + ' changed after it was frozen' if late else 'nothing changed since it was frozen'}")
+
 # --- are the column headings still in the order the checks above use?
 HEADS = {
     FRONT: ['Question | Result | Limit'],
     'cheapest-first/README.md': ['Who gets the work | Solved of 6 | Calls', 'Free agent on Kaggle | Passed the test | Passed after reading the real fix | Solved by itself'],
+    'busy-computer/README.md': ['What else is running | Nothing set | With the setting', 'Tool and threads | Nothing else running | 1 busy | 2 busy | 4 busy', 'Machine and model | Alone, nothing set | Alone, with the setting | 1 busy program, nothing set | 1 busy program, with the setting',
+        'Tool and model | All 4 processors | One per core', 'Checks before sleeping | Lasts about | Alone | 1 busy program', 'Machine and model | Did 10,000, 1,000 or 100 win?', 'Folder in `tests/` | Question | Answer'],
     'gpu-split/README.md': ['Setup | Flags | Reading the prompt | Writing the answer', '| Passed | Total time'],
     'kv-cache-and-threads/README.md': ['Cache | Reading, tokens a second | Writing, first round | Writing, recheck 1 | Writing, recheck 2'],
     'local-model-chores/HARD_NUMBERS.md': ['Model | All six at once | Seconds per report | One at a time, copy the sentence first | Seconds per report'],
@@ -339,6 +428,14 @@ for phrase in (*CANT, *NAMES):
 start = front.index('| Question'); end = front.index('\n\n', start)
 loose = [front[max(start, m.start() - 40):m.end() + 25].replace('\n', ' ') for m in re.finditer(r'\d[\d,.]*', re.sub(r'\([\w./-]+\)|`[^`]*`', lambda m: ' ' * len(m[0]), front)) if start <= m.start() < end and m.start() not in hide]
 for l in loose: bad.append(f'{FRONT}: nothing checks this number'); print(f'DIFF {FRONT}: nothing here checks the number in "...{l}..."')
+# --- has any page changed since someone last read it against the files?
+LOCK = 'pages.sha256'; now = {p: hashlib.sha256(open(p, 'rb').read()).hexdigest() for p in sorted(glob.glob('**/*.md', recursive=True))}
+if '--lock' in sys.argv:
+    if bad: print("\nNot locked: fix the problems first.")
+    else: open(LOCK, 'w').write(''.join(f'{h}  {p}\n' for p, h in now.items())); print(f'\nLocked {len(now)} pages.')
+old = dict(reversed(l.split('  ', 1)) for l in open(LOCK).read().splitlines()) if os.path.exists(LOCK) else {}
+for p in sorted(set(now) | set(old)):
+    if now.get(p) != old.get(p): bad.append(f'{p}: not the page that was last read'); print(f'DIFF {p}: changed since it was last read against the files. Read the change, then run python3 recount.py --lock')
 print("\nCan't be checked from here:"); [print(f'  {k} ({v})') for k, v in CANT.items()]
 print("\nA person's call, or a run you'd have to repeat. Only the wording is checked:"); [print(f'  {page}: {words}') for page, words in judged]
 print(f"\n{len(bad)} problems:\n  " + '\n  '.join(dict.fromkeys(bad)) if bad else f"\nAll {sum(count.values())} numbers match: {count[FRONT]} on the front page, {sum(count.values()) - count[FRONT]} on the folder pages. The files back {len(backed)} verdicts, and {len(judged)} more are a person's call.")

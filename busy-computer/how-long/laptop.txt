@@ -1,0 +1,4 @@
+   100 checks:       3.7 microseconds (middle of 51; lowest 3.7, highest 3.9)
+  1000 checks:      36.8 microseconds (middle of 51; lowest 36.8, highest 48.0)
+ 10000 checks:     404.3 microseconds (middle of 51; lowest 367.1, highest 464.5)
+300000 checks:   10471.8 microseconds (middle of 51; lowest 9801.5, highest 13226.4)

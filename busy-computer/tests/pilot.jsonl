@@ -1,0 +1,11 @@
+{"round": 0, "setting": "no model", "busy": 2, "work": 4128.5, "p95": 1.41, "p99": 2.6, "chip": 88}
+{"round": 0, "setting": "three", "busy": 0, "write": 3.88, "read": 17.5, "read_n": 141, "seconds": 10.4, "work": 0.0, "p95": 0.26, "p99": 1.39, "chip": 86}
+{"round": 0, "setting": "three", "busy": 2, "write": 0.27, "read": 10.7, "read_n": 143, "seconds": 46.9, "work": 4012.1, "p95": 1.6, "p99": 3.92, "chip": 90}
+{"round": 0, "setting": "equal", "busy": 0, "write": 3.18, "read": 17.7, "read_n": 144, "seconds": 11.0, "work": 0.0, "p95": 1.63, "p99": 2.89, "chip": 86}
+{"round": 0, "setting": "equal", "busy": 2, "write": 0.17, "read": 7.3, "read_n": 136, "seconds": 71.5, "work": 3250.7, "p95": 3.38, "p99": 7.23, "chip": 89}
+{"round": 0, "setting": "three-equal", "busy": 0, "write": 4.2, "read": 23.4, "read_n": 131, "seconds": 7.7, "work": 0.0, "p95": 0.99, "p99": 2.73, "chip": 90}
+{"round": 0, "setting": "three-equal", "busy": 2, "write": 0.97, "read": 15.7, "read_n": 149, "seconds": 18.8, "work": 3640.2, "p95": 2.38, "p99": 4.76, "chip": 92}
+{"round": 0, "setting": "sleepy", "busy": 0, "write": 3.73, "read": 18.2, "read_n": 143, "seconds": 10.3, "work": 0.0, "p95": 0.27, "p99": 2.27, "chip": 92}
+{"round": 0, "setting": "sleepy", "busy": 2, "write": 0.15, "read": 8.4, "read_n": 128, "seconds": 75.5, "work": 3902.3, "p95": 1.12, "p99": 3.13, "chip": 94}
+{"round": 0, "setting": "live", "busy": 0, "write": 3.79, "read": 17.5, "read_n": 140, "seconds": 10.4, "work": 0.0, "p95": 0.21, "p99": 1.86, "chip": 92}
+{"round": 0, "setting": "live", "busy": 2, "write": 0.14, "read": 7.8, "read_n": 159, "seconds": 85.6, "work": 3775.2, "p95": 1.82, "p99": 4.01, "chip": 92}

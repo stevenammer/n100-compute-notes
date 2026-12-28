@@ -5,11 +5,13 @@ Small, honest experiments on a 4-core, 16 GB laptop. Mostly CPU. Negative result
 **Check it yourself:** `python3 recount.py` works the results out again from the raw files here, and fails if a page says something else. It covers this table, apart from one row about my own private logs, and most of the tables in the folders. It doesn't cover every sentence there. It checks words too. Where the files can settle a verdict, like "slower" or "too close to call", it settles it again. Where they can't, it says so and lists the claim.
 
 I tested the checker by breaking the pages:
-- **Numbers:** I changed every number in this table's Result and Limit columns, one step up and one step down. It caught all 133 changes.
-- **Words:** another AI agent wrote 16 false statements, and 13 got through, because the script only read numbers. It now catches all 16, but I fixed it after reading them, so new ones may still get past it.
+- **Numbers:** I changed every number in this table's Result and Limit columns, one step up and one step down. It caught 146 of 148. The other two are numbers that round either way (13.005 and 3.375).
+- **Words:** another AI agent wrote false statements for it to catch, in two rounds. The first version only read numbers and caught 3 of 16. After a fix it caught 16 of 20 new ones. Then the agent read the script and found three ways around it.
+- **What I did about that:** every page is now fingerprinted too, so any edit at all fails until someone reads the page again and locks it. That shows a page changed, not that it's wrong.
 
 | Question | Result | Limit |
 |---|---|---|
+| Does a busy computer slow a local model down? (`busy-computer/`) | Badly, if the model has a thread on every processor. One busy program cut llama.cpp from 4.17 to 0.27 tokens a second on the laptop. On GitHub's machine Ollama and KoboldCpp crawled too, and one thread fewer fixed all three: Ollama went from 2.49 to 13.01. With llama.cpp's Linux download, `OMP_WAIT_POLICY=passive` works as well (0.27 to 3.38 on the laptop) | The busy programs are small loops, not real apps. With nothing else running, that setting cost nothing on the laptop but up to 36% elsewhere. On one machine it hardly helped once every processor was busy. Every machine had 4 processors or fewer |
 | Do a newer build and letting the graphics chip read speed up a real model? (`real-model-speedup/`) | Speed bar passed, quality bar failed. Long documents: 40 to 44% less time than the older daily build; about 30% against one later same-build pass with graphics off | Two documents. Small model's summaries are unreliable either way |
 | Are the fast kernels exactly right? (`q4-dot-kernel/proof/`) | Proven in Lean for a model of the code, then tested against the compiled C. Out-of-range sizes are not guarded | The model-to-compiled-code link is tested, not proven. `expand4` is tested only |
 | Can that kernel go further? (`q4-dot-kernel/faster/`) | One core: 2.3 to 2.7x on small, 1.7 to 1.8x on large for six of the seven versions (the seventh gained nothing there: 1.01x). Exact-answer tests pass | Synthetic kernel, not a model |

@@ -1,0 +1,8 @@
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+   100 checks:       0.1 microseconds (middle of 51; lowest 0.1, highest 0.2)
+  1000 checks:       0.7 microseconds (middle of 51; lowest 0.7, highest 0.7)
+ 10000 checks:       6.7 microseconds (middle of 51; lowest 6.7, highest 16.3)
+300000 checks:     200.2 microseconds (middle of 51; lowest 200.0, highest 222.9)
+300000 checks:     200.5 microseconds (middle of 51; lowest 200.0, highest 230.3)
+ldd (Ubuntu GLIBC 2.39-0ubuntu8.14) 2.39
+Version: 14.2.0-4ubuntu2~24.04.2

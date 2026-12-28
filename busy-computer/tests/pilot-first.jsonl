@@ -1,0 +1,4 @@
+{"round": 0, "setting": "no model", "busy": 2, "work": 5258.9, "p95": 0.89, "p99": 1.68, "chip": 86}
+{"round": 0, "setting": "no model", "busy": 4, "work": 8659.3, "p95": 0.08, "p99": 1.59, "chip": 92}
+{"round": 0, "setting": "equal", "busy": 0, "write": 3.45, "read": 25.1, "read_n": 433, "seconds": 23.9, "work": 0.0, "p95": 0.59, "p99": 2.69, "chip": 92}
+{"round": 0, "setting": "equal", "busy": 2, "write": 0.2, "read": 16.9, "read_n": 431, "seconds": 141.1, "work": 3352.9, "p95": 2.96, "p99": 5.87, "chip": 88}

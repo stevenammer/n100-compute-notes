@@ -22,8 +22,8 @@ Does the newer build with the graphics split slow down short chores? Same model 
 | Run | Passed | Total seconds |
 |---|---|---|
 | old setup, first | 39/40 | 714 |
-| new setup | 39/40 | 451 |
-| new setup | 39/40 | 458 |
+| new setup, first | 39/40 | 451 |
+| new setup, second | 39/40 | 458 |
 | old setup, last | 39/40 | 531 |
 
 No slowdown seen. The first run overlapped other work on the laptop, so compare against 531: about 14% faster. Two runs per setup, one model. The setups differ in program version as well as the graphics split, so this does not say which caused it. An earlier run on short chores (`gpu-split/`) saved no time, with another job using the processor. Raw lines: `short-task-check.txt`, and every chore in `short-chores/rows.jsonl`.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Does your local AI crawl when anything else is running?
 
-    python3 busy_check.py                                   finds Ollama, LM Studio or llama.cpp on this computer
+    python3 busy_check.py                                   finds Ollama, LM Studio, llama.cpp or KoboldCpp here
     python3 busy_check.py --url http://localhost:8080       or point it at any OpenAI-style server
     python3 busy_check.py --model NAME --json
 
@@ -12,7 +12,7 @@ settings, and how many threads do the work. Python 3.10+, nothing to install.
 """
 import argparse, glob, json, math, multiprocessing, os, random, statistics, sys, time, urllib.error, urllib.parse, urllib.request
 
-PORTS = {11434: 'Ollama', 1234: 'LM Studio', 8080: 'llama.cpp', 8000: 'an OpenAI-style server'}
+PORTS = {11434: 'Ollama', 1234: 'LM Studio', 8080: 'llama.cpp', 5001: 'KoboldCpp', 8000: 'an OpenAI-style server'}
 NOTE = 'The blue van needs two new tires before Friday, the heater in room {} still rattles, and the spare keys are in the top drawer.'
 GONE = 'The server closed the connection without an answer. Is it still running?'
 SETTINGS = ('OMP_WAIT_POLICY', 'GOMP_SPINCOUNT', 'KMP_BLOCKTIME', 'OMP_NUM_THREADS')

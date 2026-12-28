@@ -1,0 +1,17 @@
+{"round": 0, "setting": "no model", "busy": 2, "work": 4725.3, "p95": 0.79, "p99": 1.9, "chip": 93}
+{"round": 0, "setting": "no model", "busy": 4, "work": 7085.8, "p95": 0.78, "p99": 2.93, "chip": 92}
+{"round": 0, "setting": "three-equal", "busy": 0, "write": 4.12, "read": 18.4, "read_n": 138, "seconds": 9.7, "work": 0.0, "p95": 0.53, "p99": 2.15, "chip": 92}
+{"round": 0, "setting": "three-equal", "busy": 2, "write": 1.43, "read": 14.2, "read_n": 149, "seconds": 16.8, "work": 3279.5, "p95": 1.51, "p99": 3.52, "chip": 91}
+{"round": 0, "setting": "three-equal", "busy": 4, "write": 0.79, "read": 14.1, "read_n": 168, "seconds": 23.3, "work": 4247.4, "p95": 4.01, "p99": 7.72, "chip": 93}
+{"round": 0, "setting": "four-first", "busy": 0, "write": 3.87, "read": 17.9, "read_n": 136, "seconds": 9.9, "work": 0.0, "p95": 1.4, "p99": 5.18, "chip": 90}
+{"round": 0, "setting": "four-first", "busy": 2, "write": 2.0, "read": 15.5, "read_n": 154, "seconds": 14.5, "work": 2665.1, "p95": 5.14, "p99": 9.87, "chip": 92}
+{"round": 0, "setting": "four-first", "busy": 4, "write": 0.9, "read": 11.9, "read_n": 143, "seconds": 22.0, "work": 3037.7, "p95": 10.23, "p99": 25.89, "chip": 92}
+{"round": 0, "setting": "two-equal", "busy": 0, "write": 3.24, "read": 17.5, "read_n": 136, "seconds": 10.6, "work": 0.0, "p95": 1.56, "p99": 4.98, "chip": 93}
+{"round": 0, "setting": "two-equal", "busy": 2, "write": 2.32, "read": 17.7, "read_n": 147, "seconds": 12.2, "work": 3297.4, "p95": 2.15, "p99": 3.87, "chip": 90}
+{"round": 0, "setting": "two-equal", "busy": 4, "write": 1.46, "read": 17.2, "read_n": 169, "seconds": 16.0, "work": 2967.9, "p95": 4.48, "p99": 6.97, "chip": 93}
+{"round": 0, "setting": "three-first", "busy": 0, "write": 3.85, "read": 18.3, "read_n": 145, "seconds": 10.3, "work": 0.0, "p95": 1.4, "p99": 2.63, "chip": 90}
+{"round": 0, "setting": "three-first", "busy": 2, "write": 2.1, "read": 19.0, "read_n": 175, "seconds": 13.5, "work": 3004.1, "p95": 6.99, "p99": 15.81, "chip": 92}
+{"round": 0, "setting": "three-first", "busy": 4, "write": 2.32, "read": 16.9, "read_n": 123, "seconds": 11.2, "work": 3475.8, "p95": 8.34, "p99": 21.15, "chip": 93}
+{"round": 0, "setting": "two-first", "busy": 0, "write": 2.91, "read": 17.8, "read_n": 137, "seconds": 10.8, "work": 0.0, "p95": 0.22, "p99": 2.3, "chip": 92}
+{"round": 0, "setting": "two-first", "busy": 2, "write": 2.64, "read": 22.0, "read_n": 185, "seconds": 11.8, "work": 3253.1, "p95": 2.82, "p99": 9.03, "chip": 92}
+{"round": 0, "setting": "two-first", "busy": 4, "write": 2.37, "read": 16.2, "read_n": 134, "seconds": 12.1, "work": 3656.7, "p95": 7.81, "p99": 25.97, "chip": 92}
