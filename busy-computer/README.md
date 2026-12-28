@@ -146,7 +146,7 @@ Then I told the threads never to sleep, and two machines disagreed. On my laptop
 - **1,000 checks** was my guess for the best number in between. It never won.
 - **Longer is worse**, and **falling asleep late is what hurts**. See above.
 - **My own noise.** I ran another program on the laptop during one round of the in-between test. I threw that whole round out by the clock and ran another ([what happened](tests/spin/DISTURBED.md)).
-- **The checker.** Another AI agent used the first version of `busy_check.py` as a stranger would and found eight bugs. The worst could leave the busy programs running if you killed it. They're fixed.
+- **The checker.** Another AI agent used the first version of `busy_check.py` as a stranger would and found eight bugs. The worst could leave the busy programs running if you killed it. Then it went at the fixed version and found seven more. With a forwarded port, the checker looked at the program passing the messages along, dropped the advice that works, and could have tested the wrong computer. All 15 are fixed, but I have no Windows computer to try the Windows one on.
 
 ## Who found what first
 

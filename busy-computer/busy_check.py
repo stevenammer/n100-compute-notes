@@ -7,10 +7,10 @@
 
 It asks the model for a few words with nothing else running, then with busy programs beside it, and compares the writing speed.
 For a few minutes it keeps one, half, or all of your processors busy, in a random order. It sends one made-up note, only to this
-computer, and changes no settings. On Linux it also looks at the program that answered: which waiting library it loaded, four
+computer, and changes no settings. Run it on the computer the model runs on. On Linux it also looks at the program that answered: which waiting library it loaded, four
 settings, and how many threads do the work. Python 3.10+, nothing to install.
 """
-import argparse, glob, json, math, multiprocessing, os, random, statistics, sys, time, urllib.error, urllib.parse, urllib.request
+import argparse, glob, json, math, multiprocessing, os, random, re, signal, statistics, sys, time, urllib.error, urllib.parse, urllib.request
 
 PORTS = {11434: 'Ollama', 1234: 'LM Studio', 8080: 'llama.cpp', 5001: 'KoboldCpp', 8000: 'an OpenAI-style server'}
 NOTE = 'The blue van needs two new tires before Friday, the heater in room {} still rattles, and the spare keys are in the top drawer.'
@@ -38,6 +38,19 @@ def find_server():
         except (OSError, ValueError):
             pass
     sys.exit('No local AI server found. Start one, or give its address with --url.')
+
+
+def is_ollama(url):
+    try: return get(url + '/', timeout=2).read(60).startswith(b'Ollama is running')
+    except (OSError, ValueError): return False
+
+
+def pick(names):
+    """The first one that sounds like it can chat. Servers list embedding and speech models too."""
+    return next((n for n in names if not re.search('embed|rerank|whisper|tts', n, re.I)), names[0])
+
+
+def many(n, word): return f'{n} {word}{"s" * (n != 1)}'
 
 
 def processors():
@@ -88,6 +101,7 @@ def write_speed(url, model, words, limit):
 
 def spin():
     """Keep one processor working until stopped, or until the program that started this is gone, however it went."""
+    signal.signal(signal.SIGINT, signal.SIG_IGN)  # Ctrl-C reaches every program here; the one that started this cleans up
     boss = multiprocessing.parent_process()
     while boss.is_alive():
         for _ in range(200): sum(range(20000))  # under a tenth of a second between looks
@@ -165,6 +179,11 @@ def working_threads(before, after):
     return sum(4 * u >= most for u in used) if most >= 5 else None  # under a twentieth of a second is too little to tell
 
 
+def passes_it_on(work, seconds):
+    """Did the program that answered do almost none of the work? Then the model runs somewhere else."""
+    return seconds >= .25 and work / seconds < .2
+
+
 def verdict(one, full):
     if one < .35: return 'CRAWLS', f'It crawls. One busy program is enough to cut your model to {one:.0%} of its speed.'
     if full < .2: return 'CRAWLS WHEN FULL', f'One busy program is fine ({one:.0%} of its speed), but with every processor busy it crawls: {full:.0%}.'
@@ -179,17 +198,19 @@ def sleeps(settings):
 
 
 def advice(uses, name, cores, threads=None):
+    if threads == 1: return 'What to try: it already works with 1 thread, so fewer is not an option. Close other programs while you use it, or try a smaller model.'
     fewer = max(1, min(threads or cores, cores) - 1)
-    less = (f'Give it {fewer} thread{"s" * (fewer > 1)}, then run this again.\n'
+    less = (f'Give it {many(fewer, "thread")}, then run this again.\n'
             f'  Ollama:     /set parameter num_thread {fewer}     (inside "ollama run")\n'
             f'  llama.cpp and KoboldCpp:  --threads {fewer}')
+    start = "$env:OMP_WAIT_POLICY='passive'; llama-server ...     (PowerShell)" if os.name == 'nt' else 'OMP_WAIT_POLICY=passive llama-server ...'
     waiting = ('Restart it with OMP_WAIT_POLICY=passive, then run this again. It has to be set before the program starts.\n'
-               '  llama.cpp:  OMP_WAIT_POLICY=passive llama-server ...\n'
+               f'  llama.cpp:  {start}\n'
                '  Docker:     add  -e OMP_WAIT_POLICY=passive')
     cost = '\nEither change can cost speed when nothing else is running (up to a third in my tests), so compare that line too.'
     awake = [u['settings'] for u in uses.values() if u['library'] == 'GNU OpenMP' and not sleeps(u['settings'])]
     if awake:
-        also = ' Take out GOMP_SPINCOUNT as well, because it overrides this.' if any('GOMP_SPINCOUNT' in s for s in awake) else ''
+        also = '\nTake out GOMP_SPINCOUNT as well, because it overrides this.' if any('GOMP_SPINCOUNT' in s for s in awake) else ''
         return f'What to try: {waiting}{also}\nIf that is not enough: {less}{cost}'
     if uses or name == 'Ollama':  # Ollama's Linux build does not use OpenMP, so the waiting setting is not meant for it
         return f'What to try: {less}{cost}'
@@ -206,22 +227,29 @@ def main():
     url = url[:-3] if url.endswith('/v1') else url
     if urllib.parse.urlparse(url).hostname not in ('localhost', '127.0.0.1', '::1'):
         sys.exit('The busy programs run on this computer, so the model has to as well. Use a localhost address.')
-    try: model = a.model or json.load(get(url + '/v1/models'))['data'][0]['id']
+    if a.url and is_ollama(url): name = 'Ollama'
+    try: names = [m['id'] for m in json.load(get(url + '/v1/models'))['data']] if not a.model else [a.model]; model = pick(names)
     except OSError as e: sys.exit(f'Nothing useful is answering at {url} ({e}).')
     except (ValueError, LookupError, TypeError): sys.exit('That server did not say which models it has. Name one with --model.')
     cores = processors()
     loads = sorted({0, 1, cores // 2 or 1, cores})
     say = (lambda *x: None) if a.json else (lambda *x: print(*x, flush=True))
-    say(f'Testing {model} on {name}, {cores} processors. This takes a few minutes. Leave the computer alone if you can.')
-    _, cut, pieces = write_speed(url, model, 4, 300)  # loads the model; not counted
+    say(f'Testing {model} on {name}, {many(cores, "processor")}. This takes a few minutes. Leave the computer alone if you can.')
+    try: _, cut, pieces = write_speed(url, model, 4, 300)  # loads the model; not counted
+    except SystemExit as e: sys.exit(f'{e}' + ('' if len(names) < 2 else '\nPick another with --model. It has: ' + ', '.join(names[:8])))
     if not pieces: sys.exit('Nothing arrived in five minutes.' if cut else GONE)
-    rows, counts = [], []
+    rows, counts, work, alone = [], [], 0, 0
     for r in range(a.rounds):
         for n in random.sample(loads, len(loads)):
             before = time_used(url) if n == 0 else {}
             with Busy(n):
+                begin = time.monotonic()
                 speed, cut, pieces = write_speed(url, model, a.words, a.limit)
-            if n == 0: counts.append(working_threads(before, time_used(url)))
+            if n == 0:
+                alone += time.monotonic() - begin
+                after = time_used(url)
+                counts.append(working_threads(before, after))
+                if hasattr(os, 'sysconf'): work += sum(t - before.get(f, 0) for f, t in after.items()) / os.sysconf('SC_CLK_TCK')
             if not pieces and not cut: sys.exit(GONE)
             if not pieces and n == 0: sys.exit(f'Nothing arrived in {a.limit:g} seconds with nothing else running. Try a longer --limit or a smaller model.')
             if speed is None: sys.exit('The model stopped after a word or two, so there is nothing to time. Try another model.')
@@ -234,16 +262,21 @@ def main():
     code, words = verdict(one, full)
     uses, counts = what_it_uses(url), [c for c in counts if c]
     threads = statistics.median_low(counts) if counts else None
+    relay = ', '.join(uses) if uses and passes_it_on(work, alone) else ''
+    if relay: uses, threads = {}, None  # what it found describes the go-between, not the model
     if a.json:
-        print(json.dumps({'model': model, 'processors': cores, 'middle_speed': middle, 'kept_with_1_busy': round(one, 3), 'kept_when_full': round(full, 3), 'verdict': code, 'threads': threads, 'uses': uses, 'rows': rows}))
+        print(json.dumps({'model': model, 'processors': cores, 'middle_speed': middle, 'kept_with_1_busy': round(one, 3), 'kept_when_full': round(full, 3), 'verdict': code, 'threads': threads, 'uses': uses, 'passed_on_by': relay, 'rows': rows}))
         return
     print('\nBusy programs   Tokens a second')
     for n in loads: print(f'{n:>13}   {middle[n]:.2f}')
     print(f'\n{words}')
     for exe, u in uses.items(): print(f"{exe}: {u['library']}" + (f", {u['settings']}" if u['settings'] else ', no waiting setting'))
-    if threads: print(f'It worked with {threads} thread{"s" * (threads > 1)}. This computer has {cores} processor{"s" * (cores > 1)} to share.')
+    if threads: print(f'It worked with {many(threads, "thread")}. This computer has {many(cores, "processor")} to share.')
+    if relay: print(f'{relay} answered, but did almost none of the work. The model may run on your graphics chip, in another program, or on another computer.\n'
+                    'If it is another computer, this test says nothing about it. Run it over there.')
     if code.startswith('CRAWLS'): print('\n' + advice(uses, name, cores, threads))
 
 
 if __name__ == '__main__':
-    main()
+    try: main()
+    except KeyboardInterrupt: sys.exit('\nStopped.')

@@ -3,15 +3,16 @@ import contextlib, http.server, io, json, multiprocessing, os, signal, subproces
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 import busy_check as b
 REAL = '--real-load' in sys.argv  # also start real busy programs for a second
-STATE = {'busy': 0, 'speeds': {}, 'mode': 'ok', 'asked': []}
+STATE = {'busy': 0, 'speeds': {}, 'mode': 'ok', 'asked': [], 'models': ['pretend-model'], 'front': b'hello'}
 ELSEWHERE = []  # what reached the second server, which stands in for another computer
 
 class Pretend(http.server.BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def do_GET(self):
-        out = json.dumps({'data': [{'id': 'pretend-model'}]}).encode(); self.send_response(200); self.send_header('Content-Length', str(len(out))); self.end_headers(); self.wfile.write(out)
+        out = STATE['front'] if self.path == '/' else json.dumps({'data': [{'id': m} for m in STATE['models']]}).encode(); self.send_response(200); self.send_header('Content-Length', str(len(out))); self.end_headers(); self.wfile.write(out)
     def do_POST(self):
         q = json.loads(self.rfile.read(int(self.headers['Content-Length']))); STATE['asked'].append(q)
+        if STATE['mode'] == 'no chat': self.send_response(400); self.end_headers(); self.wfile.write(b'does not support chat'); return
         if STATE['mode'] == 'refuse': self.send_response(404); self.end_headers(); self.wfile.write(b'no such model'); return
         if STATE['mode'] == 'redirect': self.send_response(302); self.send_header('Location', AWAY + '/v1/models'); self.end_headers(); return
         if STATE['mode'] == 'dies' or STATE['mode'] == 'dies later' and STATE['busy']: self.close_connection = True; self.connection.close(); return
@@ -41,6 +42,7 @@ def serve(handler): s = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handle
 srv, away = serve(Pretend), serve(Away); AWAY = f'http://127.0.0.1:{away.server_port}'
 URL = f'http://127.0.0.1:{srv.server_port}'; real, b.Busy = b.Busy, PretendBusy; b.processors = lambda: 4
 looks, b.what_it_uses = b.what_it_uses, lambda url: {'llama-server': {'library': 'GNU OpenMP', 'settings': {}}}  # so the answer doesn't depend on what this computer is running
+spent, b.time_used = b.time_used, lambda url: {'worker 1': int(time.monotonic() * 100), 'worker 2': int(time.monotonic() * 100)}  # two threads hard at work
 
 def run(speeds, *args, mode='ok', rounds=1):  # only the test about rounds needs three
     STATE.update(busy=0, speeds=speeds, mode=mode, asked=[]); sys.argv = ['busy_check.py', '--url', URL, '--rounds', str(rounds), *args]; out = io.StringIO(); code = None
@@ -121,6 +123,39 @@ if me:
             check(f'killed outright, it leaves no busy programs behind ({how})', began and not any(map(running, jobs)), [j for j in jobs if running(j)])
         finally:
             for j in filter(running, jobs): os.kill(j, signal.SIGKILL)
+# And these are from a second look at the fixed version.
+check('the warning about the other setting has its own line', any(l.startswith('Take out GOMP_SPINCOUNT') for l in A('GNU OpenMP', GOMP_SPINCOUNT='300000').splitlines()))
+one = b.advice(uses, 'x', 4, 1); check('it never tells one thread to become fewer', '--threads' not in one and 'OMP_WAIT_POLICY' not in one and 'already works with 1 thread' in one, one)
+STATE['models'] = ['nomic-embed-text', 'bge-reranker', 'chatty']; run({0: 200, 1: 170, 2: 120, 4: 100}, '--json'); check('it skips models that cannot chat', {q['model'] for q in STATE['asked']} == {'chatty'}, STATE['asked'][:1])
+_, code = run({}, mode='no chat'); check('if the model it picked says no, it lists the others', code and 'does not support chat' in code and '--model' in code and 'nomic-embed-text' in code, code)
+_, code = run({}, '--model', 'mine', mode='no chat'); check('but not when you named the model yourself', code and 'Pick another' not in code, code)
+STATE['models'] = ['nomic-embed-text']; run({0: 200, 1: 170, 2: 120, 4: 100}, '--json'); check('with only one model it tries that one', {q['model'] for q in STATE['asked']} == {'nomic-embed-text'}); STATE['models'] = ['pretend-model']
+crawl = {0: 200, 1: 20, 2: 15, 4: 10}; fake, b.what_it_uses = b.what_it_uses, lambda url: {}
+STATE['front'] = b'Ollama is running'; out, _ = run(crawl); check('Ollama at an address you give is still Ollama', 'on Ollama' in out and 'OMP_WAIT_POLICY' not in out, out); STATE['front'] = b'hello'
+out, _ = run(crawl); check('and anything else is not', 'on Ollama' not in out and 'If it uses GNU OpenMP' in out, out); b.what_it_uses = fake
+check('it counts processors in good English', '4 processors' in out and b.many(1, 'processor') == '1 processor')
+check('a program that did the work is not called a go-between', not b.passes_it_on(2, 1) and not b.passes_it_on(.25, 1) and b.passes_it_on(.05, 1) and not b.passes_it_on(0, .1))
+if me:
+    relay = tool("""import socket, threading
+def pump(a, z):
+    try:
+        while (x := a.recv(65536)): z.sendall(x)
+    except OSError: pass
+    finally:
+        for s in (a, z):
+            try: s.shutdown(socket.SHUT_RDWR)
+            except OSError: pass
+s = socket.create_server(('127.0.0.1', 0)); print(s.getsockname()[1], flush=True)
+while True:
+    a, _ = s.accept(); z = socket.create_connection(('127.0.0.1', int(sys.argv[1])))
+    for pair in ((a, z), (z, a)): threading.Thread(target=pump, args=pair, daemon=True).start()""", srv.server_port)
+    straight, URL = URL, f'http://127.0.0.1:{int(relay.stdout.readline())}'; made_up, b.time_used, b.what_it_uses = b.time_used, spent, looks
+    out, code = run({0: 60, 1: 6, 2: 6, 4: 6}); js, _ = run({0: 60, 1: 6, 2: 6, 4: 6}, '--json'); relay.kill(); URL, b.time_used, b.what_it_uses = straight, made_up, fake
+    check('a forwarded port: it says that program is not the model', 'did almost none of the work' in out and 'on another computer' in out and f'{me}: ' not in out, (out, code))
+    check('and keeps the advice that may still work', 'If it uses GNU OpenMP' in out, out); check('the JSON says so too', json.loads(js)['passed_on_by'] == me and json.loads(js)['uses'] == {}, js)
+    p = subprocess.Popen([sys.executable, '-B', os.path.join(os.path.dirname(os.path.abspath(b.__file__)), 'busy_check.py'), '--url', URL], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
+    STATE.update(mode='ok', speeds={0: 5}); time.sleep(3); os.killpg(p.pid, signal.SIGINT); said, wrong = p.communicate(timeout=20)
+    check('Ctrl-C stops it without a page of errors', 'Traceback' not in said + wrong and 'Stopped.' in wrong, (said, wrong[-300:]))
 if REAL:
     with real(2): time.sleep(1); n = sum(p.is_alive() for p in multiprocessing.active_children())
     check('real busy programs start and stop', n == 2 and not multiprocessing.active_children())
