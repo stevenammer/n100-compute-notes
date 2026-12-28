@@ -34,4 +34,4 @@ For each machine and model:
 
 **My guess:** holding fixes it with 1 busy program on every machine, and it's free. With every processor busy it doesn't fix it, because held threads still wait for each other's turns, and `passive` wins. The busy programs get more done beside `passive` than beside `held`.
 
-**Added at 2:42 PM, after GitHub's run had started and before I'd seen any result.** My own server also hosts another model that's normally idle. Its processor time is logged every two seconds. If it uses more than half a second in all while this test runs there, that whole run is thrown away and repeated.
+**Added at 2:40 PM, after GitHub's run had started and before I'd seen any result.** My own server also hosts another model that's normally idle. Its processor time is logged every two seconds. If it uses more than half a second in all while this test runs there, that whole run is thrown away and repeated.
