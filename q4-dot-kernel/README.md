@@ -2,7 +2,7 @@
 
 This is the multiply-and-add step at the heart of running a 4-bit model on a processor, tested by itself. **No AI model got faster from it.** llama.cpp already uses related tricks.
 
-On an Intel N100 (which has AVX-VNNI), `vnni_precomputed` was 1.23 to 1.26 times faster than the next best on a large matrix and 1.33 to 1.34 times on a small one. That's three runs at each size, tied to one core. On a cloud Xeon the small gap was only 1.03, so check your own machine.
+On an Intel N100 (which has AVX-VNNI), `vnni_precomputed` was 1.23 to 1.26 times faster than the next best on a large matrix and 1.33 to 1.34 times on a small one. That's three runs at each size, tied to one core. On a cloud Xeon that didn't hold. In the saved run (`output_dots_cloud/`, five tries, not tied to a core) `avx_vnni` came out ahead, by 1.05 times on the small matrix and 1.01 on the large one. Those gaps are small enough to be noise, so check your own machine.
 
 | To do this | Run this |
 |---|---|

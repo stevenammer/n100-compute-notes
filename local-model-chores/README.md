@@ -4,9 +4,9 @@
 
 | Model (file) | Passed | Sort | Pull facts | Reword | Code | Edit | Median s per task | Peak GB |
 |---|---|---|---|---|---|---|---|---|
-| Granite 4.1 3B Q4_K_M | **38/40** | 7 | 8 | 7 | 8 | 8 | 7.4 | 4.1 |
-| LFM2.5 2.6B QAD Q4_0, extra room* | 37/40 | 8 | 8 | 7 | 6 | 8 | 90.5 | 3.4 |
-| LFM2.5 8B-A1B Q4_K_M, extra room* | 36/40 | 7 | 6 | 8 | 7 | 8 | 19.4 | 8.8 |
+| Granite 4.1 3B Q4_K_M | **38/40** | 7 | 8 | 7 | 8 | 8 | 7.3 | 4.1 |
+| LFM2.5 2.6B QAD Q4_0, extra room* | 37/40 | 8 | 8 | 7 | 6 | 8 | 86.9 | 3.4 |
+| LFM2.5 8B-A1B Q4_K_M, extra room* | 36/40 | 7 | 6 | 8 | 7 | 8 | 18.8 | 8.8 |
 | Gemma 4 E2B Q4_0 | 34/40 | 7 | 8 | 8 | 3 | 8 | 5.5 | 4.4 |
 | LFM3 1.7B Q4_K_M | 33/40 | 4 | 8 | 8 | 5 | 8 | 4.3 | 2.0 |
 | LFM3 1.7B QAD Q4_0 | 32/40 | 4 | 7 | 8 | 5 | 8 | 4.2 | 2.1 |

@@ -21,7 +21,7 @@ Does the newer build with the graphics split slow down short chores? Same model 
 
 | Run | Passed | Total seconds |
 |---|---|---|
-| old setup, first | 39/40 | 715 |
+| old setup, first | 39/40 | 714 |
 | new setup | 39/40 | 451 |
 | new setup | 39/40 | 458 |
 | old setup, last | 39/40 | 531 |
@@ -43,7 +43,7 @@ Q4_0 read long documents faster (about 9 to 12% less total time) but was slower 
 
 ## Four more models, both ways (December 27, 2026)
 
-Same laptop (Intel N100, 16 GB, 4 threads). Usual build: llama.cpp b9940, processor only. Graphics build: b13712 with Vulkan, where the graphics chip reads the prompt and the processor writes (`-dev Vulkan0 -ngl 0`). Order: usual, graphics, usual, graphics. The chip was hot the whole time (93 to 96 C), which is how it runs in real use here, so a cool laptop will beat both columns.
+Same laptop (Intel N100, 16 GB, 4 threads). Usual build: llama.cpp b9940, processor only. Graphics build: b13712 with Vulkan, where the graphics chip reads the prompt and the processor writes (`-dev Vulkan0 -ngl 0`). Order: usual, graphics, usual, graphics. The chip was hot the whole time (92 to 96 C), which is how it runs in real use here, so a cool laptop will beat both columns.
 
 | Model | Reading ~800 tokens, usual engine | Graphics engine | Faster | Writing, tokens a second, usual | Graphics | It wins until the answer is this many times the length of the text |
 |---|---|---|---|---|---|---|

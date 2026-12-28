@@ -4,11 +4,11 @@
 
 | Model | All six at once | Seconds per report | One at a time, copy the sentence first | Seconds per report |
 |---|---|---|---|---|
-| Qwen3.5 4B | 144 of 144 | 47 | 142 of 144 | 188 |
-| SmolLM3 3B | 144 of 144 | 32 | 141 of 144 | 33 |
+| Qwen3.5 4B | 144 of 144 | 47 | 142 of 144 | 187 |
+| SmolLM3 3B | 144 of 144 | 32 | 141 of 144 | 32 |
 | Granite 4.1 3B | 143 of 144 | 36 | 139 of 144 | 33 |
 | Qwen3.5 2B | 143 of 144 | 19 | 125 of 144 | 81 |
-| LFM3 1.7B | 142 of 144 | 18 | 99 of 144 | 83 |
+| LFM3 1.7B | 142 of 144 | 18 | 99 of 144 | 82 |
 | LFM2.5 2.6B | No usable answers | 50 | No usable answers | 189 |
 
 - **Asking for a quote first didn't help.** Every model that answered scored lower that way.
