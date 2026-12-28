@@ -1,9 +1,10 @@
 """A pretend AI server with known speeds, so the checker's numbers can be checked.   python3 test_busy_check.py"""
-import contextlib, http.server, io, json, os, sys, threading, time
+import contextlib, http.server, io, json, multiprocessing, os, signal, subprocess, sys, threading, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 import busy_check as b
 REAL = '--real-load' in sys.argv  # also start real busy programs for a second
 STATE = {'busy': 0, 'speeds': {}, 'mode': 'ok', 'asked': []}
+ELSEWHERE = []  # what reached the second server, which stands in for another computer
 
 class Pretend(http.server.BaseHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -12,6 +13,9 @@ class Pretend(http.server.BaseHTTPRequestHandler):
     def do_POST(self):
         q = json.loads(self.rfile.read(int(self.headers['Content-Length']))); STATE['asked'].append(q)
         if STATE['mode'] == 'refuse': self.send_response(404); self.end_headers(); self.wfile.write(b'no such model'); return
+        if STATE['mode'] == 'redirect': self.send_response(302); self.send_header('Location', AWAY + '/v1/models'); self.end_headers(); return
+        if STATE['mode'] == 'dies' or STATE['mode'] == 'dies later' and STATE['busy']: self.close_connection = True; self.connection.close(); return
+        if STATE['mode'] == 'silent' and len(STATE['asked']) > 1 and not STATE['busy'] or STATE['mode'] == 'silent when busy' and STATE['busy']: time.sleep(1.5); return
         self.send_response(200); self.end_headers(); n = 2 if STATE['mode'] == 'short' else q['max_tokens']; gap = 1 / STATE['speeds'].get(STATE['busy'], 50)
         lumps = [list(range(n))[:9]] + [list(range(n))[i:i + 3] for i in range(9, n, 3)] if STATE['mode'] == 'lumps' else [[i] for i in range(n)]
         try:
@@ -28,13 +32,19 @@ class PretendBusy:  # no real load, so the test takes seconds and doesn't heat a
     def __enter__(self): STATE['busy'] = self.n
     def __exit__(self, *_): STATE['busy'] = 0
 
-srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Pretend); threading.Thread(target=srv.serve_forever, daemon=True).start()
-URL = f'http://127.0.0.1:{srv.server_port}'; real, b.Busy = b.Busy, PretendBusy; b.os.cpu_count = lambda: 4
-looks, b.what_it_uses = b.what_it_uses, lambda port: {'llama-server': {'library': 'GNU OpenMP', 'settings': {}}}  # so the answer doesn't depend on what this computer is running
+class Away(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def do_GET(self): ELSEWHERE.append(self.path); self.send_response(200); self.end_headers(); self.wfile.write(b'{"data": [{"id": "someone-elses-model"}]}')
+    do_POST = do_GET
+
+def serve(handler): s = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler); s.handle_error = lambda *a: None; threading.Thread(target=s.serve_forever, daemon=True).start(); return s
+srv, away = serve(Pretend), serve(Away); AWAY = f'http://127.0.0.1:{away.server_port}'
+URL = f'http://127.0.0.1:{srv.server_port}'; real, b.Busy = b.Busy, PretendBusy; b.processors = lambda: 4
+looks, b.what_it_uses = b.what_it_uses, lambda url: {'llama-server': {'library': 'GNU OpenMP', 'settings': {}}}  # so the answer doesn't depend on what this computer is running
 
 def run(speeds, *args, mode='ok', rounds=1):  # only the test about rounds needs three
     STATE.update(busy=0, speeds=speeds, mode=mode, asked=[]); sys.argv = ['busy_check.py', '--url', URL, '--rounds', str(rounds), *args]; out = io.StringIO(); code = None
-    with contextlib.redirect_stdout(out):
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
         try: b.main()
         except SystemExit as e: code = str(e.code)
     return out.getvalue(), code
@@ -68,10 +78,50 @@ except SystemExit as e: code = str(e.code)
 check('it refuses to talk to another computer', 'localhost' in code, code)
 run({0: 200, 1: 170, 2: 120, 4: 100}, '--json'); check('the note it sends is the made-up one', all('blue van' in q['messages'][0]['content'] and len(q['messages']) == 1 for q in STATE['asked']))
 me = os.path.basename(os.readlink('/proc/self/exe')) if os.path.exists('/proc/self/exe') else None
-if me: check('it finds the program answering on that address, and only that one', os.getpid() in b.owners(srv.server_port) and list(looks(srv.server_port)) == [me], looks(srv.server_port))
-if me: check('nobody answering there: it finds nothing', looks(1) == {})
+if me: check('it finds the program answering on that address, and only that one', os.getpid() in b.owners(URL) and list(looks(URL)) == [me], looks(URL))
+if me: check('nobody answering there: it finds nothing', looks('http://127.0.0.1:1') == {})
+
+# The rest are bugs someone found by using it as a stranger.
+def tool(code, *args, **k): return subprocess.Popen([sys.executable, '-B', '-c', f'import sys; sys.path.insert(0, {os.path.dirname(os.path.abspath(__file__))!r})\nimport busy_check as b, multiprocessing, os, time\n{code}', *map(str, args)], stdout=subprocess.PIPE, text=True, **k)
+def running(p):
+    try: return open(f'/proc/{p}/stat').read().rsplit(')', 1)[1].split()[0] != 'Z'
+    except OSError: return False
+
+out, code = run({0: 200, 1: 170, 2: 120, 4: 100}, mode='redirect'); check('it does not follow a redirect to another computer', code and '302' in code and not ELSEWHERE, (code, ELSEWHERE))
+said = tool("print(b.get(sys.argv[1] + '/v1/models').read().decode())", URL, env={**os.environ, 'http_proxy': AWAY, 'HTTP_PROXY': AWAY, 'no_proxy': '', 'NO_PROXY': ''}).communicate()[0]; check('it does not send the question through a proxy', 'pretend-model' in said and not ELSEWHERE, (said, ELSEWHERE))
+_, code = run({}, '--limit', '1', mode='silent'); check('nothing arriving with nothing else running is not a speed', code and 'Nothing arrived in 1 seconds' in code, code)
+out, code = run({0: 200}, '--limit', '1', mode='silent when busy'); check('nothing arriving beside a busy program is said in words', code is None and out.count('nothing arrived in 1 seconds, counted as one token') == 3 and 'crawls' in out, (out, code))
+_, code = run({}, mode='dies'); check('a dead server is not blamed on the model', code and 'Is it still running?' in code and 'another model' not in code, code)
+_, code = run({0: 200}, mode='dies later'); check('nor one that dies partway', code and 'Is it still running?' in code and 'another model' not in code, code)
+check('threads told to keep spinning get the waiting setting too', all('OMP_WAIT_POLICY=passive' in A('GNU OpenMP', **s) for s in ({'OMP_WAIT_POLICY': 'active'}, {'GOMP_SPINCOUNT': '300000'}, {'GOMP_SPINCOUNT': '300000', 'OMP_WAIT_POLICY': 'passive'})))
+check('and hear about the setting that would override it', 'Take out GOMP_SPINCOUNT' in A('GNU OpenMP', GOMP_SPINCOUNT='300000') and 'Take out' not in A('GNU OpenMP') + A('GNU OpenMP', OMP_WAIT_POLICY='active'))
+check('threads that already sleep do not', 'OMP_WAIT_POLICY' not in A('GNU OpenMP', GOMP_SPINCOUNT='0') + A('GNU OpenMP', OMP_WAIT_POLICY=' PASSIVE '))
+check('it says a fix can cost speed', all('cost speed when nothing else is running' in x for x in (A(''), A('GNU OpenMP'), A('no separate OpenMP library'), A('', 'Ollama'))))
+uses = {'llama-server': {'library': 'GNU OpenMP', 'settings': {}}}; check('fewer threads means fewer than it uses now', '--threads 1' in b.advice(uses, 'x', 4, 2) and '--threads 3' in b.advice(uses, 'x', 4, 9) and '--threads 3' in b.advice(uses, 'x', 4, None))
+check('it counts the threads that did the work', b.working_threads({'a': 0, 'b': 7, 'e': 90}, {'a': 100, 'b': 102, 'c': 90, 'd': 26, 'e': 101, 'f': 2}) == 4)
+check('and does not guess from almost nothing', b.working_threads({}, {'a': 4, 'b': 1}) is None and b.working_threads({}, {}) is None)
+port = URL.split('//')[1]; sys.argv = ['x', '--url', port, '--rounds', '1', '--json']; STATE.update(mode='ok', speeds={0: 200, 1: 170, 2: 120, 4: 100}); out = io.StringIO()
+with contextlib.redirect_stdout(out): b.main()
+check('an address without http:// works', json.loads(out.getvalue())['verdict'] == 'FINE', out.getvalue())
+out, code = run({}, '--rounds', '0'); check('zero rounds gets an answer, not a crash', code == '2' and '--rounds has to be 1 or more' in out, (out, code))
+sys.argv = ['x', '--url', 'http://127.0.0.1:1']
+try: b.main(); code = ''
+except SystemExit as e: code = str(e.code)
+check('no server at that address: it says so', 'Nothing useful is answering' in code, code)
+if me:
+    check('it counts the processors it may use, not all of them', tool('os.sched_setaffinity(0, {min(os.sched_getaffinity(0))}); print(b.processors())').communicate()[0].strip() == '1')
+    # it lets go of its parent first, because everything the real server started does count as the server
+    other = int(tool("import socket\nif os.fork(): os._exit(0)\ns = socket.socket(); s.bind(('127.0.0.2', int(sys.argv[1]))); s.listen(); print(os.getpid(), flush=True); time.sleep(60)", srv.server_port).stdout.readline())
+    mine = b.owners(URL); check('a program on another address with the same port is not the one answering', running(other) and os.getpid() in mine and other not in mine, (other, mine)); os.kill(other, signal.SIGKILL)
+    for how in multiprocessing.get_all_start_methods():  # Python 3.14 starts programs a different way, so try them all
+        p = tool('multiprocessing.set_start_method(sys.argv[1])\nwith b.Busy(2):\n    print(*[c.pid for c in multiprocessing.active_children()], flush=True); time.sleep(60)', how); jobs = [int(x) for x in p.stdout.readline().split()]
+        try:
+            began = len(jobs) == 2 and all(map(running, jobs)); p.kill(); p.wait(); end = time.time() + 5
+            while any(map(running, jobs)) and time.time() < end: time.sleep(.05)
+            check(f'killed outright, it leaves no busy programs behind ({how})', began and not any(map(running, jobs)), [j for j in jobs if running(j)])
+        finally:
+            for j in filter(running, jobs): os.kill(j, signal.SIGKILL)
 if REAL:
-    import multiprocessing
     with real(2): time.sleep(1); n = sum(p.is_alive() for p in multiprocessing.active_children())
     check('real busy programs start and stop', n == 2 and not multiprocessing.active_children())
 print(f'{good} of {checks} right'); sys.exit(good != checks)

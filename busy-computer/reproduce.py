@@ -27,6 +27,7 @@ WAYS = [('llama.cpp', 'own', False), ('llama.cpp', 'own', True), ('llama.cpp', '
 THREADS = {'all': str(CORES), 'one fewer': str(max(1, CORES - 1))}
 SAY = {'own': 'its own thread count', 'all': 'a thread for every processor', 'one fewer': 'one thread fewer'}
 PORT = {'llama.cpp': 18080, 'ollama': 18434, 'koboldcpp': 18501}
+LOCAL = urllib.request.build_opener(urllib.request.ProxyHandler({})).open  # never through a proxy
 READY = {'llama.cpp': '/health', 'ollama': '/api/version', 'koboldcpp': '/api/v1/model'}
 
 
@@ -61,7 +62,7 @@ def begin(tool, cmd, env, log):
     shutil.rmtree(env['TMPDIR'], ignore_errors=True); os.makedirs(env['TMPDIR'])  # KoboldCpp unpacks itself there at every start
     p = subprocess.Popen(cmd, env=env, stdout=open(log, 'w'), stderr=subprocess.STDOUT, start_new_session=True); t = time.time()
     while time.time() - t < 240 and p.poll() is None:
-        try: urllib.request.urlopen(f'http://127.0.0.1:{PORT[tool]}{READY[tool]}', timeout=3).read(); return p
+        try: LOCAL(f'http://127.0.0.1:{PORT[tool]}{READY[tool]}', timeout=3).read(); return p
         except OSError: time.sleep(.5)
     end(p); raise RuntimeError(f'{tool} did not start: ' + open(log, errors='replace').read()[-600:])
 
@@ -107,7 +108,7 @@ def run(a):
                 lines = [l.strip()[:200] for l in open(log, errors='replace')]
                 row = {'round': rnd, 'model': MODEL[a.model], 'tool': tool, 'threads': threads, 'passive': passive, 'at': time.strftime('%H:%M:%S', time.gmtime()), 'took': round(time.time() - t0), 'chip': chip,
                        'its_threads': sorted({l for l in lines if re.search(r'threads', l, re.I)})[:6], 'its_own_stopwatch': [l for l in lines if re.search(r'eval time|Generat\w+:|T/s|tokens per second', l, re.I)][-12:],
-                       **({k: d[k] for k in ('processors', 'uses', 'rows')} if d else {'failed': True})}
+                       **({k: d[k] for k in ('processors', 'threads', 'uses', 'rows')} if d else {'failed': True})}
                 out.write(json.dumps(row) + '\n'); out.flush()
                 print(rnd + 1, tool, f'({threads} threads{", passive" if passive else ""})', [(x['busy'], x['tokens_per_second']) for x in sorted(row.get('rows', []), key=lambda x: x['busy'])] or 'FAILED', flush=True)
 
