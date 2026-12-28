@@ -1,0 +1,25 @@
+# Runs busy-computer/reproduce.py on GitHub's own machine, so anyone can read the log. Started by hand only.
+# The rules, written before the first run: busy-computer/tests/real-tools/RULES.md
+name: busy computer test
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency: busy-computer
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [small, big]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+      - run: lscpu; free -h; uname -r; ldd --version | head -1
+      - run: python3 busy-computer/test_busy_check.py
+      - run: python3 -u busy-computer/reproduce.py --tools all --model ${{ matrix.model }} --minutes 330 --out rows-${{ matrix.model }}.jsonl
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: rows-${{ matrix.model }}
+          path: rows-${{ matrix.model }}.jsonl
