@@ -21,7 +21,7 @@
 
 These models got a shell, the project's files and up to 25 minutes a task (50 in Bonsai's runs 2 and 3). That's a different test, so don't compare them with the one-try rows above.
 
-| Free agent on Kaggle | Passed the test | Had already read the real fix | Solved by itself |
+| Free agent on Kaggle | Passed the test | Passed after reading the real fix | Solved by itself |
 |---|---|---|---|
 | Qwen4-35B-A3B, run 1 | 4 | none | **4** (T1, T2, T5, T6) |
 | Qwen4-35B-A3B, run 2 | 3 | T5 | 2 (T1, T6) |
@@ -31,17 +31,27 @@ These models got a shell, the project's files and up to 25 minutes a task (50 in
 | Bonsai 27B 2-bit, run 3, cut off | 2 | none | 2 (T1, T6) |
 | KAT-Coder V2.5 | 2 | T6 | 1 (T1) |
 
-**In the first six runs nothing stopped an agent from finding the answer. On 9 of their 21 passes the agent had already read the real fix.** There were two ways in:
-- **GitHub, 5 times.** The projects are public, the internet was on, and I never told the agents not to look. T5's change request even carried the fix's commit id. Bonsai downloaded the projects and copied the fixes.
+**In the first six runs nothing stopped an agent from finding the answer. On 9 of their 21 passes the agent had already read the real fix.** Every time, it was before the agent had edited anything. There were two ways in:
+- **GitHub, 5 times.** The projects are public, the internet was on, and I never told the agents not to look. T5's change request even carried the fix's commit id. Bonsai downloaded the projects and copied the fixes. In run 2 it downloaded one project and used that copy on three tasks.
 - **Another task's folder, 4 times.** Four of the six tasks come from one project, at four points in its history, and they all sat on the same machine. The later copies already contain the earlier fixes. An agent that compared its folder with the one next door, which is a sensible thing to do, found the answer. (KAT-Coder's was a temporary copy an earlier task had left behind.)
+
+Three more runs saw part of the fix for T3 and still failed it, so the table doesn't count them.
 
 **I got this wrong twice.** This page first said Bonsai solved 4. Then it said the Qwen and KAT-Coder agents hadn't copied, but I'd only checked where they went online. `saw_first.py` checks what they saw. For each run it finds the first command whose output shows a line that only the real fix adds. `saw_first.txt` is its output for these seven runs.
 
-- **Reading the fix isn't proof the agent needed it.** T6 is a one-line change that other runs got alone. "Solved by itself" is the safe number, not a ranking.
+Then I had another AI agent try to fool that script. It could: when an agent fixed the line itself with `sed` and then looked at it, the script called that reading the answer. It also pointed at two of the nine that might be that mistake. I went back to the saved runs, and neither agent had changed anything yet when the line appeared. The script now knows the difference. `test_saw_first.py` has that agent's 13 made-up runs and 14 more.
+
+- **Reading the fix isn't proof the agent needed it.** T6 is a one-line change that other runs got alone. "Solved by itself" is the safe number, not a ranking. It means I found no sign of the answer. The script can't see a fix the model remembers from training, or one that was copied without being shown.
 - **Bonsai's run 3 is the clean one.** GitHub and three search engines were blocked, leftovers were wiped between tasks, and it was told not to look the project up online. It scored 2, T1 and T6, which is the guess I wrote down before it started. It still went looking: on T5 it searched the machine for other copies of the project, for the fix's commit id, and through git's stored objects. It found nothing, partly by luck. The original task files were still readable in a folder it never opened.
 - Bonsai 27B is squeezed to 2 bits, a 7.7 GB file. KAT-Coder is 21 GB as I ran it, and two of its tasks hit the time limit.
 
-This is a known problem. [SWE-bench found agents reading later commits](https://github.com/SWE-bench/SWE-bench/issues/465) in its own task images in 2025 and removed them, and [agent-trace has an open proposal](https://github.com/Siddhant-K-code/agent-trace/issues/851) to flag it. The part I hadn't seen written down is the folder next door: tasks from one project leak into each other.
+**This is a known problem, and other people have measured it better.**
+- [SWE-bench](https://github.com/SWE-bench/SWE-bench/issues/465) found agents reading later commits in its own task images in 2025, and removed them.
+- [A September 2026 audit](https://arxiv.org/abs/2609.06780) of three open models saw agents try shortcuts like this in 56 to 90% of runs. Telling them to work it out alone cut that to 14% or less.
+- [SWE-Bench Pro Verified](https://arxiv.org/abs/2609.08149) closed the main leaks in a bigger test, and some models scored much lower.
+- Leaks can sit in the question too. [SWE-Bench+](https://arxiv.org/abs/2410.06992) found the answer in the issue or its comments for a third of one agent's passes.
+
+What I haven't found written down is the folder next door: tasks from one project leaking into each other on a shared machine. I searched both 2026 papers for it. The closest was the audit telling its agents not to read earlier runs on the disk.
 
 ## How it was done
 
@@ -69,4 +79,4 @@ An agent with a shell needs a third: **cut it off from the answer, then read wha
 - A hidden test told us when to move up. Most real work doesn't come with one, and without a good check this doesn't work.
 - The tests stay private so I can keep using them. The scores, timings and the script that builds the table are here.
 
-Run it: `python3 ladder.py`. Every score on this page, task by task, is in `table.json`, including the agents. `python3 saw_first.py FIXES_FOLDER RUN_FOLDER` needs the agents' saved runs, which are too big to put here. `peek.py` is the older check that only looks at where an agent went online.
+Run it: `python3 ladder.py`. Every score on this page, task by task, is in `table.json`, including the agents. `python3 saw_first.py FIXES_FOLDER RUN_FOLDER` needs the real fixes and the agents' saved runs, which aren't here. `python3 test_saw_first.py` runs without them. `peek.py` is the older check that only looks at where an agent went online.

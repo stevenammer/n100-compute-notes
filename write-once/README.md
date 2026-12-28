@@ -39,7 +39,7 @@ Run 2 fails on the first part. An earlier version of this page showed both runs 
 - The laptop was busy and hot for part of this, so I compare calls, not minutes.
 - "Fewer calls" counts all 720 later messages. On the 480 everyday ones alone it is 15%, 40% and 31%.
 - The rules were written and hashed before the runs, but they were committed here together with the first results, so this history can't prove the order.
-- Others have already published versions of turning repeated AI work into code. I haven't finished a proper search, so I'm not calling any of this new.
+- **The idea isn't new.** [PAJAMA](https://arxiv.org/abs/2607.22561) has a model write programs that grade answers, and passes the ones they're unsure about back to a model. [TraceCompiler](https://arxiv.org/abs/2608.02680) and [etchplan](https://pypi.org/project/etchplan/) turn an agent's repeated work into mostly fixed steps. What's here is narrower: on one cheap laptop, how often that code is wrong, and what happens when the messages change. TraceCompiler's authors say they haven't measured that second part.
 
 ## Checked by a second AI
 On December 27 another AI, working only from a fresh copy of this folder, wrote its own scoring and recomputed every number it could. All of those matched. (It took the meaning of the two checks from my code.) It couldn't redo run 2's choice of which code to keep, because the free model's example answers weren't here. They are now, in `run2/free_model_answers.jsonl`. It also caught two sentences on this page that said more than the data did, and scripts that didn't run from a fresh copy. All three are fixed.
@@ -50,5 +50,5 @@ Use the stronger model as the checker, rewrite the code when messages start comi
 ## Files
 - `DESIGN.md`, `run.py`: the main experiment, fixed before any result. `main/` has its code and answers.
 - `REGISTERED.md`, `REGISTERED-2.md` and their hashes: the rules for runs 1 and 2. `run1/` and `run2/` have the code, calls and scores before the every-tenth check.
-- `overall.py`, `overall/table.txt`: the whole-system numbers in the table above. From a fresh copy, run `sh layout.sh` first, then `python3 overall.py`. No model is needed.
+- `overall.py`, `overall/table.txt`: the whole-system numbers in the table above. From a fresh copy, run `sh layout.sh` first, then `python3 overall.py`. No model is needed, but bubblewrap is, because the written code runs in its sandbox. (The script used to print a believable table of zeros on a computer without it. Now it stops and says so.)
 - `make_data.py`, `score.py`, `chores.jsonl`, `truth.jsonl`: the made-up data and the scorer.

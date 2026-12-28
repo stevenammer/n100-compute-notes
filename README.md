@@ -2,7 +2,11 @@
 
 Small, honest experiments on a 4-core, 16 GB laptop. Mostly CPU. Negative results stay in.
 
-`python3 recount.py` reads the results in this table and most of the tables on the folder pages, works them out again from the raw files here, and fails if one doesn't match. It names the one row it can't check. To test it, I changed each of the 90 numbers in this table's results, one at a time. It caught all 90.
+**Check it yourself:** `python3 recount.py` works the results out again from the raw files here, and fails if a page says something else. It covers this table, apart from one row about my own private logs, and most of the tables in the folders. It doesn't cover every sentence there. It checks words too. Where the files can settle a verdict, like "slower" or "too close to call", it settles it again. Where they can't, it says so and lists the claim.
+
+I tested the checker by breaking the pages:
+- **Numbers:** I changed every number in this table's Result and Limit columns, one step up and one step down. It caught all 133 changes.
+- **Words:** another AI agent wrote 16 false statements, and 13 got through, because the script only read numbers. It now catches all 16, but I fixed it after reading them, so new ones may still get past it.
 
 | Question | Result | Limit |
 |---|---|---|
