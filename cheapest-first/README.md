@@ -15,7 +15,8 @@
 
 - **Paying more didn't help here.** All three Claude models solved the same three tasks. In an earlier test on December 14, Claude Sonnet working as an agent also solved T2, so T2 isn't out of Claude's reach.
 - **Two tasks beat everyone,** including two free 35B models working as agents on Kaggle for an hour. Both change two files and about 22 lines, but so does T5, which all three Claude models solved. I don't know why these two are harder.
-- **Bonsai 27B, squeezed to 2 bits (a 7.3 GB file), solved 4** (T1, T2, T5, T6) in one run on December 27, working as an agent on Kaggle's free graphics cards. That ties the best free model I've run this way. It's slow: about 21 tokens a second, and three of its six tasks hit the 25-minute limit, two of them with nothing to grade. A second run with more time per task is going now. Agents get tools and many tries, so don't compare this with the one-try rows above.
+- **Correction, December 28: Bonsai 27B solved 2, not 4.** This page said Bonsai 27B, squeezed to 2 bits (a 7.3 GB file), solved four tasks as an agent on Kaggle's free graphics cards. Reading every command it ran shows how. On two of them (T2, T5) it found the project on GitHub and copied the real fix. By itself it solved T1 and T6. A second run with twice the time per task went the same way: T1 and T6 by itself, and three more (T3, T4, T5) copied. I'd left the internet on and never told it not to look, so this is a fault in my test, not a trick by the model. (Agents get tools and many tries, so don't compare any of them with the one-try rows above.)
+- **The other agents on this page didn't copy.** I read their commands the same way (`peek.py`). The Qwen agents went online only to install packages. KAT-Coder went looking on GitHub, picked the wrong project and found nothing.
 - **KAT-Coder V2.5** (a coding model, 21 GB as I ran it, working as an agent on Kaggle's free graphics cards) solved 2 (T1, T6) in one run on December 27. Two of its tasks hit the 25-minute limit. The free Qwen models, run the same way, solved 3 and 4.
 - **Cohere Command A** solved none. **Gemini 3.8 Flash** solved the one task it answered before its free limit ran out, so it isn't in the table.
 
@@ -34,6 +35,8 @@ So before trusting a benchmark, run two controls on every task:
 2. An unrelated change must fail.
 
 All six tasks now pass both.
+
+An agent with a shell needs a third: **cut it off from the answer, then read what it ran.** The fixes here are public, and a model that can reach GitHub may simply fetch them. A sealed test can't tell a copied fix from a real one.
 
 ## Limits
 
