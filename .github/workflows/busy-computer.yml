@@ -1,7 +1,14 @@
-# Runs busy-computer/reproduce.py on GitHub's own machine, so anyone can read the log. Started by hand only.
-# The rules, written before the first run: busy-computer/tests/real-tools/RULES.md
+# Runs the busy-computer tests on GitHub's own machines, so anyone can read the log. Started by hand only.
+# The rules, written before each first run: RULES.md in busy-computer/tests/real-tools and busy-computer/tests/spare-processors
 name: busy computer test
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      test:
+        description: Which test to run
+        type: choice
+        options: [real-tools, spare-processors]
+        default: real-tools
 permissions:
   contents: read
 concurrency: busy-computer
@@ -17,7 +24,10 @@ jobs:
       - uses: actions/checkout@v7
       - run: lscpu; free -h; uname -r; ldd --version | head -1
       - run: python3 busy-computer/test_busy_check.py
-      - run: python3 -u busy-computer/reproduce.py --tools all --model ${{ matrix.model }} --minutes 330 --out rows-${{ matrix.model }}.jsonl
+      - if: inputs.test == 'real-tools'
+        run: python3 -u busy-computer/reproduce.py --tools all --model ${{ matrix.model }} --minutes 330 --out rows-${{ matrix.model }}.jsonl
+      - if: inputs.test == 'spare-processors'
+        run: python3 -u busy-computer/tests/spare-processors/run.py --model ${{ matrix.model }} --out rows-${{ matrix.model }}.jsonl
       - uses: actions/upload-artifact@v7
         if: always()
         with:

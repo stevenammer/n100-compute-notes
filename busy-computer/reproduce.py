@@ -74,12 +74,12 @@ def end(p):
     p.wait(); time.sleep(2)
 
 
-def run(a):
-    tools = ['llama.cpp', 'ollama', 'koboldcpp'] if a.tools == 'all' else [a.tools]; work = a.work or tempfile.mkdtemp(prefix='busy-'); os.makedirs(work, exist_ok=True); began = time.time()
-    clean = {k: v for k, v in os.environ.items() if not k.startswith(('OMP_', 'GOMP_', 'KMP_'))}
+def prepare(tools, size, work):
+    """Download everything, and return what measure() needs."""
+    os.makedirs(work, exist_ok=True); clean = {k: v for k, v in os.environ.items() if not k.startswith(('OMP_', 'GOMP_', 'KMP_'))}
     clean.update(HOME=os.path.join(work, 'home'), OLLAMA_MODELS=os.path.join(work, 'ollama-models'), OLLAMA_HOST=f"127.0.0.1:{PORT['ollama']}", OLLAMA_CONTEXT_LENGTH='2048', TMPDIR=os.path.join(work, 'tmp')); os.makedirs(clean['HOME'], exist_ok=True)
     chip = next((l.split(':', 1)[1].strip() for l in open('/proc/cpuinfo') if l.startswith('model name')), 'unknown')
-    model = fetch(a.model, work); exe = {t: unpack(t, fetch(t, work), work) for t in tools}; log = os.path.join(work, 'server.log')
+    model = fetch(size, work); exe = {t: unpack(t, fetch(t, work), work) for t in tools}; log = os.path.join(work, 'server.log')
     if 'ollama' in tools:  # Ollama keeps its own copy of the model, and the thread count belongs to the model
         p = begin('ollama', [exe['ollama'][0], 'serve'], clean, log)
         for t in ('own', 'all', 'one fewer'):
@@ -87,30 +87,43 @@ def run(a):
             r = subprocess.run([exe['ollama'][0], 'create', 'busy-' + t.replace(' ', '-'), '-f', recipe], env=clean, capture_output=True, text=True)
             if r.returncode: sys.exit('Ollama could not load the model: ' + r.stderr[-500:])
         end(p)
-    good, bad = collections.Counter(), collections.Counter()
+    return dict(clean=clean, chip=chip, model=model, exe=exe, log=log, size=size)
+
+
+def measure(kit, tool, threads, passive, within=()):
+    """Start the tool, time it with busy_check.py, stop it. `within` is a command to run both under, such as taskset. Two tries."""
+    env = {**kit['clean'], **kit['exe'][tool][1], **({'OMP_WAIT_POLICY': 'passive'} if passive else {})}; name = 'busy-' + threads.replace(' ', '-') if tool == 'ollama' else 'model'
+    t0, d, tries = time.time(), None, 0
+    while d is None and tries < 2:
+        tries += 1
+        try:
+            p = begin(tool, [*within, *command(tool, kit['exe'][tool][0], threads, kit['model'])], env, kit['log'])
+            try: r = subprocess.run([*within, sys.executable, os.path.join(HERE, 'busy_check.py'), '--url', f'http://127.0.0.1:{PORT[tool]}', '--model', name, '--rounds', '1', '--limit', '60', '--json'], capture_output=True, text=True, timeout=1200)
+            finally: end(p)
+            if r.returncode: raise RuntimeError((r.stderr or r.stdout)[-600:])
+            d = json.loads(r.stdout)
+        except (RuntimeError, OSError, ValueError, subprocess.TimeoutExpired) as e: print('PROBLEM', tool, threads, str(e)[-700:], flush=True)
+    lines = [l.strip()[:200] for l in open(kit['log'], errors='replace')]
+    return {'model': MODEL[kit['size']], 'tool': tool, 'threads': threads, 'passive': passive, 'at': time.strftime('%H:%M:%S', time.gmtime()), 'took': round(time.time() - t0), 'chip': kit['chip'],
+            'its_threads': sorted({l for l in lines if re.search(r'threads', l, re.I)})[:6], 'its_own_stopwatch': [l for l in lines if re.search(r'eval time|Generat\w+:|T/s|tokens per second', l, re.I)][-12:],
+            **({'processors': d['processors'], 'working_threads': d['threads'], 'uses': d['uses'], 'rows': d['rows']} if d else {'failed': True})}, tries - bool(d)
+
+
+def show(row): return [(x['busy'], x['tokens_per_second']) for x in sorted(row.get('rows', []), key=lambda x: x['busy'])] or 'FAILED'
+
+
+def run(a):
+    tools = ['llama.cpp', 'ollama', 'koboldcpp'] if a.tools == 'all' else [a.tools]; began = time.time()
+    kit = prepare(tools, a.model, a.work or tempfile.mkdtemp(prefix='busy-')); good, bad = collections.Counter(), collections.Counter()
     with open(a.out, 'a') as out:
         for rnd in range(a.rounds):
             ways = [w for w in WAYS if w[0] in tools]; random.Random(100 * rnd + len(a.model)).shuffle(ways)
             for tool, threads, passive in ways:
                 if a.minutes and time.time() - began > 60 * a.minutes: print('out of time', flush=True); return
                 if bad[tool] >= 4 and not good[tool]: continue  # it never worked here, so don't let it stop the others
-                env = {**clean, **exe[tool][1], **({'OMP_WAIT_POLICY': 'passive'} if passive else {})}; name = 'busy-' + threads.replace(' ', '-') if tool == 'ollama' else 'model'
-                t0 = time.time()
-                for _ in range(2):
-                    d = None
-                    try:
-                        p = begin(tool, command(tool, exe[tool][0], threads, model), env, log)
-                        try: r = subprocess.run([sys.executable, os.path.join(HERE, 'busy_check.py'), '--url', f'http://127.0.0.1:{PORT[tool]}', '--model', name, '--rounds', '1', '--limit', '60', '--json'], capture_output=True, text=True, timeout=1200)
-                        finally: end(p)
-                        if r.returncode: raise RuntimeError((r.stderr or r.stdout)[-600:])
-                        d = json.loads(r.stdout); good[tool] += 1; break
-                    except (RuntimeError, OSError, ValueError, subprocess.TimeoutExpired) as e: bad[tool] += 1; print('PROBLEM', tool, threads, str(e)[-700:], flush=True)
-                lines = [l.strip()[:200] for l in open(log, errors='replace')]
-                row = {'round': rnd, 'model': MODEL[a.model], 'tool': tool, 'threads': threads, 'passive': passive, 'at': time.strftime('%H:%M:%S', time.gmtime()), 'took': round(time.time() - t0), 'chip': chip,
-                       'its_threads': sorted({l for l in lines if re.search(r'threads', l, re.I)})[:6], 'its_own_stopwatch': [l for l in lines if re.search(r'eval time|Generat\w+:|T/s|tokens per second', l, re.I)][-12:],
-                       **({k: d[k] for k in ('processors', 'threads', 'uses', 'rows')} if d else {'failed': True})}
-                out.write(json.dumps(row) + '\n'); out.flush()
-                print(rnd + 1, tool, f'({threads} threads{", passive" if passive else ""})', [(x['busy'], x['tokens_per_second']) for x in sorted(row.get('rows', []), key=lambda x: x['busy'])] or 'FAILED', flush=True)
+                row, failures = measure(kit, tool, threads, passive); bad[tool] += failures; good[tool] += 'rows' in row
+                out.write(json.dumps({'round': rnd, **row}) + '\n'); out.flush()
+                print(rnd + 1, tool, f'({threads} threads{", passive" if passive else ""})', show(row), flush=True)
 
 
 def score(path):
